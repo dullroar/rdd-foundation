@@ -1,6 +1,6 @@
 ---
 id: 06a-lender
-status: pending
+status: done
 depends_on: [06-policy]
 touches:
   - config/lending.yaml
@@ -13,9 +13,9 @@ touches:
 lane: none
 gate: PYTHONPATH=tests python3 -m unittest -v test_lender && PYTHONPATH=tests python3 -m unittest -v test_policy
 requirements: [R5]
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: codex gpt-6.1-terra
+claimed_at: "2026-12-13T21:14:28Z"
+evidence: gate passed 2026-12-13 (driver-verified)
 ---
 
 # Adopt the 25 lender decisions with dated controls
