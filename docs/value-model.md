@@ -5,10 +5,19 @@ The registry does not establish legal correctness. The source archive and the
 decision inventory establish which references exist. The caller must supply
 their exact ID sets to `load_registry(path, allowed_source_ids,
 allowed_decision_ids)`. The loader rejects an ID outside the applicable set.
-Law, interpretation and guidance use source IDs. Adoption, policy, synthetic
-and unresolved records use decision IDs. The caller must also check citations,
+Law, interpretation, guidance and reference data use source IDs. Adoption,
+policy, synthetic and unresolved records use decision IDs. The caller must also check citations,
 source bytes, review status and the mapping from each duty to its settings.
 The registry cannot infer that mapping or discover an omitted legal floor.
+
+Use `reference_data` for published data such as a dated FHFA loan limit or
+an external county table. It is a distinct kind, not law, interpretation or
+guidance. A legal rule can select a dataset, but the dataset cannot serve as
+a binding legal floor. For a large table, an object can record its digest,
+format and selector details. The registry checks the object shape only. The
+caller must verify the digest against the archived bytes and validate the
+table's selectors and contents before use. An unknown dataset or a date gap
+requires review; do not substitute a different dataset or year.
 
 ## Structure
 

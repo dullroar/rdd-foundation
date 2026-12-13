@@ -68,6 +68,59 @@ class RegistryTests(unittest.TestCase):
         del item['rows'][1]['end']
         with self.assertRaisesRegex(RegistryError, '/settings/0/rows/1'): self.load()
 
+    def test_fhfa_reference_data_dates_and_source_overrides(self):
+        item = setting('hpml.fhfa.national_one_unit', 'reference_data')
+        item.update(selector='rate_set_date', scope='conforming_limit_national_one_unit')
+        item['rows'][0].update(id='fhfa-2026', value='832750')
+        item['rows'].append(row('fhfa-2027', '2027-01-01', '2028-01-01', '855400', 'fhfa-2026'))
+        item['rows'][1]['reference'] = 'SRC-2'
+        item['rows'].append(dict(id='fhfa-2028', start='2028-01-01', end='2029-01-01',
+                                 status='unknown', rationale='Source not established',
+                                 review='review required', predecessor='fhfa-2027'))
+        registry = self.load({'version': '1', 'settings': [item]})
+        lookup = lambda day: registry.lookup(item['key'], 'rate_set_date', day, item['scope'])
+        self.assertEqual((lookup('2026-12-31')['value'], lookup('2026-12-31')['reference']), ('832750', 'SRC-1'))
+        self.assertEqual((lookup('2027-01-01')['value'], lookup('2027-01-01')['reference']), ('855400', 'SRC-2'))
+        self.assertEqual(lookup('2027-01-01')['kind'], 'reference_data')
+        self.assertEqual(lookup('2028-01-01')['status'], 'review_required')
+        self.assertEqual(lookup('2029-01-01')['status'], 'review_required')
+        self.assertEqual(registry.lookup(item['key'], 'consummation_date', '2027-01-01', item['scope'])['status'], 'review_required')
+
+    def test_reference_data_source_validation_and_legal_floor(self):
+        item = setting('hpml.fhfa.national_one_unit', 'reference_data')
+        data = {'version': '1', 'settings': [item]}
+        for bad in ('missing', 'D01'):
+            item['reference'] = bad
+            with self.subTest(reference=bad), self.assertRaisesRegex(RegistryError, '/settings/0/reference'):
+                self.load(data)
+        item['reference'] = 'SRC-1'
+        for bad in ('missing', 'D02'):
+            item['rows'][0]['reference'] = bad
+            with self.subTest(row_reference=bad), self.assertRaisesRegex(RegistryError, '/settings/0/rows/0/reference'):
+                self.load(data)
+        item['rows'][0]['reference'] = 'SRC-2'
+        policy = setting('policy.limit', 'policy', 'D01')
+        policy.update(floor=item['key'], restriction='maximum')
+        policy['rows'][0]['id'] = 'policy-row'
+        data['settings'].append(policy)
+        with self.assertRaisesRegex(RegistryError, 'law or official interpretation'): self.load(data)
+
+    def test_content_addressed_county_reference(self):
+        item = setting('hpml.fhfa.county_limits', 'reference_data')
+        item.update(type='object', unit='none', selector='rate_set_date', scope='conforming_limit_county')
+        item.pop('operator'); item.pop('minimum')
+        table = {'sha256': 'a' * 64, 'format': 'xlsx', 'sheet': 'first',
+                 'area_keys': 'state FIPS and county FIPS',
+                 'unit_columns': 'one, two, three and four units',
+                 'unsupported': 'unknown area, unit count or product'}
+        item['rows'][0]['value'] = table
+        result = self.load({'version': '1', 'settings': [item]}).lookup(
+            item['key'], 'rate_set_date', '2026-06-01', item['scope'])
+        self.assertEqual(result['status'], 'known')
+        self.assertEqual(result['kind'], 'reference_data')
+        self.assertEqual(result['reference'], 'SRC-1')
+        self.assertEqual(result['value'], table)
+
     def test_predecessor_chronology_and_advisory_floor(self):
         item = self.data['settings'][0]
         item['rows'].append(row('future', '2027-01-01', 'ongoing', '1'))
