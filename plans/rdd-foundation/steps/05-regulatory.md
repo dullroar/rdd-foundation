@@ -1,6 +1,6 @@
 ---
 id: 05-regulatory
-status: pending
+status: blocked
 depends_on: [03a-fca-pdfs, 04a-reference-data]
 touches:
   - config/lending.yaml
