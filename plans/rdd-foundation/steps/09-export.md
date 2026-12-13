@@ -1,6 +1,6 @@
 ---
 id: 09-export
-status: pending
+status: done
 depends_on: [06b-reader-coverage, 08-wire]
 touches:
   - foundation/release.py
@@ -14,9 +14,9 @@ touches:
 lane: none
 gate: PYTHONPATH=tests python3 -m unittest -v test_release && python3 scripts/rdd_release.py --check
 requirements: [R2]
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: codex gpt-6.1-terra
+claimed_at: "2026-12-13T21:59:03Z"
+evidence: gate passed 2026-12-13 (driver-verified)
 ---
 
 # Build reproducible release files and drift checks
