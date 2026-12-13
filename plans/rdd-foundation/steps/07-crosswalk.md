@@ -1,6 +1,6 @@
 ---
 id: 07-crosswalk
-status: pending
+status: done
 depends_on: [03a-fca-pdfs]
 touches:
   - catalog/**
@@ -10,9 +10,9 @@ touches:
 lane: none
 gate: PYTHONPATH=tests python3 -m unittest -v test_directory
 requirements: [R3]
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: codex gpt-6.1-terra
+claimed_at: "2026-12-13T19:12:02Z"
+evidence: gate passed 2026-12-13 (driver-verified)
 ---
 
 # Map duties and build the business directory
