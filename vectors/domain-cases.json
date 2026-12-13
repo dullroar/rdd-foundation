@@ -1,0 +1,2500 @@
+{
+  "domains": [
+    {
+      "basis": "tests/test_elig_evaluator.py: test_each_category_has_a_compliant_case / test_does_not_apply",
+      "catalog_id": "ELIG-COVERAGE",
+      "changed": {
+        "case": {
+          "act_title": "II",
+          "borrower_type": "individual",
+          "business_essentially_other_than_farming": false,
+          "case_id": "ref-692a2e972a01",
+          "citizenship_status": "us_citizen",
+          "eligibility_basis": "ref-51bf5502a710",
+          "finances_processing_marketing": false,
+          "full_time_farmer": true,
+          "includes_nonagricultural_credit": false,
+          "lender_kind": "not_farm_credit",
+          "owns_agricultural_land": true,
+          "preferred_part_time_farmer": false,
+          "produces_agricultural_products": true,
+          "similar_entity_participation": false,
+          "speculative_appreciation_primary_factor": false,
+          "total_credit_primarily_agricultural": true,
+          "transaction_date": "2026-06-01"
+        },
+        "expected": "Not Covered",
+        "target": "final_classification"
+      },
+      "citation": "12 CFR 613.3000(b)",
+      "complete": {
+        "case": {
+          "act_title": "II",
+          "borrower_type": "individual",
+          "business_essentially_other_than_farming": false,
+          "case_id": "ref-692a2e972a01",
+          "citizenship_status": "us_citizen",
+          "eligibility_basis": "ref-51bf5502a710",
+          "finances_processing_marketing": false,
+          "full_time_farmer": true,
+          "includes_nonagricultural_credit": false,
+          "lender_kind": "association",
+          "owns_agricultural_land": true,
+          "preferred_part_time_farmer": false,
+          "produces_agricultural_products": true,
+          "similar_entity_participation": false,
+          "speculative_appreciation_primary_factor": false,
+          "total_credit_primarily_agricultural": true,
+          "transaction_date": "2026-06-01"
+        },
+        "expected": "Covered",
+        "target": "final_classification"
+      },
+      "domain": "elig",
+      "insufficient": {
+        "expected": "not_run",
+        "partial_case": {
+          "transaction_date": "2026-06-01"
+        },
+        "reason": "not_recorded",
+        "state": "missing"
+      }
+    },
+    {
+      "basis": "tests/test_terr_evaluator.py: test_a_clean_case_is_compliant_with_each_rule_one_time / test_does_not_apply",
+      "catalog_id": "TERR-COVERAGE",
+      "changed": {
+        "case": {
+          "case_id": "ref-ab2c98813f92",
+          "headquarters_location": "within",
+          "lender_kind": "other",
+          "loan_date": "2026-06-15",
+          "operations_location": "partly_outside",
+          "review_date": "2026-06-20",
+          "similar_credit_institutions": [
+            {
+              "concurrence_date": "2026-06-01",
+              "concurrence_given": true,
+              "id": "ref-c2818bc4e5ec",
+              "notice_date": "2026-06-01",
+              "notice_given": true
+            }
+          ],
+          "transaction_kind": "loan"
+        },
+        "expected": "Not Covered",
+        "target": "final_classification"
+      },
+      "citation": "12 CFR 614.4070",
+      "complete": {
+        "case": {
+          "case_id": "ref-ab2c98813f92",
+          "headquarters_location": "within",
+          "lender_kind": "agricultural_credit_association",
+          "loan_date": "2026-06-15",
+          "operations_location": "partly_outside",
+          "review_date": "2026-06-20",
+          "similar_credit_institutions": [
+            {
+              "concurrence_date": "2026-06-01",
+              "concurrence_given": true,
+              "id": "ref-c2818bc4e5ec",
+              "notice_date": "2026-06-01",
+              "notice_given": true
+            }
+          ],
+          "transaction_kind": "loan"
+        },
+        "expected": "Covered",
+        "target": "final_classification"
+      },
+      "domain": "terr",
+      "insufficient": {
+        "expected": "not_run",
+        "partial_case": {
+          "review_date": "2026-06-20"
+        },
+        "reason": "not_recorded",
+        "state": "missing"
+      }
+    },
+    {
+      "basis": "tests/test_llim_evaluator.py: test_a_clean_case_is_compliant_with_each_rule_one_time / test_a_failed_rule_is_non_compliant",
+      "catalog_id": "LLIM-COVERAGE",
+      "changed": {
+        "case": {
+          "borrower_kind": "other",
+          "borrower_loans": [
+            {
+              "charged_off_uncollected": 0,
+              "id": "ref-dffe8596427f",
+              "in_total": true,
+              "undisbursed_commitment": 100,
+              "unpaid_balance": 400
+            }
+          ],
+          "case_id": "ref-38109f657e69",
+          "excess_from_merger_or_acquisition": false,
+          "lender_kind": "direct_lender_association",
+          "limit_base_amount": 10000,
+          "limit_base_as_of_date": "2026-05-31",
+          "loan_date": "2026-06-15",
+          "new_amount": 2000,
+          "purchased_interests": [],
+          "related_borrowers": [],
+          "review_date": "2026-06-20",
+          "total_in_file": 600,
+          "transaction_kind": "commitment"
+        },
+        "expected": "Non-Compliant",
+        "target": "compliance_result"
+      },
+      "citation": "12 CFR 614.4353",
+      "complete": {
+        "case": {
+          "borrower_kind": "other",
+          "borrower_loans": [
+            {
+              "charged_off_uncollected": 0,
+              "id": "ref-dffe8596427f",
+              "in_total": true,
+              "undisbursed_commitment": 100,
+              "unpaid_balance": 400
+            }
+          ],
+          "case_id": "ref-38109f657e69",
+          "excess_from_merger_or_acquisition": false,
+          "lender_kind": "direct_lender_association",
+          "limit_base_amount": 10000,
+          "limit_base_as_of_date": "2026-05-31",
+          "loan_date": "2026-06-15",
+          "new_amount": 100,
+          "purchased_interests": [],
+          "related_borrowers": [],
+          "review_date": "2026-06-20",
+          "total_in_file": 600,
+          "transaction_kind": "commitment"
+        },
+        "expected": "Compliant",
+        "target": "compliance_result"
+      },
+      "domain": "llim",
+      "insufficient": {
+        "expected": "not_run",
+        "partial_case": {
+          "review_date": "2026-06-20"
+        },
+        "reason": "not_recorded",
+        "state": "missing"
+      }
+    },
+    {
+      "basis": "tests/test_brr_evaluator.py: test_good_cases_are_compliant / fixture failing case",
+      "catalog_id": "BRR-COVERAGE",
+      "changed": {
+        "case": {
+          "application_date": "2026-03-02",
+          "approved_amount": 180000,
+          "borrower_count": 2,
+          "borrower_farmer_rancher_or_aquatic": true,
+          "case_id": "ref-4a2dc886855b",
+          "closing_date": "2026-04-10",
+          "crc": {
+            "appearance_refused": true,
+            "applicant_informed": true,
+            "applicant_informed_date": "2026-05-08",
+            "collateral_evaluation_requested": true,
+            "committee_considered_evaluation": false,
+            "decision_date": "2026-07-02",
+            "disposition_in_file": true,
+            "evaluation_conforms": true,
+            "evaluation_copy_provided": false,
+            "evaluation_copy_refused": true,
+            "evaluation_copy_requested": true,
+            "evaluation_delivered": true,
+            "evaluation_delivery_date": "2026-06-10",
+            "evaluation_request_date": "2026-04-20",
+            "evaluation_used_by_lender": true,
+            "evaluator_count": 1,
+            "evaluator_list_date": "2026-06-05",
+            "farmer_elected_board_member_served": false,
+            "loan_officer_served": true,
+            "meeting_date": "2026-05-12",
+            "minutes_in_file": false,
+            "notice_date": "2026-07-06",
+            "notice_has_reasons": false,
+            "notice_in_writing": true,
+            "notice_sent": true,
+            "part_614_subpart_f_copy_provided": false,
+            "representative_refused": true,
+            "request_in_file": true
+          },
+          "decision": "approved",
+          "decision_date": "2026-03-20",
+          "decision_notice": {
+            "date": "2026-03-27",
+            "explains_collateral_review": false,
+            "explains_process": true,
+            "explains_right_to_appear": false,
+            "in_writing": false,
+            "names_contact": false,
+            "reasons": "not_specific",
+            "recipients": [
+              "ref-45fc50a15661"
+            ],
+            "sent": true,
+            "states_review_right": false,
+            "states_written_request_period": false
+          },
+          "eir_calculation": {
+            "includes_origination_charges": true,
+            "includes_principal_and_interest": true,
+            "includes_stock_cost": false,
+            "method": "other"
+          },
+          "eir_disclosure": {
+            "adjustment_amount_or_frequency_limitations": true,
+            "adjustment_circumstances": true,
+            "adjustment_factors": true,
+            "adjustment_frequency": true,
+            "adjustment_limits": false,
+            "clear_and_conspicuous": true,
+            "date": "2026-04-17",
+            "easy_to_read": true,
+            "in_writing": true,
+            "index_information_source": false,
+            "index_notice_timing": true,
+            "keepable": false,
+            "loan_options_explained": false,
+            "not_combined_with_unrelated": true,
+            "provided": true,
+            "recipients": [
+              "ref-fc14e2a670b4"
+            ],
+            "states_effective_interest_rate": false,
+            "states_interest_rate": true,
+            "states_origination_charges": true,
+            "states_stock_amount": true,
+            "stock_risk_statement": "absent"
+          },
+          "electronic_delivery_agreed": false,
+          "electronic_delivery_used": true,
+          "existing_borrower": false,
+          "lender_kind": "system_institution",
+          "loan_closed": true,
+          "more_than_one_rate_offered": true,
+          "origination_charges_exist": true,
+          "primarily_liable_borrowers": [
+            "ref-45fc50a15661"
+          ],
+          "primary_applicants": [
+            "ref-45fc50a15661",
+            "ref-fc14e2a670b4"
+          ],
+          "rate_can_change": true,
+          "rate_review_notice": {
+            "clear_and_conspicuous": true,
+            "date": "2026-04-24",
+            "easy_to_read": true,
+            "in_writing": true,
+            "keepable": true,
+            "provided": true,
+            "recipients": [
+              "ref-45fc50a15661"
+            ]
+          },
+          "recipient_designation": {
+            "in_writing_by_all_borrowers": false
+          },
+          "requested_amount": 250000,
+          "review_date": "2026-08-14",
+          "review_requested": true,
+          "sba_guaranteed": false,
+          "stock_purchase_required": true,
+          "subject_to_tila": false,
+          "syndication": {
+            "with_non_system_lenders": false
+          },
+          "tied_to_external_index": true,
+          "waiver": {
+            "clearly_explains_rights": false,
+            "in_writing": true,
+            "relies_on_loan_sale": false,
+            "rights_waived": [
+              "other"
+            ],
+            "voluntary": true
+          },
+          "waiver_obtained": true
+        },
+        "expected": "Non-Compliant",
+        "target": "compliance_result"
+      },
+      "citation": "12 CFR 617.7000 (Loan)",
+      "complete": {
+        "case": {
+          "application_date": "2026-02-01",
+          "approved_amount": 100000,
+          "borrower_count": 2,
+          "borrower_farmer_rancher_or_aquatic": true,
+          "case_id": "ref-886cb73a9ae6",
+          "closing_date": "2026-03-05",
+          "decision": "approved",
+          "decision_date": "2026-02-20",
+          "decision_notice": {
+            "date": "2026-02-20",
+            "in_writing": true,
+            "recipients": [
+              "ref-ca978112ca1b",
+              "ref-3e23e8160039"
+            ],
+            "sent": true
+          },
+          "eir_calculation": {
+            "includes_origination_charges": true,
+            "includes_principal_and_interest": true,
+            "includes_stock_cost": true,
+            "method": "discounted_cash_flow"
+          },
+          "eir_disclosure": {
+            "adjustment_amount_or_frequency_limitations": true,
+            "adjustment_circumstances": true,
+            "adjustment_factors": true,
+            "adjustment_frequency": true,
+            "adjustment_limits": true,
+            "clear_and_conspicuous": true,
+            "date": "2026-03-01",
+            "easy_to_read": true,
+            "in_writing": true,
+            "index_information_source": true,
+            "index_notice_timing": true,
+            "keepable": true,
+            "loan_options_explained": true,
+            "not_combined_with_unrelated": true,
+            "provided": true,
+            "recipients": [
+              "ref-ca978112ca1b"
+            ],
+            "states_effective_interest_rate": true,
+            "states_interest_rate": true,
+            "states_origination_charges": true,
+            "states_stock_amount": true,
+            "stock_risk_statement": "complete"
+          },
+          "electronic_delivery_agreed": true,
+          "electronic_delivery_used": true,
+          "existing_borrower": false,
+          "lender_kind": "system_institution",
+          "loan_closed": true,
+          "more_than_one_rate_offered": true,
+          "origination_charges_exist": true,
+          "primarily_liable_borrowers": [
+            "ref-ca978112ca1b"
+          ],
+          "primary_applicants": [
+            "ref-ca978112ca1b",
+            "ref-3e23e8160039"
+          ],
+          "rate_can_change": true,
+          "rate_review_notice": {
+            "clear_and_conspicuous": true,
+            "date": "2026-03-05",
+            "easy_to_read": true,
+            "in_writing": true,
+            "keepable": true,
+            "provided": true,
+            "recipients": [
+              "ref-ca978112ca1b"
+            ]
+          },
+          "recipient_designation": {
+            "in_writing_by_all_borrowers": false
+          },
+          "requested_amount": 100000,
+          "review_date": "2026-06-01",
+          "stock_purchase_required": true,
+          "subject_to_tila": false,
+          "tied_to_external_index": true,
+          "waiver_obtained": false
+        },
+        "expected": "Compliant",
+        "target": "compliance_result"
+      },
+      "domain": "brr",
+      "insufficient": {
+        "expected": "not_run",
+        "partial_case": {
+          "application_date": "2026-02-01",
+          "review_date": "2026-06-01"
+        },
+        "reason": "not_recorded",
+        "state": "missing"
+      }
+    },
+    {
+      "basis": "tests/test_cev_evaluator.py: test_applies / test_does_not_apply",
+      "catalog_id": "CEV-COVERAGE",
+      "changed": {
+        "case": {
+          "business_loan": true,
+          "case_id": "ref-7583e648faac",
+          "collateral": [
+            {
+              "agricultural_or_aquatic_operation": true,
+              "evaluation": {
+                "approaches_considered": true,
+                "basis_of_value": "market_value",
+                "certification_no_requested_value": true,
+                "deductions_and_discounts": "present",
+                "depth_of_analysis": true,
+                "evaluator": {
+                  "credential": "state_certified",
+                  "credential_state": "IA",
+                  "engaged_by": "institution",
+                  "fee_appraiser": true,
+                  "in_marketing_lending_collection_or_credit": false,
+                  "interest_in_loan_or_property": false,
+                  "is_director": false,
+                  "is_officer_or_employee": false,
+                  "part_in_credit_decision": false,
+                  "person_id": "ref-13f4451f3bd4",
+                  "qualified_for_property_type": true,
+                  "qualified_real_estate_appraiser": true
+                },
+                "highest_best_use_reasoning": true,
+                "income_producing_capacity": "present",
+                "kind": "appraisal",
+                "market_conditions_and_trends": "present",
+                "marketing_period": "present",
+                "nonagricultural_influences_identified": true,
+                "potential_liabilities_environmental": "not_appropriate_with_reason",
+                "property_identified_and_described": true,
+                "purpose_and_highest_best_use": true,
+                "supports_estimate_and_rationale": true,
+                "unused_approaches_explained": true,
+                "value_date_stated": true,
+                "values_reconciled": true,
+                "written": true
+              },
+              "evaluation_in_file": true,
+              "id": "ref-c8cf701f30ad",
+              "income_capacity_developed": true,
+              "income_capacity_in_credit_analysis": true,
+              "kind": "real",
+              "lien_statutorily_required": false,
+              "lien_taken_for_other_purpose": false,
+              "primary_security": true,
+              "property_state": "IA",
+              "rental_market_appeal": false,
+              "supports_principal_repayment": true
+            },
+            {
+              "appraisal_deemed_necessary": false,
+              "evaluation": {
+                "basis_of_value": "market_value",
+                "certification_no_requested_value": true,
+                "comparison_source": true,
+                "condition": true,
+                "date_stated": true,
+                "deductions_and_discounts": "present",
+                "depth_of_analysis": true,
+                "evaluator": {
+                  "deemed_qualified_uspap": true,
+                  "engaged_by": "institution",
+                  "fee_appraiser": true,
+                  "interest_in_loan_or_property": false,
+                  "is_director": false,
+                  "is_officer_or_employee": false,
+                  "part_in_credit_decision": false,
+                  "person_id": "ref-13f4451f3bd4",
+                  "qualified_for_property_type": true
+                },
+                "identification_type": "present",
+                "income_producing_capacity": "present",
+                "kind": "valuation",
+                "market_conditions_and_trends": "present",
+                "marketing_period": "present",
+                "measure_or_weight": "not_applicable",
+                "potential_liabilities_environmental": "not_appropriate_with_reason",
+                "property_description": true,
+                "property_identified_and_described": true,
+                "property_location": true,
+                "purpose_and_highest_best_use": true,
+                "quality": true,
+                "quantity": "present",
+                "species_or_variety": "not_applicable",
+                "supports_estimate_and_rationale": true,
+                "under_institution_procedures": true,
+                "value_date_stated": true,
+                "value_per_unit_and_total": "present",
+                "written": true
+              },
+              "evaluation_in_file": true,
+              "id": "ref-1c09f5a7f47d",
+              "kind": "personal"
+            },
+            {
+              "appraisal_deemed_necessary": false,
+              "evaluation": {
+                "basis_of_value": "market_value",
+                "certification_no_requested_value": true,
+                "deductions_and_discounts": "present",
+                "depth_of_analysis": true,
+                "documents_reviewed_and_described": true,
+                "evaluator": {
+                  "engaged_by": "institution",
+                  "fee_appraiser": true,
+                  "interest_in_loan_or_property": false,
+                  "is_director": false,
+                  "is_officer_or_employee": false,
+                  "part_in_credit_decision": false,
+                  "person_id": "ref-13f4451f3bd4",
+                  "qualified_for_property_type": true
+                },
+                "income_producing_capacity": "present",
+                "kind": "valuation",
+                "market_conditions_and_trends": "present",
+                "marketability_with_terms": true,
+                "marketing_period": "present",
+                "potential_liabilities_environmental": "not_appropriate_with_reason",
+                "property_identified_and_described": true,
+                "purpose_and_highest_best_use": true,
+                "supports_estimate_and_rationale": true,
+                "value_date_stated": true,
+                "written": true
+              },
+              "evaluation_in_file": true,
+              "id": "ref-8c659fe8cb2e",
+              "kind": "intangible"
+            }
+          ],
+          "internal_controls_require_prior_approval_or_post_review": true,
+          "interstate_appraisal_policy": true,
+          "lender_is_system_institution": false,
+          "property_taken_as_security_or_leased": true,
+          "repayment_depends_on_real_estate_income": true,
+          "transaction_date": "2026-06-01",
+          "transaction_type": "new_loan",
+          "transaction_value": 400000
+        },
+        "expected": "Not Covered",
+        "target": "final_classification"
+      },
+      "citation": "12 CFR 614.4250(a)",
+      "complete": {
+        "case": {
+          "business_loan": true,
+          "case_id": "ref-7583e648faac",
+          "collateral": [
+            {
+              "agricultural_or_aquatic_operation": true,
+              "evaluation": {
+                "approaches_considered": true,
+                "basis_of_value": "market_value",
+                "certification_no_requested_value": true,
+                "deductions_and_discounts": "present",
+                "depth_of_analysis": true,
+                "evaluator": {
+                  "credential": "state_certified",
+                  "credential_state": "IA",
+                  "engaged_by": "institution",
+                  "fee_appraiser": true,
+                  "in_marketing_lending_collection_or_credit": false,
+                  "interest_in_loan_or_property": false,
+                  "is_director": false,
+                  "is_officer_or_employee": false,
+                  "part_in_credit_decision": false,
+                  "person_id": "ref-13f4451f3bd4",
+                  "qualified_for_property_type": true,
+                  "qualified_real_estate_appraiser": true
+                },
+                "highest_best_use_reasoning": true,
+                "income_producing_capacity": "present",
+                "kind": "appraisal",
+                "market_conditions_and_trends": "present",
+                "marketing_period": "present",
+                "nonagricultural_influences_identified": true,
+                "potential_liabilities_environmental": "not_appropriate_with_reason",
+                "property_identified_and_described": true,
+                "purpose_and_highest_best_use": true,
+                "supports_estimate_and_rationale": true,
+                "unused_approaches_explained": true,
+                "value_date_stated": true,
+                "values_reconciled": true,
+                "written": true
+              },
+              "evaluation_in_file": true,
+              "id": "ref-c8cf701f30ad",
+              "income_capacity_developed": true,
+              "income_capacity_in_credit_analysis": true,
+              "kind": "real",
+              "lien_statutorily_required": false,
+              "lien_taken_for_other_purpose": false,
+              "primary_security": true,
+              "property_state": "IA",
+              "rental_market_appeal": false,
+              "supports_principal_repayment": true
+            },
+            {
+              "appraisal_deemed_necessary": false,
+              "evaluation": {
+                "basis_of_value": "market_value",
+                "certification_no_requested_value": true,
+                "comparison_source": true,
+                "condition": true,
+                "date_stated": true,
+                "deductions_and_discounts": "present",
+                "depth_of_analysis": true,
+                "evaluator": {
+                  "deemed_qualified_uspap": true,
+                  "engaged_by": "institution",
+                  "fee_appraiser": true,
+                  "interest_in_loan_or_property": false,
+                  "is_director": false,
+                  "is_officer_or_employee": false,
+                  "part_in_credit_decision": false,
+                  "person_id": "ref-13f4451f3bd4",
+                  "qualified_for_property_type": true
+                },
+                "identification_type": "present",
+                "income_producing_capacity": "present",
+                "kind": "valuation",
+                "market_conditions_and_trends": "present",
+                "marketing_period": "present",
+                "measure_or_weight": "not_applicable",
+                "potential_liabilities_environmental": "not_appropriate_with_reason",
+                "property_description": true,
+                "property_identified_and_described": true,
+                "property_location": true,
+                "purpose_and_highest_best_use": true,
+                "quality": true,
+                "quantity": "present",
+                "species_or_variety": "not_applicable",
+                "supports_estimate_and_rationale": true,
+                "under_institution_procedures": true,
+                "value_date_stated": true,
+                "value_per_unit_and_total": "present",
+                "written": true
+              },
+              "evaluation_in_file": true,
+              "id": "ref-1c09f5a7f47d",
+              "kind": "personal"
+            },
+            {
+              "appraisal_deemed_necessary": false,
+              "evaluation": {
+                "basis_of_value": "market_value",
+                "certification_no_requested_value": true,
+                "deductions_and_discounts": "present",
+                "depth_of_analysis": true,
+                "documents_reviewed_and_described": true,
+                "evaluator": {
+                  "engaged_by": "institution",
+                  "fee_appraiser": true,
+                  "interest_in_loan_or_property": false,
+                  "is_director": false,
+                  "is_officer_or_employee": false,
+                  "part_in_credit_decision": false,
+                  "person_id": "ref-13f4451f3bd4",
+                  "qualified_for_property_type": true
+                },
+                "income_producing_capacity": "present",
+                "kind": "valuation",
+                "market_conditions_and_trends": "present",
+                "marketability_with_terms": true,
+                "marketing_period": "present",
+                "potential_liabilities_environmental": "not_appropriate_with_reason",
+                "property_identified_and_described": true,
+                "purpose_and_highest_best_use": true,
+                "supports_estimate_and_rationale": true,
+                "value_date_stated": true,
+                "written": true
+              },
+              "evaluation_in_file": true,
+              "id": "ref-8c659fe8cb2e",
+              "kind": "intangible"
+            }
+          ],
+          "internal_controls_require_prior_approval_or_post_review": true,
+          "interstate_appraisal_policy": true,
+          "lender_is_system_institution": true,
+          "property_taken_as_security_or_leased": true,
+          "repayment_depends_on_real_estate_income": true,
+          "transaction_date": "2026-06-01",
+          "transaction_type": "new_loan",
+          "transaction_value": 400000
+        },
+        "expected": "Covered",
+        "target": "final_classification"
+      },
+      "domain": "cev",
+      "insufficient": {
+        "expected": "not_run",
+        "partial_case": {
+          "transaction_date": "2026-06-01"
+        },
+        "reason": "not_recorded",
+        "state": "missing"
+      }
+    },
+    {
+      "basis": "tests/test_ybs_evaluator.py: YBS 2024 threshold: less than 350000; Young remains unresolved without DOB",
+      "catalog_id": "YBS-PERSON-SMALL-INCOME",
+      "changed": {
+        "case": {
+          "case_id": "ref-1fe90f748a44",
+          "evaluation_date": "2026-06-01",
+          "evidence": [
+            {
+              "id": "ref-a172cedcae47",
+              "type": "ref-1fe289205936"
+            }
+          ],
+          "loan_origination_date": "2026-06-01",
+          "primary_obligor_ids": [
+            "ref-subject"
+          ],
+          "subjects": [
+            {
+              "annual_gross_cash_farm_income": 350000,
+              "id": "ref-subject",
+              "is_agricultural_producer": true,
+              "type": "person",
+              "years_farming": 10
+            }
+          ]
+        },
+        "expected": "not_eligible",
+        "target": "YBS-PERSON-SMALL-INCOME"
+      },
+      "citation": "FCA Bookletter BL-040 (revised 2023-12-29), small farmer income limit, record ybs-fca-2024",
+      "complete": {
+        "case": {
+          "case_id": "ref-1fe90f748a44",
+          "evaluation_date": "2026-06-01",
+          "evidence": [
+            {
+              "id": "ref-a172cedcae47",
+              "type": "ref-1fe289205936"
+            }
+          ],
+          "loan_origination_date": "2026-06-01",
+          "primary_obligor_ids": [
+            "ref-subject"
+          ],
+          "subjects": [
+            {
+              "annual_gross_cash_farm_income": 300000,
+              "id": "ref-subject",
+              "is_agricultural_producer": true,
+              "type": "person",
+              "years_farming": 10
+            }
+          ]
+        },
+        "expected": "eligible",
+        "target": "YBS-PERSON-SMALL-INCOME"
+      },
+      "domain": "ybs",
+      "insufficient": {
+        "expected": "not_run",
+        "partial_case": {
+          "evaluation_date": "2026-06-01",
+          "subjects": [
+            {
+              "id": "ref-subject",
+              "type": "person"
+            }
+          ]
+        },
+        "reason": "not_recorded",
+        "state": "missing"
+      }
+    },
+    {
+      "basis": "tests/test_hvcre_evaluator.py: test_project_meeting_the_definition_with_no_exclusion_is_hvcre / test_a_definition_that_does_not_apply_is_not_applicable",
+      "catalog_id": "HVCRE-EFFECTIVE",
+      "changed": {
+        "case": {
+          "capital": {
+            "as_completed_value": 1000000,
+            "contractually_retained_until_reclassified": true,
+            "contributed_before_advances": true,
+            "contributions": {
+              "cash": 100000
+            },
+            "loan_category": "construction_commercial",
+            "ltv_ratio": 70,
+            "value_basis": "appraisal"
+          },
+          "credit_facility_amount": 900000,
+          "dependent_on_future_income_or_sales": true,
+          "loan_date": "2026-06-01",
+          "primarily_finances_adc": false,
+          "property": {
+            "agricultural_or_aquatic_land": false,
+            "agricultural_or_aquatic_needs": false,
+            "bona_fide_farmer": false,
+            "commercial_real_property_project": true,
+            "existing_income_producing": false,
+            "improvement_to_existing_income_producing": false,
+            "one_to_four_family_residential": false
+          },
+          "purpose_income_producing": true,
+          "secured_by_land_or_improved_real_property": true
+        },
+        "expected": "Non-HVCRE",
+        "target": "final_classification"
+      },
+      "citation": "12 CFR 628.2, HVCRE exposure paragraph (3)",
+      "complete": {
+        "case": {
+          "capital": {
+            "as_completed_value": 1000000,
+            "contractually_retained_until_reclassified": true,
+            "contributed_before_advances": true,
+            "contributions": {
+              "cash": 100000
+            },
+            "loan_category": "construction_commercial",
+            "ltv_ratio": 70,
+            "value_basis": "appraisal"
+          },
+          "credit_facility_amount": 900000,
+          "dependent_on_future_income_or_sales": true,
+          "loan_date": "2026-06-01",
+          "primarily_finances_adc": true,
+          "property": {
+            "agricultural_or_aquatic_land": false,
+            "agricultural_or_aquatic_needs": false,
+            "bona_fide_farmer": false,
+            "commercial_real_property_project": true,
+            "existing_income_producing": false,
+            "improvement_to_existing_income_producing": false,
+            "one_to_four_family_residential": false
+          },
+          "purpose_income_producing": true,
+          "secured_by_land_or_improved_real_property": true
+        },
+        "expected": "HVCRE",
+        "target": "final_classification"
+      },
+      "domain": "hvcre",
+      "insufficient": {
+        "expected": "not_run",
+        "partial_case": {
+          "loan_date": "2026-06-01"
+        },
+        "reason": "not_recorded",
+        "state": "missing"
+      }
+    },
+    {
+      "basis": "tests/test_trid_evaluator.py: test_loan_estimate_three_business_day_boundary",
+      "catalog_id": "TRID-LE-3DAY",
+      "changed": {
+        "case": {
+          "application_received_date": "2026-05-04",
+          "cd_changes_requiring_new_waiting_period": [],
+          "charges": [
+            {
+              "actual_amount": 1000,
+              "category": "zero_tolerance",
+              "disclosed_amount": 1000,
+              "id": "ref-14e0ffdc8215"
+            },
+            {
+              "actual_amount": 2000,
+              "category": "ten_percent_tolerance",
+              "consumer_permitted_to_shop": true,
+              "disclosed_amount": 2000,
+              "id": "ref-aaf232064610",
+              "paid_to_creditor_or_affiliate": false
+            }
+          ],
+          "closed_end": true,
+          "closing_disclosure": {
+            "delivery_date": "2026-06-08",
+            "delivery_method": "in_person"
+          },
+          "consumer_natural_person": true,
+          "consumer_purpose": true,
+          "consummation_date": "2026-06-12",
+          "loan_estimate": {
+            "delivery_date": "2026-05-08",
+            "delivery_method": "in_person"
+          },
+          "secured_by_real_property_or_cooperative_unit": true
+        },
+        "expected": "not_satisfied",
+        "target": "TRID-LE-3DAY"
+      },
+      "citation": "Supplement I to 12 CFR part 1026, comment 2(a)(6)-1",
+      "complete": {
+        "case": {
+          "application_received_date": "2026-05-04",
+          "cd_changes_requiring_new_waiting_period": [],
+          "charges": [
+            {
+              "actual_amount": 1000,
+              "category": "zero_tolerance",
+              "disclosed_amount": 1000,
+              "id": "ref-14e0ffdc8215"
+            },
+            {
+              "actual_amount": 2000,
+              "category": "ten_percent_tolerance",
+              "consumer_permitted_to_shop": true,
+              "disclosed_amount": 2000,
+              "id": "ref-aaf232064610",
+              "paid_to_creditor_or_affiliate": false
+            }
+          ],
+          "closed_end": true,
+          "closing_disclosure": {
+            "delivery_date": "2026-06-08",
+            "delivery_method": "in_person"
+          },
+          "consumer_natural_person": true,
+          "consumer_purpose": true,
+          "consummation_date": "2026-06-12",
+          "loan_estimate": {
+            "delivery_date": "2026-05-07",
+            "delivery_method": "in_person"
+          },
+          "secured_by_real_property_or_cooperative_unit": true
+        },
+        "expected": "satisfied",
+        "target": "TRID-LE-3DAY"
+      },
+      "domain": "trid",
+      "insufficient": {
+        "expected": "not_run",
+        "partial_case": {
+          "application_received_date": "2026-05-04",
+          "closed_end": true,
+          "consummation_date": "2026-06-12",
+          "secured_by_real_property_or_cooperative_unit": true
+        },
+        "reason": "not_recorded",
+        "state": "missing"
+      }
+    },
+    {
+      "basis": "tests/test_atr_evaluator.py: test_good_case_is_compliant / test_the_failing_case_is_not_compliant_and_each_duty_fails",
+      "catalog_id": "ATR-APPLIES-PURPOSE",
+      "changed": {
+        "case": {
+          "apor": 6.4,
+          "apr": 12,
+          "apr_can_increase": true,
+          "balloon_payment": true,
+          "borrower_is_natural_person": true,
+          "case_id": "ref-341395e2d7ee",
+          "consummation_date": "2026-11-16",
+          "credit_history_considered": false,
+          "credit_history_record": {
+            "record_prepared_by": "consumer",
+            "record_reviewed_by": "none",
+            "record_type": "stated"
+          },
+          "debts": [
+            {
+              "id": "ref-d393ecefb783",
+              "included_in_total": false,
+              "kind": "debt",
+              "monthly_amount": 900,
+              "record_prepared_by": "consumer",
+              "record_type": "stated",
+              "shown_on_credit_report": false,
+              "stated_on_application": true
+            }
+          ],
+          "debts_considered": false,
+          "determination": {
+            "conclusion": "cannot_repay",
+            "date": "2026-11-20",
+            "made": true
+          },
+          "dti": {
+            "measure": "debt_to_income",
+            "value": 30
+          },
+          "dwelling_value_counted_as_asset": true,
+          "employment_status_considered": false,
+          "employment_verification": {
+            "method": "none"
+          },
+          "higher_priced_mortgage_loan": true,
+          "income_items": [
+            {
+              "id": "ref-97cfd5e00b4c",
+              "kind": "income",
+              "record_prepared_by": "consumer",
+              "record_type": "stated"
+            }
+          ],
+          "income_or_assets_considered": false,
+          "is_home_equity_line_of_credit": false,
+          "lien_position": "first",
+          "loan_amount": 200000,
+          "loan_term_months": 480,
+          "manufactured_home": false,
+          "mortgage_related_obligations": [
+            {
+              "included_amount": 0,
+              "kind": "ref-99ebfd848752",
+              "monthly_amount": 300,
+              "record_prepared_by": "consumer",
+              "record_reviewed_by": "none",
+              "record_type": "stated"
+            }
+          ],
+          "pace_transaction": true,
+          "payment": {
+            "considered": true,
+            "features": [],
+            "fully_amortizing": false,
+            "fully_indexed_rate": 9.5,
+            "introductory_rate": 4,
+            "monthly": false,
+            "monthly_payment": 1500,
+            "rate_used": 4,
+            "substantially_equal": false
+          },
+          "payments_substantially_equal": false,
+          "prepayment_penalty": {
+            "alternative": {
+              "offered": false
+            },
+            "assignee_alternative_presented": false,
+            "broker_agreement_to_present_alternative": false,
+            "broker_given_alternative": false,
+            "has_penalty": true,
+            "max_percent_year_1": 5,
+            "max_percent_year_2": 4,
+            "max_percent_year_3": 3,
+            "offered_through_mortgage_broker": true,
+            "period_months": 60,
+            "table_funded_for_assignee": true
+          },
+          "primary_purpose": "consumer",
+          "principal_can_increase": true,
+          "principal_deferral_allowed": true,
+          "qm_designation": "general",
+          "rate_can_change_in_first_five_years": false,
+          "rate_type": "adjustable",
+          "refinance": {
+            "application_date": "2026-09-15",
+            "considered_likely_to_prevent_default": false,
+            "creditor_relation": "other",
+            "exemption_claimed": true,
+            "late_payments_30_days_last_12_months": 3,
+            "late_payments_30_days_last_6_months": 1,
+            "new_balloon_payment": true,
+            "new_monthly_payment": 1600,
+            "new_points_and_fees_within_limit": false,
+            "new_principal_can_increase": true,
+            "new_principal_deferral_allowed": true,
+            "new_proceeds_only_payoff_and_closing_charges": false,
+            "new_rate_fixed_months": 12,
+            "new_term_months": 600,
+            "old_consummation_date": "2020-05-01",
+            "old_introductory_fixed_months": 6,
+            "old_loan_type": "adjustable_rate",
+            "old_made_under_paragraph_c_or_e": false,
+            "old_monthly_payment": 1500,
+            "recast_date": "2026-05-01"
+          },
+          "relies_on_credit_report": false,
+          "relies_on_employment_income": true,
+          "repayment_exemption": "none",
+          "review_date": "2026-11-30",
+          "secured_by_dwelling": true,
+          "security_is_timeshare_interest": false,
+          "simultaneous_loan": {
+            "known": true,
+            "monthly_payment": 400,
+            "payment_considered": false,
+            "record_prepared_by": "consumer",
+            "record_reviewed_by": "none",
+            "record_type": "stated",
+            "type": "home_equity_line_of_credit"
+          },
+          "total_loan_amount": 190000,
+          "total_monthly_debt_obligations": 1000,
+          "total_monthly_income": 5000,
+          "total_points_and_fees": 12000,
+          "underwriting": {
+            "includes_mortgage_obligations": false,
+            "maximum_rate_first_five_years": 9.5,
+            "payment_basis": "other",
+            "rate": 4
+          }
+        },
+        "expected": "Non-Compliant",
+        "target": "compliance_result"
+      },
+      "citation": "12 CFR 1026.3(a)(1)",
+      "complete": {
+        "case": {
+          "apor": 6.4,
+          "apr": 6.8,
+          "apr_can_increase": false,
+          "balloon_payment": false,
+          "borrower_is_natural_person": true,
+          "case_id": "ref-3a225786f6f8",
+          "consummation_date": "2026-11-16",
+          "credit_history_considered": true,
+          "credit_history_record": {
+            "record_prepared_by": "third_party",
+            "record_type": "other_record"
+          },
+          "debts": [
+            {
+              "id": "ref-8b53639f152c",
+              "included_in_total": true,
+              "kind": "debt",
+              "monthly_amount": 500,
+              "record_prepared_by": "third_party",
+              "record_type": "other_record",
+              "shown_on_credit_report": true,
+              "stated_on_application": true
+            }
+          ],
+          "debts_considered": true,
+          "determination": {
+            "conclusion": "can_repay",
+            "date": "2026-11-02",
+            "made": true
+          },
+          "dti": {
+            "measure": "debt_to_income",
+            "value": 35
+          },
+          "dwelling_value_counted_as_asset": false,
+          "employment_status_considered": true,
+          "employment_verification": {
+            "creditor_prepared_record": true,
+            "method": "oral"
+          },
+          "higher_priced_mortgage_loan": false,
+          "income_items": [
+            {
+              "id": "ref-4cd9b7672d7f",
+              "kind": "income",
+              "record_prepared_by": "third_party",
+              "record_type": "other_record"
+            }
+          ],
+          "income_or_assets_considered": true,
+          "is_home_equity_line_of_credit": false,
+          "lien_position": "first",
+          "loan_amount": 300000,
+          "loan_term_months": 360,
+          "manufactured_home": false,
+          "mortgage_related_obligations": [
+            {
+              "included_amount": 300,
+              "kind": "ref-99ebfd848752",
+              "monthly_amount": 300,
+              "record_prepared_by": "third_party",
+              "record_type": "other_record"
+            }
+          ],
+          "pace_transaction": false,
+          "payment": {
+            "considered": true,
+            "features": [],
+            "fully_amortizing": true,
+            "fully_indexed_rate": 6.5,
+            "introductory_rate": 6.5,
+            "monthly": true,
+            "monthly_payment": 2000,
+            "rate_used": 6.5,
+            "substantially_equal": true
+          },
+          "payments_substantially_equal": true,
+          "prepayment_penalty": {
+            "has_penalty": false
+          },
+          "primary_purpose": "consumer",
+          "principal_can_increase": false,
+          "principal_deferral_allowed": false,
+          "qm_designation": "general",
+          "rate_can_change_in_first_five_years": false,
+          "rate_type": "fixed",
+          "refinance": {
+            "exemption_claimed": false
+          },
+          "relies_on_credit_report": true,
+          "relies_on_employment_income": true,
+          "repayment_exemption": "none",
+          "review_date": "2026-11-30",
+          "secured_by_dwelling": true,
+          "security_is_timeshare_interest": false,
+          "simultaneous_loan": {
+            "known": false
+          },
+          "total_loan_amount": 295000,
+          "total_monthly_debt_obligations": 2800,
+          "total_monthly_income": 8000,
+          "total_points_and_fees": 5000,
+          "underwriting": {
+            "includes_mortgage_obligations": true,
+            "maximum_rate_first_five_years": 6.5,
+            "payment_basis": "loan_amount_over_loan_term",
+            "rate": 6.5
+          }
+        },
+        "expected": "Compliant",
+        "target": "compliance_result"
+      },
+      "domain": "atr",
+      "insufficient": {
+        "expected": "not_run",
+        "partial_case": {
+          "case_id": "ref-3a225786f6f8",
+          "review_date": "2026-11-30"
+        },
+        "reason": "not_recorded",
+        "state": "missing"
+      }
+    },
+    {
+      "basis": "tests/test_hpml_evaluator.py: test_first_lien_conforming_boundary",
+      "catalog_id": "HPML-RATE-WINDOW",
+      "changed": {
+        "case": {
+          "apor": 5.75,
+          "apor_reference": {
+            "product": "ref-ba5d5a45ba6f",
+            "source": "ref-990ead8d0952",
+            "table_date": "2026-05-28"
+          },
+          "application_date": "2026-05-01",
+          "appraisal_copy": {
+            "appraisal_performed": true,
+            "copies": [
+              {
+                "business_days_before_consummation": 7,
+                "consumer_charged": false,
+                "date": "2026-06-22",
+                "delivery_basis": "actual_receipt",
+                "provided": true
+              }
+            ]
+          },
+          "appraisal_disclosure": {
+            "business_days": 1,
+            "date": "2026-05-04",
+            "in_writing": true,
+            "provided": true
+          },
+          "appraisal_requirements_met": true,
+          "apr": 7.25,
+          "closed_end": true,
+          "consumer_purpose": true,
+          "consummation_date": "2026-07-01",
+          "creditor_open_days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "escrow_established_before_consummation": true,
+          "lien_position": "first",
+          "principal_obligation": 400000,
+          "rate_set_date": "2026-06-01",
+          "second_appraisal": {
+            "consumer_agreement_date": "2026-04-20",
+            "consumer_agreement_price": 450000,
+            "finances_acquisition": true,
+            "prior_sale_source_documents": true,
+            "seller_acquisition_date": "2020-03-02",
+            "seller_acquisition_price": 300000
+          },
+          "secured_by_principal_dwelling": true
+        },
+        "expected": "HPML",
+        "target": "final_classification"
+      },
+      "citation": "HPML pack thresholds.yaml, authority_note",
+      "complete": {
+        "case": {
+          "apor": 5.75,
+          "apor_reference": {
+            "product": "ref-ba5d5a45ba6f",
+            "source": "ref-990ead8d0952",
+            "table_date": "2026-05-28"
+          },
+          "application_date": "2026-05-01",
+          "appraisal_copy": {
+            "appraisal_performed": true,
+            "copies": [
+              {
+                "business_days_before_consummation": 7,
+                "consumer_charged": false,
+                "date": "2026-06-22",
+                "delivery_basis": "actual_receipt",
+                "provided": true
+              }
+            ]
+          },
+          "appraisal_disclosure": {
+            "business_days": 1,
+            "date": "2026-05-04",
+            "in_writing": true,
+            "provided": true
+          },
+          "appraisal_requirements_met": true,
+          "apr": 7.24,
+          "closed_end": true,
+          "consumer_purpose": true,
+          "consummation_date": "2026-07-01",
+          "creditor_open_days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "escrow_established_before_consummation": true,
+          "lien_position": "first",
+          "principal_obligation": 400000,
+          "rate_set_date": "2026-06-01",
+          "second_appraisal": {
+            "consumer_agreement_date": "2026-04-20",
+            "consumer_agreement_price": 450000,
+            "finances_acquisition": true,
+            "prior_sale_source_documents": true,
+            "seller_acquisition_date": "2020-03-02",
+            "seller_acquisition_price": 300000
+          },
+          "secured_by_principal_dwelling": true
+        },
+        "expected": "Not HPML",
+        "target": "final_classification"
+      },
+      "domain": "hpml",
+      "insufficient": {
+        "expected": "not_run",
+        "partial_case": {
+          "apr": 7.24,
+          "closed_end": true,
+          "consumer_purpose": true,
+          "lien_position": "first",
+          "principal_obligation": 400000,
+          "rate_set_date": "2026-06-01",
+          "secured_by_principal_dwelling": true
+        },
+        "reason": "not_recorded",
+        "state": "missing"
+      }
+    },
+    {
+      "basis": "tests/test_ecoa_evaluator.py: test_approval_notice_30_day_boundary",
+      "catalog_id": "ECOA-NOTICE-TIMING",
+      "changed": {
+        "case": {
+          "age_public_assistance": {
+            "age_use": "none",
+            "public_assistance_use": "none"
+          },
+          "application_complete_date": "2024-03-01",
+          "application_received_date": "2024-03-01",
+          "decision_date": "2024-03-20",
+          "decision_type": "approved_as_requested",
+          "joint_application": false,
+          "marital_status_inquiry": {
+            "asked": false
+          },
+          "notice": {
+            "date": "2024-04-01",
+            "sent": true,
+            "written": true
+          },
+          "prohibited_basis_use": {
+            "considered": false
+          },
+          "spouse_signature": {
+            "required": false
+          },
+          "status_inquiry": {
+            "contemplated": false
+          }
+        },
+        "expected": "not_satisfied",
+        "target": "ECOA-NOTICE-TIMING"
+      },
+      "citation": "12 CFR 1002.9(a)(1)(i)",
+      "complete": {
+        "case": {
+          "age_public_assistance": {
+            "age_use": "none",
+            "public_assistance_use": "none"
+          },
+          "application_complete_date": "2024-03-01",
+          "application_received_date": "2024-03-01",
+          "decision_date": "2024-03-20",
+          "decision_type": "approved_as_requested",
+          "joint_application": false,
+          "marital_status_inquiry": {
+            "asked": false
+          },
+          "notice": {
+            "date": "2024-03-31",
+            "sent": true,
+            "written": true
+          },
+          "prohibited_basis_use": {
+            "considered": false
+          },
+          "spouse_signature": {
+            "required": false
+          }
+        },
+        "expected": "satisfied",
+        "target": "ECOA-NOTICE-TIMING"
+      },
+      "domain": "ecoa",
+      "insufficient": {
+        "expected": "not_run",
+        "partial_case": {
+          "application_received_date": "2024-03-01",
+          "decision_type": "approved_as_requested"
+        },
+        "reason": "not_recorded",
+        "state": "missing"
+      }
+    },
+    {
+      "basis": "tests/test_vmi_evaluator.py: test_fully_collected_is_proper / test_not_required_is_permitted_when_hmda_reportable_else_not_required",
+      "catalog_id": "VMI-COVERAGE",
+      "changed": {
+        "case": {
+          "applicant_natural_person": true,
+          "application_channel": "face_to_face",
+          "data_use": {
+            "used_in_underwriting": false
+          },
+          "dwelling_units": 1,
+          "evaluation_date": "2024-05-01",
+          "firewall": {
+            "audit_logging": true,
+            "decision_makers_without_access": true,
+            "underwriting_access_restricted": true
+          },
+          "hmda_reportable": false,
+          "monitoring": {},
+          "primarily_purchase_or_refinance": true,
+          "principal_residence": false,
+          "secured_by_dwelling": true,
+          "written_application": true
+        },
+        "expected": "Not Applicable",
+        "target": "compliance_result"
+      },
+      "citation": "12 CFR 1002.13(a)(1)",
+      "complete": {
+        "case": {
+          "applicant_natural_person": true,
+          "application_channel": "face_to_face",
+          "data_use": {
+            "used_in_underwriting": false
+          },
+          "dwelling_units": 1,
+          "evaluation_date": "2024-05-01",
+          "firewall": {
+            "audit_logging": true,
+            "decision_makers_without_access": true,
+            "underwriting_access_restricted": true
+          },
+          "hmda_reportable": true,
+          "monitoring": {
+            "disclosure_given": true,
+            "items": {
+              "age": {
+                "provided": true,
+                "requested": true
+              },
+              "ethnicity": {
+                "provided": true,
+                "requested": true
+              },
+              "marital_status": {
+                "provided": true,
+                "requested": true,
+                "terms_valid": true
+              },
+              "race": {
+                "provided": true,
+                "requested": true
+              },
+              "sex": {
+                "provided": true,
+                "requested": true
+              }
+            }
+          },
+          "primarily_purchase_or_refinance": true,
+          "principal_residence": true,
+          "secured_by_dwelling": true,
+          "written_application": true
+        },
+        "expected": "Compliant",
+        "target": "compliance_result"
+      },
+      "domain": "vmi",
+      "insufficient": {
+        "expected": "not_run",
+        "partial_case": {
+          "evaluation_date": "2024-05-01"
+        },
+        "reason": "not_recorded",
+        "state": "missing"
+      }
+    },
+    {
+      "basis": "tests/test_hmda_evaluator.py: test_a_complete_covered_origination_is_compliant / test_not_an_institution_or_not_dwelling_secured",
+      "catalog_id": "HMDA-INSTITUTION",
+      "changed": {
+        "case": {
+          "action_taken": "originated",
+          "action_taken_date": "2024-05-01",
+          "agricultural_purpose": "not_primarily",
+          "amount": 425000,
+          "apor": 6.86,
+          "application_date": "2024-03-15",
+          "apr": 8.12,
+          "assumption": false,
+          "business_commercial_purpose": "not_primarily",
+          "credit_structure": "closed_end",
+          "dwelling_on_agricultural_property": "no",
+          "exclusions": {
+            "fiduciary_capacity": false,
+            "merger_acquisition_purchase": false,
+            "ny_supplemental_consolidation": false,
+            "partial_interest_purchase": false,
+            "pool_interest_purchase": false,
+            "servicing_rights_purchase": false,
+            "temporary_financing": false,
+            "unimproved_land": false
+          },
+          "financial_institution": false,
+          "lar_context": {
+            "applicant_is_natural_person": true,
+            "application_mode": "in_person",
+            "aus_used": false,
+            "cltv_relied_on": true,
+            "co_applicant_is_natural_person": true,
+            "co_applicant_present": true,
+            "county_population_over_30000": true,
+            "credit_score_relied_on": true,
+            "dti_relied_on": true,
+            "has_prepayment_penalty": false,
+            "income_considered": true,
+            "institution_type": "other",
+            "is_manufactured_home": false,
+            "is_multifamily": false,
+            "partial_exemption": false,
+            "property_in_msa_with_office": true,
+            "rate_may_change": false,
+            "sold_same_year": false,
+            "subject_to_1026_19f": true,
+            "subject_to_1026_43c": true,
+            "subject_to_cra_data_reporting": false,
+            "subject_to_hoepa": false,
+            "value_relied_on": true
+          },
+          "loan_purpose": "home_purchase",
+          "prior_year_originations": {
+            "closed_end": [
+              300,
+              320
+            ]
+          },
+          "reported_rate_spread": 1.26,
+          "reverse_mortgage": false,
+          "secured_by_dwelling": true,
+          "subject_to_reg_z": true
+        },
+        "expected": "Not Covered",
+        "target": "final_classification"
+      },
+      "citation": "12 CFR 1003.2(g)",
+      "complete": {
+        "case": {
+          "action_taken": "originated",
+          "action_taken_date": "2024-05-01",
+          "agricultural_purpose": "not_primarily",
+          "amount": 425000,
+          "apor": 6.86,
+          "application_date": "2024-03-15",
+          "apr": 8.12,
+          "assumption": false,
+          "business_commercial_purpose": "not_primarily",
+          "credit_structure": "closed_end",
+          "dwelling_on_agricultural_property": "no",
+          "exclusions": {
+            "fiduciary_capacity": false,
+            "merger_acquisition_purchase": false,
+            "ny_supplemental_consolidation": false,
+            "partial_interest_purchase": false,
+            "pool_interest_purchase": false,
+            "servicing_rights_purchase": false,
+            "temporary_financing": false,
+            "unimproved_land": false
+          },
+          "financial_institution": true,
+          "lar_context": {
+            "applicant_is_natural_person": true,
+            "application_mode": "in_person",
+            "aus_used": false,
+            "cltv_relied_on": true,
+            "co_applicant_is_natural_person": true,
+            "co_applicant_present": true,
+            "county_population_over_30000": true,
+            "credit_score_relied_on": true,
+            "dti_relied_on": true,
+            "has_prepayment_penalty": false,
+            "income_considered": true,
+            "institution_type": "other",
+            "is_manufactured_home": false,
+            "is_multifamily": false,
+            "partial_exemption": false,
+            "property_in_msa_with_office": true,
+            "rate_may_change": false,
+            "sold_same_year": false,
+            "subject_to_1026_19f": true,
+            "subject_to_1026_43c": true,
+            "subject_to_cra_data_reporting": false,
+            "subject_to_hoepa": false,
+            "value_relied_on": true
+          },
+          "loan_purpose": "home_purchase",
+          "prior_year_originations": {
+            "closed_end": [
+              300,
+              320
+            ]
+          },
+          "reported_rate_spread": 1.26,
+          "reverse_mortgage": false,
+          "secured_by_dwelling": true,
+          "subject_to_reg_z": true
+        },
+        "expected": "Covered",
+        "target": "final_classification"
+      },
+      "domain": "hmda",
+      "insufficient": {
+        "expected": "not_run",
+        "partial_case": {
+          "action_taken": "originated",
+          "action_taken_date": "2024-05-01",
+          "amount": 425000,
+          "credit_structure": "closed_end",
+          "financial_institution": true,
+          "secured_by_dwelling": true
+        },
+        "reason": "not_recorded",
+        "state": "missing"
+      }
+    },
+    {
+      "basis": "tests/test_fcra_evaluator.py: test_good_case_is_compliant / test_a_loan_that_is_not_covered_runs_only_the_applicability_rules",
+      "catalog_id": "FCRA-COVERAGE-ADVERSE-ACTION",
+      "changed": {
+        "case": {
+          "action": "approved",
+          "action_based_on_consumer_report": false,
+          "action_is_adverse": false,
+          "affiliate_information": {
+            "basis_for_action": false
+          },
+          "applicant_is_consumer": true,
+          "approval_communicated_date": "2026-11-02",
+          "case_id": "ref-323229ab73e8",
+          "charge_increased": false,
+          "consumer_report_used": true,
+          "consumers": [
+            {
+              "id": "ref-d0f631ca1ddb"
+            }
+          ],
+          "consummation_date": "2026-11-16",
+          "credit_granted": true,
+          "credit_score_used_in_terms": true,
+          "credit_type": "closed_end",
+          "cutoff": {
+            "last_calculation_date": "2025-12-01",
+            "source": "own_consumers"
+          },
+          "decision_date": "2026-11-02",
+          "lender_is_initial_creditor": true,
+          "notice_approach": "risk_based_pricing_notice",
+          "pricing": {
+            "credit_score": 640,
+            "cutoff_score": 720,
+            "method": "credit_score_proxy"
+          },
+          "primary_purpose": "agricultural",
+          "review_date": "2026-11-30",
+          "risk_based_pricing_notice": {
+            "clear_and_conspicuous": true,
+            "content": {
+              "agency_identity": true,
+              "bureau_website": true,
+              "free_report_within_60_days": true,
+              "how_to_obtain_report": true,
+              "report_includes_credit_history": true,
+              "terms_may_be_less_favorable": true,
+              "terms_set_from_report": true,
+              "verify_and_dispute": true
+            },
+            "date": "2026-11-05",
+            "form": "written",
+            "provided": true,
+            "score": {
+              "date": true,
+              "key_factor_count": 4,
+              "key_factors": true,
+              "provider_name": true,
+              "range": true,
+              "score": true,
+              "score_is_one_used": true,
+              "statement": true
+            }
+          },
+          "secured_by_one_to_four_residential_units": true,
+          "third_party": {
+            "information_caused_action": false
+          }
+        },
+        "expected": "Not Applicable",
+        "target": "compliance_result"
+      },
+      "citation": "15 U.S.C. 1681m(a)",
+      "complete": {
+        "case": {
+          "action": "approved",
+          "action_based_on_consumer_report": false,
+          "action_is_adverse": false,
+          "affiliate_information": {
+            "basis_for_action": false
+          },
+          "applicant_is_consumer": true,
+          "approval_communicated_date": "2026-11-02",
+          "case_id": "ref-323229ab73e8",
+          "charge_increased": false,
+          "consumer_report_used": true,
+          "consumers": [
+            {
+              "id": "ref-d0f631ca1ddb"
+            }
+          ],
+          "consummation_date": "2026-11-16",
+          "credit_granted": true,
+          "credit_score_used_in_terms": true,
+          "credit_type": "closed_end",
+          "cutoff": {
+            "last_calculation_date": "2025-12-01",
+            "source": "own_consumers"
+          },
+          "decision_date": "2026-11-02",
+          "lender_is_initial_creditor": true,
+          "notice_approach": "risk_based_pricing_notice",
+          "pricing": {
+            "credit_score": 640,
+            "cutoff_score": 720,
+            "method": "credit_score_proxy"
+          },
+          "primary_purpose": "consumer",
+          "review_date": "2026-11-30",
+          "risk_based_pricing_notice": {
+            "clear_and_conspicuous": true,
+            "content": {
+              "agency_identity": true,
+              "bureau_website": true,
+              "free_report_within_60_days": true,
+              "how_to_obtain_report": true,
+              "report_includes_credit_history": true,
+              "terms_may_be_less_favorable": true,
+              "terms_set_from_report": true,
+              "verify_and_dispute": true
+            },
+            "date": "2026-11-05",
+            "form": "written",
+            "provided": true,
+            "score": {
+              "date": true,
+              "key_factor_count": 4,
+              "key_factors": true,
+              "provider_name": true,
+              "range": true,
+              "score": true,
+              "score_is_one_used": true,
+              "statement": true
+            }
+          },
+          "secured_by_one_to_four_residential_units": true,
+          "third_party": {
+            "information_caused_action": false
+          }
+        },
+        "expected": "Compliant",
+        "target": "compliance_result"
+      },
+      "domain": "fcra",
+      "insufficient": {
+        "expected": "not_run",
+        "partial_case": {
+          "case_id": "ref-323229ab73e8",
+          "review_date": "2026-11-30"
+        },
+        "reason": "not_recorded",
+        "state": "missing"
+      }
+    },
+    {
+      "basis": "tests/test_esign_evaluator.py: test_a_loan_with_each_duty_met_is_compliant / test_a_loan_that_is_not_covered_is_not_applicable",
+      "catalog_id": "ESIGN-COVERAGE",
+      "changed": {
+        "case": {
+          "case_id": "ref-bd47f8f8710c",
+          "change": {
+            "occurred": false
+          },
+          "consent": {
+            "affirmative": true,
+            "date": "2026-03-02",
+            "form_used": "ref-c35b21d6ca39",
+            "given": true,
+            "manner": "electronic",
+            "shows_access": true
+          },
+          "electronic_recipient_count": 1,
+          "electronic_record_used": true,
+          "electronic_records": [
+            {
+              "date": "2026-03-05",
+              "electronic_form": "ref-c35b21d6ca39",
+              "electronic_only": true,
+              "form": "document",
+              "id": "ref-82f3e9c695dc",
+              "required_by_prior_law": false,
+              "required_record": true,
+              "retainable": true
+            }
+          ],
+          "hardware_statement": {
+            "date": "2026-03-01",
+            "provided": true,
+            "states_access_requirements": true,
+            "states_retention_requirements": true
+          },
+          "in_interstate_commerce": true,
+          "primary_purpose": "personal_family_household",
+          "recipient_is_individual": false,
+          "review_date": "2026-06-01",
+          "statement": {
+            "categories_identified": true,
+            "clear_and_conspicuous": true,
+            "consent_scope": "identified_categories",
+            "date": "2026-03-01",
+            "describes_contact_update": true,
+            "describes_withdrawal_procedure": true,
+            "provided": true,
+            "states_paper_copy_fee": true,
+            "states_paper_copy_method": true,
+            "states_paper_option": true,
+            "states_withdrawal_right": true,
+            "withdrawal_terms_stated": [
+              "ref-c7064a4f4f5d"
+            ]
+          },
+          "withdrawal": {
+            "withdrew": false
+          },
+          "withdrawal_terms": [
+            {
+              "id": "ref-c7064a4f4f5d",
+              "kind": "fee"
+            }
+          ],
+          "writing_required": true
+        },
+        "expected": "Not Applicable",
+        "target": "compliance_result"
+      },
+      "citation": "15 U.S.C. 7001(c)(1)",
+      "complete": {
+        "case": {
+          "case_id": "ref-bd47f8f8710c",
+          "change": {
+            "occurred": false
+          },
+          "consent": {
+            "affirmative": true,
+            "date": "2026-03-02",
+            "form_used": "ref-c35b21d6ca39",
+            "given": true,
+            "manner": "electronic",
+            "shows_access": true
+          },
+          "electronic_recipient_count": 1,
+          "electronic_record_used": true,
+          "electronic_records": [
+            {
+              "date": "2026-03-05",
+              "electronic_form": "ref-c35b21d6ca39",
+              "electronic_only": true,
+              "form": "document",
+              "id": "ref-82f3e9c695dc",
+              "required_by_prior_law": false,
+              "required_record": true,
+              "retainable": true
+            }
+          ],
+          "hardware_statement": {
+            "date": "2026-03-01",
+            "provided": true,
+            "states_access_requirements": true,
+            "states_retention_requirements": true
+          },
+          "in_interstate_commerce": true,
+          "primary_purpose": "personal_family_household",
+          "recipient_is_individual": true,
+          "review_date": "2026-06-01",
+          "statement": {
+            "categories_identified": true,
+            "clear_and_conspicuous": true,
+            "consent_scope": "identified_categories",
+            "date": "2026-03-01",
+            "describes_contact_update": true,
+            "describes_withdrawal_procedure": true,
+            "provided": true,
+            "states_paper_copy_fee": true,
+            "states_paper_copy_method": true,
+            "states_paper_option": true,
+            "states_withdrawal_right": true,
+            "withdrawal_terms_stated": [
+              "ref-c7064a4f4f5d"
+            ]
+          },
+          "withdrawal": {
+            "withdrew": false
+          },
+          "withdrawal_terms": [
+            {
+              "id": "ref-c7064a4f4f5d",
+              "kind": "fee"
+            }
+          ],
+          "writing_required": true
+        },
+        "expected": "Compliant",
+        "target": "compliance_result"
+      },
+      "domain": "esign",
+      "insufficient": {
+        "expected": "not_run",
+        "partial_case": {
+          "review_date": "2026-06-01"
+        },
+        "reason": "not_recorded",
+        "state": "missing"
+      }
+    },
+    {
+      "basis": "tests/test_respa_evaluator.py: test_good_case_is_compliant / test_the_agricultural_loan_is_not_applicable",
+      "catalog_id": "RESPA-COVERAGE-SECURITY",
+      "changed": {
+        "case": {
+          "case_id": "ref-3880a69acaf5",
+          "primary_purpose": "agricultural",
+          "property": {
+            "location": "state",
+            "residential": false
+          },
+          "review_date": "2026-11-30",
+          "security": {
+            "installment_land_contract": false,
+            "lien_position": "first"
+          },
+          "transaction": {
+            "kind": "new_loan"
+          }
+        },
+        "expected": "Not Applicable",
+        "target": "compliance_result"
+      },
+      "citation": "12 CFR 1024.2(b) (Federally related mortgage loan)(1)(i)",
+      "complete": {
+        "case": {
+          "affiliated_business": {
+            "disclosure": {
+              "appendix_d_format": true,
+              "date": "2026-10-05",
+              "given": true,
+              "separate_paper": true,
+              "states_estimated_charge": true,
+              "states_relationship_and_interest": true,
+              "written": true
+            },
+            "lender_requires_provider": false,
+            "payments": [
+              {
+                "kind": "return_on_ownership_or_franchise",
+                "varies_with_referrals": false
+              }
+            ],
+            "referral_date": "2026-10-05",
+            "referred_by": "other",
+            "use_required": false
+          },
+          "application_date": "2026-10-01",
+          "case_id": "ref-a9c09d60fd0b",
+          "counseling_list": {
+            "clear_and_conspicuous": true,
+            "delivery_method": "mailed",
+            "obtained_date": "2026-09-20",
+            "provided": true,
+            "provided_by": "lender",
+            "provided_date": "2026-10-05",
+            "serves_applicant_location": true,
+            "source": "bureau_website",
+            "third_business_day": "2026-10-06",
+            "written": true
+          },
+          "escrow": {
+            "account_established": true,
+            "analysis_date": "2026-10-30",
+            "analysis_made": true,
+            "analysis_method": "aggregate",
+            "annual_disbursements": 3600,
+            "charged_at_settlement": 1500,
+            "condition_of_loan": true,
+            "cushion": 600,
+            "disbursement_basis_condition": false,
+            "discretionary_payment_in_monthly_payment": false,
+            "established_date": "2026-11-02",
+            "initial_statement_date": "2026-11-02",
+            "initial_statement_delivered": true,
+            "monthly_payment": 300,
+            "payee_with_several_payments": false,
+            "statement_content": {
+              "anticipated_disbursement_dates": true,
+              "cushion": true,
+              "escrow_portion": true,
+              "identifies_each_payee": true,
+              "itemized_estimated_charges": true,
+              "monthly_mortgage_payment": true,
+              "separate_document": true,
+              "trial_running_balance": true
+            },
+            "statement_prepared": true,
+            "sufficient_amount_to_initial_payment": 900,
+            "uses_pre_accrual": false
+          },
+          "home_equity_line": false,
+          "lender": {
+            "annual_residential_real_estate_loans": 5000000,
+            "federal_agency_or_program_assisted": false,
+            "federally_regulated_or_insured": true,
+            "intends_to_sell_to_named_agency": false,
+            "originated_by_dealer_or_mortgage_broker": false
+          },
+          "primary_purpose": "consumer",
+          "property": {
+            "location": "state",
+            "manufactured_home": false,
+            "one_to_four_family_structure": true,
+            "residential": true
+          },
+          "referral_payments": [],
+          "referral_to_affiliated_provider": true,
+          "reverse_mortgage": false,
+          "reverse_mortgage_subject_to_1026_33": false,
+          "review_date": "2026-11-30",
+          "section_8_documents": [
+            {
+              "id": "ref-8b53639f152c",
+              "kept": true,
+              "retention_years": 5
+            }
+          ],
+          "security": {
+            "installment_land_contract": false,
+            "lien_position": "first"
+          },
+          "settlement_charges": [
+            {
+              "added_service_by_referral_source": false,
+              "duplicate_of_another_charge": false,
+              "id": "ref-ca978112ca1b",
+              "service": "performed"
+            }
+          ],
+          "settlement_date": "2026-11-02",
+          "temporary": {
+            "bridge_or_swing_loan": false,
+            "temporary_financing": false
+          },
+          "timeshare_loan": false,
+          "transaction": {
+            "kind": "new_loan"
+          },
+          "vacant_land": {
+            "property_is_vacant": false
+          }
+        },
+        "expected": "Compliant",
+        "target": "compliance_result"
+      },
+      "domain": "respa",
+      "insufficient": {
+        "expected": "not_run",
+        "partial_case": {
+          "case_id": "ref-a9c09d60fd0b",
+          "review_date": "2026-11-30"
+        },
+        "reason": "not_recorded",
+        "state": "missing"
+      }
+    },
+    {
+      "basis": "tests/test_fzd_evaluator.py: test_designated_loan_in_good_order_is_compliant / test_not_in_an_sfha_requires_nothing",
+      "catalog_id": "FZD-APPLICABILITY",
+      "changed": {
+        "case": {
+          "collateral": {
+            "personal_property": false,
+            "residential": true,
+            "structure": "building"
+          },
+          "credit_purpose": "consumer",
+          "determination": {
+            "completed": true,
+            "date": "2024-03-20",
+            "retained": true,
+            "standard_form_used": true
+          },
+          "escrow": {
+            "escrowed": true,
+            "notice_given_with_flood_notice": true
+          },
+          "fema_servicer_notice": {
+            "given": true
+          },
+          "insurance": {
+            "coverage_amount": 250000,
+            "effective_date": "2024-04-30",
+            "expiration_date": "2025-04-30",
+            "in_force": true,
+            "max_available_coverage": 250000,
+            "type": "nfip"
+          },
+          "lien_position": "first",
+          "loan_balance": 425000,
+          "notice": {
+            "borrower_date": "2024-04-20",
+            "borrower_receipt_retained": true,
+            "contents": {
+              "compare_policies_statement": true,
+              "disaster_relief_statement": true,
+              "nfip_private_availability": true,
+              "purchase_requirement_description": true,
+              "same_coverage_private_statement": true,
+              "warning": true
+            },
+            "servicer_date": "2024-04-22",
+            "servicer_receipt_retained": true
+          },
+          "sfha": {
+            "flood_insurance_available": true,
+            "in_sfha": false,
+            "zone": "X"
+          },
+          "term_months": 360,
+          "transaction_date": "2024-05-01",
+          "transaction_type": "make"
+        },
+        "expected": "Not Applicable",
+        "target": "compliance_result"
+      },
+      "citation": "12 CFR 614.4925, designated loan",
+      "complete": {
+        "case": {
+          "collateral": {
+            "personal_property": false,
+            "residential": true,
+            "structure": "building"
+          },
+          "credit_purpose": "consumer",
+          "determination": {
+            "completed": true,
+            "date": "2024-03-20",
+            "retained": true,
+            "standard_form_used": true
+          },
+          "escrow": {
+            "escrowed": true,
+            "notice_given_with_flood_notice": true
+          },
+          "fema_servicer_notice": {
+            "given": true
+          },
+          "insurance": {
+            "coverage_amount": 250000,
+            "effective_date": "2024-04-30",
+            "expiration_date": "2025-04-30",
+            "in_force": true,
+            "max_available_coverage": 250000,
+            "type": "nfip"
+          },
+          "lien_position": "first",
+          "loan_balance": 425000,
+          "notice": {
+            "borrower_date": "2024-04-20",
+            "borrower_receipt_retained": true,
+            "contents": {
+              "compare_policies_statement": true,
+              "disaster_relief_statement": true,
+              "nfip_private_availability": true,
+              "purchase_requirement_description": true,
+              "same_coverage_private_statement": true,
+              "warning": true
+            },
+            "servicer_date": "2024-04-22",
+            "servicer_receipt_retained": true
+          },
+          "sfha": {
+            "flood_insurance_available": true,
+            "in_sfha": true,
+            "zone": "AE"
+          },
+          "term_months": 360,
+          "transaction_date": "2024-05-01",
+          "transaction_type": "make"
+        },
+        "expected": "Compliant",
+        "target": "compliance_result"
+      },
+      "domain": "fzd",
+      "insufficient": {
+        "expected": "not_run",
+        "partial_case": {
+          "transaction_date": "2024-05-01",
+          "transaction_type": "make"
+        },
+        "reason": "not_recorded",
+        "state": "missing"
+      }
+    },
+    {
+      "basis": "tests/test_mla_evaluator.py: test_the_good_case_is_covered_and_compliant / test_a_loan_for_another_purpose_gets_one_rule_only",
+      "catalog_id": "MLA-COVERAGE-PURPOSE",
+      "changed": {
+        "case": {
+          "account_access": [],
+          "allotment_required": false,
+          "application_date": "2026-11-01",
+          "borrower_is_natural_person": true,
+          "borrowers": [
+            {
+              "active_duty": true,
+              "active_duty_order_30_days_or_fewer": false,
+              "active_guard_reserve": false,
+              "dependent_of_covered_member": false,
+              "id": "ref-7dc96f776c84",
+              "status_check": {
+                "date": "2026-11-01",
+                "method": "dod_database",
+                "record_kept": true,
+                "result": "covered"
+              }
+            }
+          ],
+          "case_id": "ref-8a9301bfebd3",
+          "charges": [
+            {
+              "id": "ref-828408e40d4f",
+              "included_in_mapr": true,
+              "permitted_by_law": true,
+              "stated_in_agreement": true,
+              "type": "finance_charge"
+            }
+          ],
+          "credit_card_account": false,
+          "credit_type": "closed_end",
+          "database_queries": [
+            {
+              "query_date": "2026-11-01",
+              "status_as_of_date": "2026-11-01"
+            }
+          ],
+          "disclosures": {
+            "mapr_statement": {
+              "consumer_can_keep": true,
+              "date": "2026-11-02",
+              "in_writing": true,
+              "provided": true
+            },
+            "oral": {
+              "in_person": false,
+              "number_on_application_form": true,
+              "number_on_written_disclosure": false,
+              "toll_free_number_provided": true
+            },
+            "payment_obligation": {
+              "consumer_can_keep": true,
+              "date": "2026-11-02",
+              "in_writing": true,
+              "provided": true
+            },
+            "regulation_z": {
+              "date": "2026-11-02",
+              "provided": true
+            }
+          },
+          "has_finance_charge": true,
+          "installments": 24,
+          "lender_chartered_bank_savings_or_credit_union": false,
+          "lender_is_federal_credit_union_or_insured_depository": false,
+          "lender_is_military_welfare_or_relief_society": false,
+          "mapr": 18.5,
+          "obligation_date": "2026-11-10",
+          "obligation_time": "14:00",
+          "primary_purpose": "business",
+          "property_purchase_express": false,
+          "refinance": {
+            "refinances_same_lender_credit": false
+          },
+          "regulation_z_exempt_or_not_subject": false,
+          "review_date": "2026-11-30",
+          "secured_by_dwelling": false,
+          "short_term_small_amount_loan": false,
+          "terms": {
+            "notice_provision_review": "none",
+            "prepayment_penalty_fee": false,
+            "prepayment_permitted": true,
+            "requires_arbitration": false,
+            "requires_waiver_of_legal_recourse": false
+          },
+          "vehicle_purchase_express": false,
+          "vehicle_title_secures_credit": false
+        },
+        "expected": "Not Applicable",
+        "target": "compliance_result"
+      },
+      "citation": "32 CFR 232.3(f)(1)",
+      "complete": {
+        "case": {
+          "account_access": [],
+          "allotment_required": false,
+          "application_date": "2026-11-01",
+          "borrower_is_natural_person": true,
+          "borrowers": [
+            {
+              "active_duty": true,
+              "active_duty_order_30_days_or_fewer": false,
+              "active_guard_reserve": false,
+              "dependent_of_covered_member": false,
+              "id": "ref-7dc96f776c84",
+              "status_check": {
+                "date": "2026-11-01",
+                "method": "dod_database",
+                "record_kept": true,
+                "result": "covered"
+              }
+            }
+          ],
+          "case_id": "ref-8a9301bfebd3",
+          "charges": [
+            {
+              "id": "ref-828408e40d4f",
+              "included_in_mapr": true,
+              "permitted_by_law": true,
+              "stated_in_agreement": true,
+              "type": "finance_charge"
+            }
+          ],
+          "credit_card_account": false,
+          "credit_type": "closed_end",
+          "database_queries": [
+            {
+              "query_date": "2026-11-01",
+              "status_as_of_date": "2026-11-01"
+            }
+          ],
+          "disclosures": {
+            "mapr_statement": {
+              "consumer_can_keep": true,
+              "date": "2026-11-02",
+              "in_writing": true,
+              "provided": true
+            },
+            "oral": {
+              "in_person": false,
+              "number_on_application_form": true,
+              "number_on_written_disclosure": false,
+              "toll_free_number_provided": true
+            },
+            "payment_obligation": {
+              "consumer_can_keep": true,
+              "date": "2026-11-02",
+              "in_writing": true,
+              "provided": true
+            },
+            "regulation_z": {
+              "date": "2026-11-02",
+              "provided": true
+            }
+          },
+          "has_finance_charge": true,
+          "installments": 24,
+          "lender_chartered_bank_savings_or_credit_union": false,
+          "lender_is_federal_credit_union_or_insured_depository": false,
+          "lender_is_military_welfare_or_relief_society": false,
+          "mapr": 18.5,
+          "obligation_date": "2026-11-10",
+          "obligation_time": "14:00",
+          "primary_purpose": "consumer",
+          "property_purchase_express": false,
+          "refinance": {
+            "refinances_same_lender_credit": false
+          },
+          "regulation_z_exempt_or_not_subject": false,
+          "review_date": "2026-11-30",
+          "secured_by_dwelling": false,
+          "short_term_small_amount_loan": false,
+          "terms": {
+            "notice_provision_review": "none",
+            "prepayment_penalty_fee": false,
+            "prepayment_permitted": true,
+            "requires_arbitration": false,
+            "requires_waiver_of_legal_recourse": false
+          },
+          "vehicle_purchase_express": false,
+          "vehicle_title_secures_credit": false
+        },
+        "expected": "Compliant",
+        "target": "compliance_result"
+      },
+      "domain": "mla",
+      "insufficient": {
+        "expected": "not_run",
+        "partial_case": {
+          "case_id": "ref-8a9301bfebd3",
+          "review_date": "2026-11-30"
+        },
+        "reason": "not_recorded",
+        "state": "missing"
+      }
+    }
+  ],
+  "scope": "independent synthetic native cases, not a paired loan"
+}

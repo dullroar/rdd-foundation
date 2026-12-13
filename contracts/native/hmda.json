@@ -1,0 +1,489 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Canonical HMDA input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "financial_institution",
+    "credit_structure",
+    "secured_by_dwelling",
+    "amount",
+    "action_taken",
+    "action_taken_date"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "financial_institution": {
+      "type": "boolean",
+      "description": "Institution is a financial institution under 12 CFR 1003.2(g) and not exempt (supplied fact)"
+    },
+    "credit_structure": {
+      "enum": [
+        "closed_end",
+        "open_end"
+      ]
+    },
+    "secured_by_dwelling": {
+      "type": "boolean"
+    },
+    "amount": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Amount of the covered loan or applied for (1003.4(a)(7)). The exclusion of 1003.3(c)(7) tests the total dollar amount of the line of credit"
+    },
+    "loan_purpose": {
+      "enum": [
+        "home_purchase",
+        "home_improvement",
+        "refinance",
+        "cash_out_refinance",
+        "other"
+      ],
+      "description": "Purpose of the loan or application (1003.4(a)(3)). A home purchase, home improvement or refinancing stays covered when the business or commercial purpose is primary (1003.3(c)(10))"
+    },
+    "agricultural_purpose": {
+      "enum": [
+        "primarily",
+        "not_primarily",
+        "undetermined"
+      ],
+      "description": "Use of the funds: the funds of the loan are used primarily for agricultural purposes (1003.3(c)(9), comment 3(c)(9)-1, first prong)"
+    },
+    "dwelling_on_agricultural_property": {
+      "enum": [
+        "yes",
+        "no",
+        "undetermined"
+      ],
+      "description": "Property: the loan is secured by a dwelling that is located on real property used primarily for agricultural purposes, for example a farm (1003.3(c)(9), comment 3(c)(9)-1, second prong)"
+    },
+    "business_commercial_purpose": {
+      "enum": [
+        "primarily",
+        "not_primarily",
+        "undetermined"
+      ]
+    },
+    "exclusions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fiduciary_capacity": {
+          "type": "boolean",
+          "description": "The institution acts as a fiduciary, for example as a trustee (1003.3(c)(1), comment 3(c)(1)-1)"
+        },
+        "unimproved_land": {
+          "type": "boolean"
+        },
+        "temporary_financing": {
+          "type": "boolean"
+        },
+        "pool_interest_purchase": {
+          "type": "boolean"
+        },
+        "servicing_rights_purchase": {
+          "type": "boolean"
+        },
+        "merger_acquisition_purchase": {
+          "type": "boolean"
+        },
+        "partial_interest_purchase": {
+          "type": "boolean"
+        },
+        "ny_supplemental_consolidation": {
+          "type": "boolean"
+        },
+        "ny_consolidation_same_year": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "prior_year_originations": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Counts of loans that the institution originated in each of the two preceding calendar years, as [year one, year two]. The volume exclusions 1003.3(c)(11) (closed-end) and 1003.3(c)(12) (open-end) apply when the count in either year is below the limit",
+      "properties": {
+        "closed_end": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "open_end": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    },
+    "action_taken": {
+      "enum": [
+        "originated",
+        "purchased",
+        "approved_not_accepted",
+        "denied",
+        "withdrawn",
+        "closed_incomplete",
+        "preapproval_denied",
+        "preapproval_approved_not_accepted"
+      ]
+    },
+    "action_taken_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "application_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "denial_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "subject_to_reg_z": {
+      "type": "boolean"
+    },
+    "assumption": {
+      "type": "boolean"
+    },
+    "reverse_mortgage": {
+      "type": "boolean"
+    },
+    "apr": {
+      "type": "number"
+    },
+    "apor": {
+      "type": "number"
+    },
+    "apor_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "table_date",
+        "product",
+        "source"
+      ],
+      "properties": {
+        "table_date": {
+          "type": "string"
+        },
+        "product": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "endpoint": {
+          "type": "string"
+        },
+        "retrieved_at": {
+          "type": "string"
+        },
+        "response_sha256": {
+          "type": "string"
+        },
+        "table_date_basis": {
+          "type": "string"
+        }
+      }
+    },
+    "reported_rate_spread": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "lar": {
+      "type": "object",
+      "description": "The reportable values for the 38 items of 12 CFR 1003.4(a); see lar_items.yaml",
+      "additionalProperties": false,
+      "properties": {
+        "uli": {},
+        "nuli": {},
+        "loan_type_government_program": {},
+        "loan_purpose": {},
+        "preapproval": {},
+        "construction_method": {},
+        "occupancy_type": {},
+        "loan_amount": {},
+        "property_address": {},
+        "property_state": {},
+        "property_county": {},
+        "property_census_tract": {},
+        "applicant": {},
+        "co_applicant": {},
+        "age": {},
+        "co_applicant_age": {},
+        "income": {},
+        "purchaser_type": {},
+        "hoepa_status": {},
+        "lien_status": {},
+        "credit_scores": {},
+        "denial_reasons": {},
+        "total_loan_costs": {},
+        "total_points_and_fees": {},
+        "total_borrower_paid_charges": {},
+        "discount_points": {},
+        "lender_credits": {},
+        "interest_rate": {},
+        "prepayment_penalty_term_months": {},
+        "debt_to_income_ratio": {},
+        "combined_loan_to_value_ratio": {},
+        "loan_term_months": {},
+        "introductory_rate_period_months": {},
+        "non_amortizing_features": {},
+        "property_value": {},
+        "manufactured_home_secured_property_type": {},
+        "manufactured_home_land_property_interest": {},
+        "total_units": {},
+        "multifamily_affordable_units": {},
+        "application_channel": {},
+        "nmls_identifier": {},
+        "automated_underwriting": {},
+        "reverse_mortgage": {},
+        "open_end_line_of_credit": {},
+        "business_or_commercial_purpose": {}
+      }
+    },
+    "lar_context": {
+      "type": "object",
+      "description": "Facts that decide which LAR items apply",
+      "additionalProperties": false,
+      "properties": {
+        "partial_exemption": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "cra_poor_rating": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "sold_same_year": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "subject_to_hoepa": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "subject_to_1026_19f": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "subject_to_1026_43c": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "income_considered": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "credit_score_relied_on": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "dti_relied_on": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "cltv_relied_on": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "value_relied_on": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "rate_may_change": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "aus_used": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "is_manufactured_home": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "is_multifamily": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "property_in_msa_with_office": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "True when the institution has a home or branch office in the MSA or MD of the property. A for-profit mortgage-lending institution other than a bank, savings association or credit union is deemed to have a branch office in an MSA or MD if, in the preceding calendar year, it received applications for, originated or purchased five or more covered loans on property in that MSA or MD (1003.2(c)(2)). Count that deemed office here (1003.4(a)(9)(ii))"
+        },
+        "county_population_over_30000": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "co_applicant_present": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "applicant_is_natural_person": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "co_applicant_is_natural_person": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "property_address_known": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "False when the street address of the property is not known: item 9 may then be reported not applicable (comment 4(a)(9)(i)-3)"
+        },
+        "property_location_known": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "False when the State, county or census tract was not known before an application was denied, withdrawn or closed for incompleteness (comments 4(a)(9)(ii)(A)-1, (B)-2, (C)-2)"
+        },
+        "has_prepayment_penalty": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "False when the loan or application has no prepayment penalty: item 22 is then reported not applicable (comment 4(a)(22)-2)"
+        },
+        "has_definite_term": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "False when the loan or application has no definite term, such as a reverse mortgage: item 25 is then reported not applicable (comment 4(a)(25)-5)"
+        },
+        "initially_payable_determined": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "False when the institution had not determined whether the loan would have been initially payable to it before the application ended: item 33 may then report not applicable for that fact (comment 4(a)(33)(ii)-2)"
+        },
+        "loan_to_employee": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "True for a loan to, or an application from, an employee of the institution: income is then reported not applicable (comment 4(a)(10)(iii)-3)"
+        },
+        "mlo_has_nmlsr_id": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "False when the mortgage loan originator is not required to obtain an NMLSR identifier and has none: item 34 may then be reported not applicable (comment 4(a)(34)-2)"
+        },
+        "purchased_before_nmlsr_dates": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "True for a purchased loan that was originated before the dates of comment 4(a)(34)-4: item 34 may then be reported not applicable"
+        },
+        "subject_to_cra_data_reporting": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "True only for a bank or savings association that must report small business, small farm and community development lending data (1003.4(e)). False for an institution that is neither, so State, county and census tract follow the MSA and branch office test"
+        },
+        "institution_type": {
+          "enum": [
+            "insured_depository",
+            "insured_credit_union",
+            "other"
+          ]
+        },
+        "application_mode": {
+          "enum": [
+            "in_person",
+            "mail",
+            "internet",
+            "telephone"
+          ],
+          "description": "How the application was taken. An application accepted through electronic media with a video component is in_person. An application accepted through electronic media without a video component, for example facsimile, is mail (appendix B, paragraph 3)"
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

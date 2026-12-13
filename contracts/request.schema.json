@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rdd:review:request:1",
+  "type": "object", "additionalProperties": false,
+  "required": ["version", "role", "application_ref", "request_ref", "stage", "as_of", "time_zone", "bundle_digest", "config_digest", "input_digest", "cases", "evidence"],
+  "properties": {
+    "version": {"const": "1.0"},
+    "role": {"enum": ["loan_officer", "examiner"]},
+    "application_ref": {"$ref": "#/$defs/ref"}, "request_ref": {"$ref": "#/$defs/ref"},
+    "loan_ref": {"$ref": "#/$defs/ref"}, "correlation": {"$ref": "#/$defs/ref"},
+    "stage": {"enum": ["application", "decision", "closing", "booked"]},
+    "as_of": {"type": "string", "format": "date-time"}, "time_zone": {"type": "string", "maxLength": 64},
+    "bundle_digest": {"$ref": "#/$defs/digest"}, "config_digest": {"$ref": "#/$defs/digest"}, "input_digest": {"$ref": "#/$defs/digest"},
+    "cases": {"type": "array", "minItems": 18, "maxItems": 18, "items": {"$ref": "#/$defs/case"}},
+    "evidence": {"type": "array", "maxItems": 1024, "items": {"$ref": "#/$defs/evidence"}}
+  },
+  "$defs": {
+    "ref": {"type": "string", "pattern": "^ref-[a-z0-9][a-z0-9-]{0,59}$"},
+    "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "case": {
+      "type": "object", "additionalProperties": false, "required": ["domain", "state"],
+      "properties": {"domain": {"type": "string"}, "state": {"enum": ["ready", "missing", "restricted", "stale", "ambiguous", "unsupported", "not_run"]}, "reason": {"enum": ["not_recorded", "restricted", "stale", "ambiguous", "unsupported", "not_built", "pending_event"]}, "case": {"type": "object"}},
+      "allOf": [{"if": {"properties": {"state": {"const": "ready"}}}, "then": {"required": ["case"], "not": {"required": ["reason"]}}, "else": {"required": ["reason"], "not": {"required": ["case"]}}}]
+    },
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["domain", "field", "subject_ref", "request_ref", "source_type", "source_ref", "source_version", "effective_at", "recorded_at", "event", "purpose", "meaning", "unit"],
+      "properties": {
+        "domain": {"type": "string"}, "field": {"type": "string", "pattern": "^/[^ ]{1,300}$"},
+        "subject_ref": {"$ref": "#/$defs/ref"}, "request_ref": {"$ref": "#/$defs/ref"},
+        "source_type": {"enum": ["record", "attestation", "derived", "authority"]}, "source_ref": {"$ref": "#/$defs/ref"}, "source_version": {"$ref": "#/$defs/ref"},
+        "effective_at": {"type": "string", "format": "date-time"}, "recorded_at": {"type": "string", "format": "date-time"},
+        "event": {"enum": ["receipt", "decision", "rate_set", "consummation", "settlement", "booking", "review", "other"]},
+        "purpose": {"enum": ["consumer", "business", "agricultural", "other"]},
+        "meaning": {"enum": ["other", "requested_amount", "approved_amount", "principal", "application_receipt", "decision_date", "rate_spread"]},
+        "unit": {"enum": ["none", "USD", "date", "percent", "percentage_points", "days", "months", "years", "count"]}
+      }
+    }
+  }
+}

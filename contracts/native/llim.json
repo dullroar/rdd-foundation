@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Canonical LLIM input",
+  "description": "One loan or lease transaction, the loans of the borrower and of related borrowers, and the records in the file. A fact that is not recorded is omitted. It is never compliance. An empty list records that there is no item.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["review_date"],
+  "$defs": {
+    "money": {"type": "number", "minimum": 0},
+    "percent": {"type": "number", "minimum": 0, "maximum": 100},
+    "id": {"type": "string", "minLength": 1}
+  },
+  "properties": {
+    "case_id": {"type": "string"},
+    "review_date": {"type": "string", "format": "date", "description": "Date of this review of the loan file"},
+    "loan_date": {"type": "string", "format": "date", "description": "Date on which the institution makes the loan or lease"},
+    "lender_kind": {"enum": ["direct_lender_association", "farm_credit_bank", "agricultural_credit_bank", "bank_for_cooperatives", "other"]},
+    "transaction_kind": {"enum": ["commitment", "new_advance", "borrower_substitution", "added_liability", "purchase", "none_of_these"]},
+    "borrower_kind": {"enum": ["system_association_or_other_financing_institution", "other"]},
+    "borrower_complies_with_system_borrower_criteria": {"type": "boolean", "description": "Complies with the criteria of section 1.7(b) of the Act and subpart P"},
+    "limit_base_amount": {"type": "number", "exclusiveMinimum": 0},
+    "limit_base_as_of_date": {"type": "string", "format": "date"},
+    "new_amount": {"$ref": "#/$defs/money", "description": "New amount of this transaction that no list holds; 0 when it adds no amount"},
+    "total_in_file": {"$ref": "#/$defs/money", "description": "Total of the borrower that the loan file shows"},
+    "borrower_loans": {
+      "type": "array",
+      "description": "Loans and leases outstanding, obligated but undisbursed commitments to lend or lease, contracts of sale, notes receivable, other similar obligations, guarantees, and all types of leases under 12 CFR 614.4350(c). Record purchased interests separately.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "unpaid_balance": {"$ref": "#/$defs/money", "description": "Unpaid principal of a loan or balance of a lease"},
+          "undisbursed_commitment": {"$ref": "#/$defs/money", "description": "Undisbursed amount of a legally binding obligation to extend credit, enter into lease financing, purchase or participate in loans or leases, or pay the obligation of another. The obligation takes effect when the institution makes the commitment."},
+          "charged_off_uncollected": {"$ref": "#/$defs/money"},
+          "charged_off_not_legally_collectible": {"$ref": "#/$defs/money"},
+          "in_total": {"type": "boolean", "description": "The total in the file holds the amounts of this item"}
+        }
+      }
+    },
+    "purchased_interests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "amount": {"$ref": "#/$defs/money"},
+          "undisbursed_commitment": {"$ref": "#/$defs/money"},
+          "in_total": {"type": "boolean"}
+        }
+      }
+    },
+    "related_borrowers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "gross_receipts_percent_supplied_by_borrower": {"$ref": "#/$defs/percent", "description": "Share of the annual gross receipts of the related borrower that the borrower is obligated to supply. Gross receipts include, but are not limited to, revenues, intercompany loans, dividends and capital contributions."},
+          "debt_service_depends_on_borrower_income": {"type": "boolean"},
+          "assets_or_operations_commingled": {"type": "boolean", "description": "The assets or operations cannot be separated without materially impacting the economic survival of the individual operations and their ability to repay their loans."},
+          "borrower_stock_percent": {"$ref": "#/$defs/percent", "description": "Stock owned, directly or through other persons"},
+          "borrower_voting_stock_percent": {"$ref": "#/$defs/percent", "description": "Voting stock owned or voted, directly or through other persons"},
+          "common_directorate": {"type": "boolean", "description": "A majority of the directors, trustees, or other persons performing similar functions of one borrower also serves the other borrower in a like capacity."},
+          "common_management": {"type": "boolean", "description": "An employee of the borrower holds the position of chief executive officer, chief operating officer, chief financial officer, or an equivalent position in the related borrower's organization."},
+          "borrower_controls_director_election": {"type": "boolean"},
+          "borrower_has_controlling_influence": {"type": "boolean", "description": "The borrower exercises or has the power to exercise a controlling influence over management of the related borrower's operations through management placement or marketing agreements, or services such as insurance carrier or bookkeeping."},
+          "loans": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id"],
+              "properties": {
+                "id": {"$ref": "#/$defs/id"},
+                "unpaid_balance": {"$ref": "#/$defs/money"},
+                "undisbursed_commitment": {"$ref": "#/$defs/money"},
+                "charged_off_uncollected": {"$ref": "#/$defs/money"},
+                "charged_off_not_legally_collectible": {"$ref": "#/$defs/money"},
+                "borrower_liable": {"type": "boolean", "description": "The borrower has primary or secondary liability on this loan"},
+                "liability_kind": {"enum": ["guarantee", "other"], "description": "Kind of the borrower's recorded liability on this loan. Use other for a recorded liability of a different kind. Omit this field when the kind is not recorded."},
+                "liability_amount": {"$ref": "#/$defs/money"},
+                "abundance_of_caution_claimed": {"type": "boolean"},
+                "guarantee_analysis_in_file": {"type": "boolean", "description": "The loan file documents the evaluation of the loan without the guarantee"},
+                "loan_supports_decision_without_guarantee": {"type": "boolean"},
+                "designated_related": {"type": "boolean", "description": "Designated as a loan of a related borrower"},
+                "in_total": {"type": "boolean"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "exclusion_claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type"],
+        "properties": {
+          "type": {"enum": ["us_guaranty", "system_guaranty", "us_obligations", "loan_sale", "lease_sale", "pooler_sale"]},
+          "loan_id": {"$ref": "#/$defs/id", "description": "ID of the loan or interest; new for the new amount"},
+          "amount": {"type": "number", "exclusiveMinimum": 0, "description": "Guaranteed, secured or sold portion"},
+          "separate_portion": {"type": "boolean", "description": "The claimed portion is separate from every other claimed portion of this loan or interest"},
+          "documented_in_loan_file": {"type": "boolean"},
+          "full_faith_and_credit_us_agency_guaranty": {"type": "boolean", "description": "The loan or portion carries a full faith and credit performance guaranty or surety of a department, agency, bureau, board, commission, or establishment of the United States government."},
+          "evidence_guaranty_unenforceable": {"type": "boolean"},
+          "can_demonstrate_guaranty_compliance": {"type": "boolean"},
+          "guarantor_is_system_institution": {"type": "boolean"},
+          "agreement_under_614_4345": {"type": "boolean", "description": "The guaranty is under an agreement described in 12 CFR 614.4345: Guaranty agreements under which a percentage of the risk associated with specific loans is assumed may be entered into by or among System banks and associations."},
+          "reviewing_institution_is_guarantor": {"type": "boolean"},
+          "collateral_kind": {"enum": ["us_bonds", "us_notes", "us_certificates_of_indebtedness", "us_treasury_bills", "us_guaranteed_obligations", "other"]},
+          "current_market_value": {"$ref": "#/$defs/money"},
+          "sold_without_recourse": {"type": "boolean"},
+          "agreement_shares_pro_rata": {"type": "boolean", "description": "Shares principal payments, collection expenses, collateral proceeds and risk of loss pro rata; sharing can start at default"},
+          "lease_interest_kind": {"enum": ["all_lease_payments", "residual_value_of_all_leased_property", "fractional_total_transaction", "other"]},
+          "lease_payments_shared_pro_rata": {"type": "boolean"},
+          "sold_in_entirety": {"type": "boolean"},
+          "pooler_certified_by_farmer_mac": {"type": "boolean"},
+          "subordinated_interest_purchased_for_title_viii": {"type": "boolean"}
+        }
+      }
+    },
+    "excess_from_merger_or_acquisition": {"type": "boolean", "description": "The excess is from the consolidation of debt of two or more borrowers by a merger or acquisition"},
+    "merger_or_acquisition_date": {"type": "string", "format": "date"},
+    "extension_or_renewal": {"type": "boolean"},
+    "extension_or_renewal_end_date": {"type": "string", "format": "date", "description": "Date on which the extension or renewal after a merger or acquisition ends."},
+    "advances_in_merger_period": {"$ref": "#/$defs/money", "description": "All advances and readvances in the period, with this one"},
+    "advances_prior_year": {"$ref": "#/$defs/money"},
+    "advances_second_prior_year": {"$ref": "#/$defs/money"},
+    "advances_third_prior_year": {"$ref": "#/$defs/money"},
+    "commitment_date": {"type": "string", "format": "date", "description": "Date on which the institution made the legal commitment for this advance."},
+    "commitment_amount": {"$ref": "#/$defs/money", "description": "Amount of the legal commitment for this advance."},
+    "commitment_funded_amount": {"$ref": "#/$defs/money", "description": "Total amount funded under the legal commitment, including this advance."},
+    "commitment_within_limit_when_made": {"type": "boolean", "description": "The commitment was within the lending and leasing limit when made."},
+    "commitment_terms_unchanged": {"type": "boolean", "description": "The contract has no change of terms, renewal, expiry or new obligor since the transition effective date."},
+    "violation_identified": {"type": "boolean"},
+    "violation_identified_date": {"type": "string", "format": "date"},
+    "violation_plan_in_loan_file": {"type": "boolean"},
+    "violation_plan_date": {"type": "string", "format": "date"},
+    "violation_plan_has_specific_actions": {"type": "boolean", "description": "Specific actions to bring the total within the limit"},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "type"],
+        "properties": {"id": {"type": "string"}, "type": {"type": "string"}}
+      }
+    }
+  }
+}

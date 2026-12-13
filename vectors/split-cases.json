@@ -1,0 +1,221 @@
+{
+  "cases": {
+    "atr": {
+      "apor": 6.4,
+      "apr": 6.8,
+      "apr_can_increase": false,
+      "balloon_payment": false,
+      "borrower_is_natural_person": true,
+      "case_id": "ref-3a225786f6f8",
+      "consummation_date": "2026-06-12",
+      "credit_history_considered": true,
+      "credit_history_record": {
+        "record_prepared_by": "third_party",
+        "record_type": "other_record"
+      },
+      "debts": [
+        {
+          "id": "ref-8b53639f152c",
+          "included_in_total": true,
+          "kind": "debt",
+          "monthly_amount": 500,
+          "record_prepared_by": "third_party",
+          "record_type": "other_record",
+          "shown_on_credit_report": true,
+          "stated_on_application": true
+        }
+      ],
+      "debts_considered": true,
+      "determination": {
+        "conclusion": "can_repay",
+        "date": "2026-06-01",
+        "made": true
+      },
+      "dti": {
+        "measure": "debt_to_income",
+        "value": 35
+      },
+      "dwelling_value_counted_as_asset": false,
+      "employment_status_considered": true,
+      "employment_verification": {
+        "creditor_prepared_record": true,
+        "method": "oral"
+      },
+      "higher_priced_mortgage_loan": false,
+      "income_items": [
+        {
+          "id": "ref-4cd9b7672d7f",
+          "kind": "income",
+          "record_prepared_by": "third_party",
+          "record_type": "other_record"
+        }
+      ],
+      "is_home_equity_line_of_credit": false,
+      "lien_position": "first",
+      "loan_amount": 300000,
+      "loan_term_months": 360,
+      "manufactured_home": false,
+      "mortgage_related_obligations": [
+        {
+          "included_amount": 300,
+          "kind": "ref-99ebfd848752",
+          "monthly_amount": 300,
+          "record_prepared_by": "third_party",
+          "record_type": "other_record"
+        }
+      ],
+      "pace_transaction": false,
+      "payment": {
+        "considered": true,
+        "features": [],
+        "fully_amortizing": true,
+        "fully_indexed_rate": 6.5,
+        "introductory_rate": 6.5,
+        "monthly": true,
+        "monthly_payment": 2000,
+        "rate_used": 6.5,
+        "substantially_equal": true
+      },
+      "payments_substantially_equal": true,
+      "prepayment_penalty": {
+        "has_penalty": false
+      },
+      "primary_purpose": "consumer",
+      "principal_can_increase": false,
+      "principal_deferral_allowed": false,
+      "qm_designation": "general",
+      "rate_can_change_in_first_five_years": false,
+      "rate_type": "fixed",
+      "refinance": {
+        "exemption_claimed": false
+      },
+      "relies_on_credit_report": true,
+      "relies_on_employment_income": true,
+      "repayment_exemption": "none",
+      "review_date": "2026-06-30",
+      "secured_by_dwelling": true,
+      "security_is_timeshare_interest": false,
+      "simultaneous_loan": {
+        "known": false
+      },
+      "total_loan_amount": 295000,
+      "total_monthly_debt_obligations": 2800,
+      "total_monthly_income": 8000,
+      "total_points_and_fees": 5000,
+      "underwriting": {
+        "includes_mortgage_obligations": true,
+        "maximum_rate_first_five_years": 6.5,
+        "payment_basis": "loan_amount_over_loan_term",
+        "rate": 6.5
+      }
+    },
+    "ecoa": {
+      "age_public_assistance": {
+        "age_use": "none",
+        "public_assistance_use": "none"
+      },
+      "application_complete_date": "2024-03-01",
+      "application_received_date": "2024-03-01",
+      "decision_date": "2024-03-20",
+      "decision_type": "denied",
+      "joint_application": false,
+      "marital_status_inquiry": {
+        "asked": false
+      },
+      "notice": {
+        "contents": {
+          "action_statement": true,
+          "agency_name_address": true,
+          "creditor_name_address": true,
+          "ecoa_notice": true,
+          "reasons_or_right_disclosure": true
+        },
+        "date": "2024-03-31",
+        "reasons_basis": "statement_of_reasons",
+        "sent": true,
+        "specific_reasons": true,
+        "written": true
+      },
+      "prohibited_basis_use": {
+        "considered": false
+      },
+      "spouse_signature": {
+        "required": false
+      }
+    },
+    "trid": {
+      "application_received_date": "2026-05-04",
+      "cd_changes_requiring_new_waiting_period": [],
+      "charges": [
+        {
+          "actual_amount": 1000,
+          "category": "zero_tolerance",
+          "disclosed_amount": 1000,
+          "id": "ref-14e0ffdc8215"
+        },
+        {
+          "actual_amount": 2000,
+          "category": "ten_percent_tolerance",
+          "consumer_permitted_to_shop": true,
+          "disclosed_amount": 2000,
+          "id": "ref-aaf232064610",
+          "paid_to_creditor_or_affiliate": false
+        }
+      ],
+      "closed_end": true,
+      "closing_disclosure": {
+        "delivery_date": "2026-06-08",
+        "delivery_method": "in_person"
+      },
+      "consumer_natural_person": true,
+      "consumer_purpose": true,
+      "consummation_date": "2026-06-12",
+      "loan_estimate": {
+        "delivery_date": "2026-05-06",
+        "delivery_method": "in_person"
+      },
+      "secured_by_real_property_or_cooperative_unit": true
+    },
+    "vmi": {
+      "applicant_natural_person": true,
+      "application_channel": "face_to_face",
+      "data_use": {
+        "used_in_underwriting": false
+      },
+      "dwelling_units": 1,
+      "evaluation_date": "2024-03-31",
+      "firewall": {
+        "audit_logging": true,
+        "decision_makers_without_access": true,
+        "underwriting_access_restricted": true
+      },
+      "hmda_reportable": false,
+      "monitoring": {},
+      "primarily_purchase_or_refinance": true,
+      "principal_residence": false,
+      "secured_by_dwelling": true,
+      "written_application": true
+    }
+  },
+  "expected": {
+    "atr": {
+      "outcome": "unable_to_determine",
+      "rule": "ATR-CONSIDER-INCOME"
+    },
+    "ecoa": {
+      "coverage": "triggered",
+      "outcome": "satisfied",
+      "rule": "ECOA-NOTICE-TIMING"
+    },
+    "trid": {
+      "outcome": "satisfied",
+      "rule": "TRID-LE-3DAY"
+    },
+    "vmi": {
+      "coverage": "outside_scope",
+      "outcome": "does_not_apply",
+      "rule": "VMI-COVERAGE"
+    }
+  },
+  "scope": "independent synthetic cases, not a paired loan"
+}

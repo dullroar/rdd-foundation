@@ -1,0 +1,407 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Canonical TRID input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "closed_end",
+    "secured_by_real_property_or_cooperative_unit",
+    "application_received_date",
+    "consummation_date"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "closed_end": {
+      "type": "boolean"
+    },
+    "secured_by_real_property_or_cooperative_unit": {
+      "type": "boolean"
+    },
+    "consumer_purpose": {
+      "type": "boolean",
+      "description": "The credit is primarily for personal, family or household purposes, 1026.2(a)(12)"
+    },
+    "consumer_natural_person": {
+      "type": "boolean",
+      "description": "The credit is extended to a natural person. Credit to a trust for tax or estate planning purposes, or to a land trust, counts as credit to a natural person (comment 2(a)(11)-3). Not recorded: the scope is unable to be determined"
+    },
+    "partial_exemption_1026_3h": {
+      "type": "boolean",
+      "description": "The transaction meets each criterion of 1026.3(h), and the creditor does not choose to provide the disclosures of 1026.19(e) and (f). The evaluator does not test the criteria. Not recorded: false"
+    },
+    "reverse_mortgage": {
+      "type": "boolean"
+    },
+    "timeshare": {
+      "type": "boolean"
+    },
+    "application_received_date": {
+      "type": "string",
+      "format": "date",
+      "description": "The date on which the creditor received the sixth item of the application: the consumer's name, income, Social Security number to obtain a credit report, the property address, an estimate of the value of the property, and the mortgage loan amount sought (1026.2(a)(3)(ii))"
+    },
+    "consummation_date": {
+      "type": "string",
+      "format": "date",
+      "description": "The date on which the consumer becomes contractually obligated on the credit (1026.2(a)(13))"
+    },
+    "review_date": {
+      "type": "string",
+      "format": "date",
+      "description": "The date of the review. Day 60 after consummation has passed when this date is later (1026.19(f)(2)(v)). Not recorded: an uncured excess reports it as a missing fact"
+    },
+    "creditor_open_days": {
+      "description": "Days of the week on which the creditor's offices are open to the public for carrying on substantially all of its business functions (12 CFR 1026.2(a)(6)). Not recorded: the pack default Monday to Friday applies",
+      "type": "array",
+      "items": {
+        "enum": [
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri",
+          "sat",
+          "sun"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "creditor_closed_dates": {
+      "description": "Dates on which the creditor's offices were closed, such as a legal public holiday that the creditor observed. Record an empty list when the offices were open on each such day. Not recorded: a holiday inside the three creditor business days that changes the Loan Estimate result gives unable_to_determine",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "date"
+      }
+    },
+    "loan_estimate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "delivery_date",
+        "delivery_method"
+      ],
+      "properties": {
+        "delivery_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "delivery_method": {
+          "enum": [
+            "in_person",
+            "mail",
+            "electronic",
+            "other_not_in_person"
+          ]
+        },
+        "waiver_documented": {
+          "type": "boolean",
+          "description": "Dated, signed bona fide emergency waiver under 1026.19(e)(1)(v)/(f)(1)(iv)"
+        },
+        "receipt_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Recorded date the consumer received the disclosure; used only with receipt_evidence_documented"
+        },
+        "receipt_evidence_documented": {
+          "type": "boolean",
+          "description": "Evidence of the receipt date is on file (for example an acknowledgement)"
+        }
+      }
+    },
+    "closing_disclosure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "delivery_date",
+        "delivery_method"
+      ],
+      "properties": {
+        "delivery_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "delivery_method": {
+          "enum": [
+            "in_person",
+            "mail",
+            "electronic",
+            "other_not_in_person"
+          ]
+        },
+        "waiver_documented": {
+          "type": "boolean",
+          "description": "Dated, signed bona fide emergency waiver under 1026.19(e)(1)(v)/(f)(1)(iv)"
+        },
+        "receipt_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Recorded date the consumer received the disclosure; used only with receipt_evidence_documented"
+        },
+        "receipt_evidence_documented": {
+          "type": "boolean",
+          "description": "Evidence of the receipt date is on file (for example an acknowledgement)"
+        }
+      }
+    },
+    "cd_changes_requiring_new_waiting_period": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "apr_inaccurate",
+          "loan_product_changed",
+          "prepayment_penalty_added"
+        ]
+      }
+    },
+    "corrected_closing_disclosures": {
+      "type": "array",
+      "description": "Each corrected Closing Disclosure of the file (1026.19(f)(2)). An entry with an empty list of changes corrects no change that needs a new waiting period.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "delivery_date",
+          "delivery_method"
+        ],
+        "properties": {
+          "delivery_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "delivery_method": {
+            "enum": [
+              "in_person",
+              "mail",
+              "electronic",
+              "other_not_in_person"
+            ]
+          },
+          "changes": {
+            "type": "array",
+            "uniqueItems": true,
+            "description": "The changes of 1026.19(f)(2)(ii) that this entry corrects. Empty: none. Not recorded: unknown.",
+            "items": {
+              "enum": [
+                "apr_inaccurate",
+                "loan_product_changed",
+                "prepayment_penalty_added"
+              ]
+            }
+          },
+          "waiver_documented": {
+            "type": "boolean",
+            "description": "Dated, signed bona fide emergency waiver under 1026.19(e)(1)(v)/(f)(1)(iv)"
+          },
+          "receipt_date": {
+            "type": "string",
+            "format": "date",
+            "description": "Recorded date the consumer received the disclosure; used only with receipt_evidence_documented"
+          },
+          "receipt_evidence_documented": {
+            "type": "boolean",
+            "description": "Evidence of the receipt date is on file (for example an acknowledgement)"
+          }
+        }
+      }
+    },
+    "revised_closing_disclosure": {
+      "type": "object",
+      "description": "One-entry form of corrected_closing_disclosures. It corrects each change of cd_changes_requiring_new_waiting_period.",
+      "additionalProperties": false,
+      "required": [
+        "delivery_date",
+        "delivery_method"
+      ],
+      "properties": {
+        "delivery_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "delivery_method": {
+          "enum": [
+            "in_person",
+            "mail",
+            "electronic",
+            "other_not_in_person"
+          ]
+        },
+        "waiver_documented": {
+          "type": "boolean",
+          "description": "Dated, signed bona fide emergency waiver under 1026.19(e)(1)(v)/(f)(1)(iv)"
+        },
+        "receipt_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Recorded date the consumer received the disclosure; used only with receipt_evidence_documented"
+        },
+        "receipt_evidence_documented": {
+          "type": "boolean",
+          "description": "Evidence of the receipt date is on file (for example an acknowledgement)"
+        }
+      }
+    },
+    "charges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "category",
+          "disclosed_amount",
+          "actual_amount"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "zero_tolerance",
+              "ten_percent_tolerance",
+              "no_tolerance_bona_fide"
+            ]
+          },
+          "disclosed_amount": {
+            "type": "number",
+            "minimum": 0
+          },
+          "actual_amount": {
+            "type": "number",
+            "minimum": 0
+          },
+          "revised_amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "The revised estimate of the charge. The creditor may use it and does not have to (comment 19(e)(3)(iv)-1). A revised amount below the disclosed amount does not lower the baseline, except after a rate lock (revision_reason interest_rate_dependent). With no revision_reason, a lower amount gives unable_to_determine when the baseline changes the result"
+          },
+          "revision_reason": {
+            "enum": [
+              "changed_circumstance_settlement",
+              "changed_circumstance_eligibility",
+              "consumer_requested",
+              "interest_rate_dependent",
+              "expiration",
+              "construction_delayed_settlement"
+            ]
+          },
+          "revision_documented": {
+            "type": "boolean",
+            "description": "The record shows the original estimate, the reason for the revision and its effect on the settlement costs, an increase only as far as the reason raised the cost, and that the timing requirements of 1026.19(e)(4) were satisfied (comment 19(e)(3)(iv)-3)"
+          },
+          "recording_fee": {
+            "type": "boolean",
+            "description": "1026.19(e)(3)(ii): recording fees are in the ten percent group"
+          },
+          "paid_to_creditor_or_affiliate": {
+            "type": "boolean",
+            "description": "The charge is paid to the creditor, to an affiliate of the creditor, or (comment 19(e)(3)(i)-1) to a mortgage broker or an affiliate of a mortgage broker. 1026.19(e)(3)(ii)(B)"
+          },
+          "estimate_best_information": {
+            "type": "boolean",
+            "description": "For a charge of the category no_tolerance_bona_fide: the estimate was consistent with the best information reasonably available to the creditor when it was disclosed (1026.19(e)(3)(iii))"
+          },
+          "bona_fide": {
+            "type": "boolean",
+            "description": "For a charge of the category no_tolerance_bona_fide that the creditor or an affiliate receives: the charge is lawful and for a service that was actually performed (comment 19(e)(3)(iii)-4)"
+          },
+          "consumer_permitted_to_shop": {
+            "type": "boolean",
+            "description": "1026.19(e)(3)(ii)(C)"
+          },
+          "service_performed": {
+            "type": "boolean",
+            "description": "Whether the service of the charge was performed. False: the estimate of a ten percent charge leaves the disclosed total (comment 19(e)(3)(ii)-5). Not recorded with an actual amount of 0: both cases are tested"
+          }
+        }
+      }
+    },
+    "lender_credits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "disclosed_total",
+        "actual_total"
+      ],
+      "description": "Totals of the lender credits as positive amounts (comment 19(e)(3)(i)-5). The actual total holds the credit shown as lender credits and the amounts that the creditor pays for specific costs (comment 19(e)(3)(i)-6)",
+      "properties": {
+        "disclosed_total": {
+          "type": "number",
+          "minimum": 0
+        },
+        "actual_total": {
+          "type": "number",
+          "minimum": 0
+        },
+        "revised_total": {
+          "type": "number",
+          "minimum": 0
+        },
+        "revision_reason": {
+          "enum": [
+            "changed_circumstance_settlement",
+            "changed_circumstance_eligibility",
+            "consumer_requested",
+            "interest_rate_dependent",
+            "expiration",
+            "construction_delayed_settlement"
+          ]
+        },
+        "revision_documented": {
+          "type": "boolean",
+          "description": "The record documents the revision of the lender credits (comment 19(e)(3)(iv)-3)"
+        }
+      }
+    },
+    "tolerance_refund": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amount",
+        "date"
+      ],
+      "properties": {
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "corrected_disclosure_delivery_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Delivery or mailing of the corrected disclosures that show the refund, 1026.19(f)(2)(v)"
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

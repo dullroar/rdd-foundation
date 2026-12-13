@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Canonical YBS case",
+  "type": "object",
+  "required": [
+    "evaluation_date",
+    "subjects"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "evaluation_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "loan_origination_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "The date the loan is originally made (FCA YBS FAQ question 10). The age, the years of farming and the threshold record are as of this date."
+    },
+    "reporting_period": {
+      "type": "string"
+    },
+    "primary_obligor_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The IDs of the subjects who signed the note as primary obligors (FCA YBS FAQ, questions 1, 3 and 7). A guarantor is not a primary obligor. No default: when the list is not recorded, the classification is Unable To Determine."
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "subjects": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "person",
+              "entity"
+            ]
+          },
+          "is_agricultural_producer": {
+            "description": "True when the person is a farmer or rancher, which includes an owner of agricultural land, or a producer or harvester of aquatic products. False when the person is none of these. Null when not recorded.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "date_of_birth": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "years_farming": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "annual_gross_cash_farm_income": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "The normal annual total of crop and livestock sales, government payments, receipts from custom work, and other farm-related income (FCA Bookletter BL-040, footnote 2)."
+          },
+          "conflicting_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "attribution_conflict": {
+            "type": "boolean"
+          },
+          "attribution": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "subject_id",
+                "role"
+              ],
+              "properties": {
+                "subject_id": {
+                  "type": "string"
+                },
+                "role": {
+                  "enum": [
+                    "owner",
+                    "managing_member",
+                    "general_partner",
+                    "trustee",
+                    "operator",
+                    "controlling_person"
+                  ]
+                },
+                "ownership_percentage": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "material_ownership_interest": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "True when the institution records that the person has a material ownership interest in the entity, by its own criteria (FCA YBS FAQ, question 4). Null or absent when it is not recorded."
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "attribution_documented": {
+            "type": "boolean"
+          },
+          "closely_held": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "True when the institution records that the entity is closely held, by its own criteria (FCA YBS FAQ, question 4). False for a publicly held entity or another entity that is not closely held. Null or absent when it is not recorded."
+          },
+          "entity_kind": {
+            "enum": [
+              "organization",
+              "trust",
+              "successor",
+              "reorganization"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

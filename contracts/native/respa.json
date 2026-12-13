@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Canonical RESPA input",
+  "description": "A fact that is not recorded is left out. The evaluator never treats a missing fact as compliance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["case_id", "review_date"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "review_date": {"type": "string", "format": "date"},
+    "evidence": {"type": "array"},
+    "application_date": {"type": "string", "format": "date"},
+    "settlement_date": {"type": "string", "format": "date"},
+    "application_denied_or_withdrawn_date": {"type": "string", "format": "date"},
+    "primary_purpose": {"enum": ["consumer", "business", "commercial", "agricultural"]},
+    "reverse_mortgage": {"type": "boolean", "description": "A home equity conversion mortgage that a maker of mortgage loans of the definition issues."},
+    "reverse_mortgage_subject_to_1026_33": {"type": "boolean", "description": "A reverse mortgage transaction subject to 12 CFR 1026.33(a). It removes the counseling list duty (12 CFR 1024.20(c)(1))."},
+    "timeshare_loan": {"type": "boolean"},
+    "home_equity_line": {"type": "boolean"},
+    "security": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lien_position": {"enum": ["first", "subordinate", "none"]},
+        "installment_land_contract": {"type": "boolean", "description": "An installment sales contract, land contract or contract for deed."},
+        "contract_funded_by_maker_of_mortgage_loans": {"type": "boolean", "description": "In whole or in part."}
+      }
+    },
+    "property": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "residential": {"type": "boolean"},
+        "one_to_four_family_structure": {"type": "boolean", "description": "On the property, or constructed there after settlement with the loan proceeds."},
+        "manufactured_home": {"type": "boolean", "description": "On the property, or placed there after settlement with the loan proceeds."},
+        "location": {"enum": ["state", "district_of_columbia", "commonwealth_of_puerto_rico", "territory_or_possession", "outside_the_united_states"]}
+      }
+    },
+    "lender": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "federally_regulated_or_insured": {"type": "boolean"},
+        "federal_agency_or_program_assisted": {"type": "boolean"},
+        "intends_to_sell_to_named_agency": {"type": "boolean"},
+        "annual_residential_real_estate_loans": {"type": "number", "minimum": 0, "description": "Dollars made or invested in per year."},
+        "creditor_under_15_usc_1602g": {"type": "boolean", "description": "The lender is a creditor as 15 U.S.C. 1602(g) defines it (paragraph (1)(ii)(D) of the definition)."},
+        "state_agency_or_instrumentality": {"type": "boolean", "description": "The lender is an agency or instrumentality of a State. Such a lender is not a creditor for paragraph (1)(ii)(D)."},
+        "originated_by_dealer_or_mortgage_broker": {"type": "boolean", "description": "As paragraph (1)(ii)(E) of the definition states it."}
+      }
+    },
+    "temporary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "temporary_financing": {"type": "boolean"},
+        "construction_of_1_to_4_family_residential": {"type": "boolean"},
+        "bridge_or_swing_loan": {"type": "boolean"},
+        "convertible_to_permanent_by_same_lender": {"type": "boolean"},
+        "finances_transfer_to_first_user": {"type": "boolean"},
+        "permanent_financing_commitment": {"type": "boolean"},
+        "term_months": {"type": "number", "minimum": 0},
+        "borrower_is_bona_fide_builder": {"type": "boolean"}
+      }
+    },
+    "vacant_land": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "property_is_vacant": {"type": "boolean", "description": "Vacant or unimproved."},
+        "proceeds_will_construct_or_place_home": {"type": "boolean"},
+        "months_from_settlement_to_home": {"type": "number", "minimum": 0},
+        "lien_on_that_property": {"type": "boolean"}
+      }
+    },
+    "transaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {"enum": ["new_loan", "refinancing", "assumption", "conversion", "secondary_market_transfer", "table_funded_broker", "change_not_a_refinancing"]},
+        "same_lender": {"type": "boolean", "description": "The new obligation is with the same lender as the existing obligation."},
+        "refinancing_exclusion": {"enum": ["renewal_single_payment", "apr_reduction", "court_proceeding", "workout", "optional_insurance_renewal"], "description": "The paragraph of the definition Refinancing (12 CFR 1024.2(b)): (1) renewal of a single payment obligation, (2) reduction in the annual percentage rate, (3) agreement involving a court proceeding, (4) workout agreement, (5) renewal of optional insurance."},
+        "exclusion_conditions_met": {"type": "boolean", "description": "The conditions of that paragraph are met (for example, no change in the original terms for paragraph (1))."},
+        "lender_has_right_to_approve_assumption": {"type": "boolean"},
+        "consistent_with_original_instrument": {"type": "boolean"},
+        "new_note_required": {"type": "boolean"},
+        "bona_fide_transfer": {"type": "boolean"}
+      }
+    },
+    "referral_payments": {
+      "type": "array",
+      "description": "Each thing of value that is connected with a referral. An empty list records that there is none.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "permitted_kind": {
+            "enum": ["attorney_services", "title_agent_services", "lender_agent_services", "bona_fide_compensation", "cooperative_brokerage", "promotional_activity", "employer_to_own_employee", "not_permitted"],
+            "description": "The kind of 12 CFR 1024.14(g)(1), or not_permitted."
+          },
+          "repeated_and_connected_to_volume": {"type": "boolean"},
+          "price_reasonably_related_to_market_value": {"type": "boolean"}
+        }
+      }
+    },
+    "settlement_charges": {
+      "type": "array",
+      "description": "Each charge and each split of a charge.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id"],
+        "properties": {
+          "id": {"type": "string"},
+          "service": {"enum": ["performed", "nominal", "none"]},
+          "duplicate_of_another_charge": {"type": "boolean"},
+          "added_service_by_referral_source": {"type": "boolean"},
+          "actual_necessary_and_distinct": {"type": "boolean"}
+        }
+      }
+    },
+    "referral_to_affiliated_provider": {"type": "boolean"},
+    "affiliated_business": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "disclosure": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "given": {"type": "boolean"},
+            "written": {"type": "boolean"},
+            "appendix_d_format": {"type": "boolean"},
+            "separate_paper": {"type": "boolean", "description": "The disclosure is a separate document: a separate paper, or a separate electronic document when electronic is true."},
+            "electronic": {"type": "boolean", "description": "The disclosure was given in electronic form (12 CFR 1024.3)."},
+            "electronic_consent_recorded": {"type": "boolean", "description": "The file records the consumer consent of the E-Sign Act for the electronic disclosure."},
+            "date": {"type": "string", "format": "date"},
+            "states_relationship_and_interest": {"type": "boolean"},
+            "states_estimated_charge": {"type": "boolean"}
+          }
+        },
+        "bona_fide_error_claimed": {"type": "boolean", "description": "An unintentional bona fide error, with procedures to comply."},
+        "referred_by": {"enum": ["lender", "attorney_or_law_firm", "other"]},
+        "referral_date": {"type": "string", "format": "date"},
+        "lender_requires_provider": {"type": "boolean"},
+        "good_faith_estimate_or_statement_date": {"type": "string", "format": "date"},
+        "loan_estimate_date": {"type": "string", "format": "date", "description": "The date of the first Loan Estimate, for a loan that 12 CFR 1024.5(d)(1) names."},
+        "referral_by_telephone": {"type": "boolean"},
+        "verbal_disclosure_during_call": {"type": "boolean", "description": "An abbreviated verbal disclosure was made during the telephone referral."},
+        "third_business_day_after_referral": {"type": "string", "format": "date"},
+        "attorney_requires_title_agent": {"type": "boolean"},
+        "attorney_engagement_date": {"type": "string", "format": "date"},
+        "use_required": {"type": "boolean"},
+        "required_by": {"enum": ["lender", "attorney_or_law_firm", "other"]},
+        "provider_kind": {"enum": ["attorney", "credit_reporting_agency", "real_estate_appraiser", "title_insurance", "other"]},
+        "chosen_by_lender_to_represent_lender": {"type": "boolean"},
+        "arranged_as_part_of_representation": {"type": "boolean"},
+        "payments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {"enum": ["listed_in_1024_14_g", "return_on_ownership_or_franchise", "bona_fide_loan_advance_or_contribution", "other"]},
+              "varies_with_referrals": {"type": "boolean", "description": "Tested for a return on ownership or franchise, and for a loan, advance or contribution."},
+              "adjusted_on_previous_referrals": {"type": "boolean", "description": "12 CFR 1024.15(b)(3)(ii)(C): a share that was adjusted on previous relative referrals."},
+              "no_business_motive_other_than_referral_counts": {"type": "boolean", "description": "12 CFR 1024.15(b)(3)(ii)(A): the basis of calculation has no business motive other than the referral counts."},
+              "ordinary_business_purpose": {"type": "boolean", "description": "12 CFR 1024.15(b)(3)(i)(B): a loan, advance or contribution has an ordinary business purpose."}
+            }
+          }
+        }
+      }
+    },
+    "section_8_documents": {
+      "type": "array",
+      "description": "The documents provided under 12 CFR 1024.14 or 1024.15. An empty list records that there is none.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id"],
+        "properties": {
+          "id": {"type": "string"},
+          "kept": {"type": "boolean"},
+          "retention_years": {"type": "number", "minimum": 0, "description": "From the date of execution."}
+        }
+      }
+    },
+    "escrow": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "account_established": {"type": "boolean", "description": "As a condition of the loan or at settlement."},
+        "condition_of_loan": {"type": "boolean"},
+        "established_date": {"type": "string", "format": "date"},
+        "analysis_made": {"type": "boolean"},
+        "analysis_date": {"type": "string", "format": "date"},
+        "analysis_method": {"enum": ["aggregate", "single_item", "other"]},
+        "cushion": {"type": "number", "minimum": 0},
+        "annual_disbursements": {"type": "number", "minimum": 0, "description": "Estimated total annual escrow disbursements."},
+        "lower_cushion_limit": {"type": "number", "minimum": 0, "description": "A lower limit of the loan documents or of State law."},
+        "charged_at_settlement": {"type": "number", "minimum": 0},
+        "sufficient_amount_to_initial_payment": {"type": "number", "minimum": 0},
+        "monthly_payment": {"type": "number", "minimum": 0},
+        "cushion_maintenance_amount": {"type": "number", "minimum": 0, "description": "The part of the monthly payment that maintains the cushion."},
+        "payments_per_year": {"type": "integer", "minimum": 1, "description": "The number of escrow payments in a year (12 for monthly payments)."},
+        "voluntary_agreement_years": {"type": "integer", "minimum": 1, "description": "The number of escrow accounting years that a voluntary agreement of 12 CFR 1024.17(f)(2)(iii) to deposit more than the limits covers. Not recorded when there is no agreement."},
+        "disbursement_basis_condition": {"type": "boolean", "description": "Loan approval or a term of the loan is conditioned on the borrower's agreement to a different disbursement basis or disbursement date."},
+        "uses_pre_accrual": {"type": "boolean"},
+        "initial_statement_delivered": {"type": "boolean"},
+        "initial_statement_date": {"type": "string", "format": "date"},
+        "statement_prepared": {"type": "boolean"},
+        "discretionary_payment_in_monthly_payment": {"type": "boolean"},
+        "payee_with_several_payments": {"type": "boolean", "description": "A payee, such as a taxing body, receives more than one payment in the escrow account computation year."},
+        "statement_content": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "monthly_mortgage_payment": {"type": "boolean"},
+            "escrow_portion": {"type": "boolean"},
+            "itemized_estimated_charges": {"type": "boolean"},
+            "anticipated_disbursement_dates": {"type": "boolean"},
+            "cushion": {"type": "boolean"},
+            "trial_running_balance": {"type": "boolean"},
+            "discretionary_payments_noted": {"type": "boolean"},
+            "separate_document": {"type": "boolean", "description": "The statement is a separate document."},
+            "part_of_hud_1": {"type": "boolean", "description": "The statement is part of the HUD-1 or HUD-1A settlement statement."},
+            "identifies_each_payee": {"type": "boolean", "description": "The statement identifies each taxing body or insurer."},
+            "shows_each_payment_and_disbursement_date": {"type": "boolean", "description": "The statement shows each payment and disbursement date of a payee with more than one payment in the year."}
+          }
+        }
+      }
+    },
+    "counseling_list": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "third_business_day": {"type": "string", "format": "date", "description": "The third business day of the business entity after the application."},
+        "provided": {"type": "boolean"},
+        "provided_date": {"type": "string", "format": "date"},
+        "provided_by": {"enum": ["lender", "mortgage_broker", "dealer", "other"]},
+        "source": {"enum": ["bureau_website", "bureau_or_hud_data", "other"]},
+        "data_used_per_instructions": {"type": "boolean"},
+        "obtained_date": {"type": "string", "format": "date"},
+        "written": {"type": "boolean"},
+        "clear_and_conspicuous": {"type": "boolean"},
+        "serves_applicant_location": {"type": "boolean"},
+        "delivery_method": {"enum": ["in_person", "mailed", "delivered", "electronic", "other"], "description": "How the list reached the applicant. The value other means the list was not delivered by a permitted means (12 CFR 1024.20(a)(4))."},
+        "electronic_consent_recorded": {"type": "boolean"}
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema", "$id": "urn:rdd:review:internal-decisions:1",
+  "type": "object", "maxProperties": 19,
+  "additionalProperties": {
+    "type": "object", "additionalProperties": false,
+    "required": ["decision_ref", "evaluator_ref", "pack_ref", "coverage", "state", "rules"],
+    "properties": {
+      "decision_ref": {"$ref": "#/$defs/ref"}, "evaluator_ref": {"$ref": "#/$defs/ref"}, "pack_ref": {"$ref": "#/$defs/ref"},
+      "coverage": {"enum": ["triggered", "outside_scope", "unknown"]},
+      "state": {"enum": ["satisfied", "not_satisfied", "not_applicable", "review_required", "unable_to_determine", "not_yet_due", "policy_exception", "missing_proof", "unavailable", "not_run"]},
+      "rules": {"type": "array", "maxItems": 256, "items": {"type": "object", "additionalProperties": false, "required": ["rule_id", "outcome"], "properties": {"rule_id": {"type": "string", "maxLength": 100}, "outcome": {"enum": ["applies", "does_not_apply", "satisfied", "not_satisfied", "unable_to_determine", "review_required", "eligible", "not_eligible"]}}}}
+    }
+  },
+  "$defs": {"ref": {"type": "string", "pattern": "^ref-[a-z0-9][a-z0-9-]{0,59}$"}}
+}

@@ -1,0 +1,30 @@
+{
+  "scope": "Independent synthetic observations. No paired loan is asserted.",
+  "cases": [
+    {
+      "id": "same-event-same-value",
+      "status": "match",
+      "expectation": "Same scoped evidence and equal values match."
+    },
+    {
+      "id": "same-event-different-value",
+      "status": "conflict",
+      "expectation": "Different values for the same scoped evidence conflict."
+    },
+    {
+      "id": "requested-versus-approved",
+      "status": "different_scope",
+      "expectation": "Requested and approved amounts are distinct meanings."
+    },
+    {
+      "id": "missing-evidence",
+      "status": "missing",
+      "expectation": "Absent evidence cannot establish a comparison."
+    },
+    {
+      "id": "review-not-run",
+      "status": "not_run",
+      "expectation": "An unrun check is not a match."
+    }
+  ]
+}
