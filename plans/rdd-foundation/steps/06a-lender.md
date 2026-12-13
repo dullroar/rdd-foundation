@@ -4,6 +4,7 @@ status: pending
 depends_on: [06-policy]
 touches:
   - config/lending.yaml
+  - schemas/lending.schema.json
   - inventory/policy.csv
   - inventory/dispositions.csv
   - foundation/reconcile.py
@@ -35,4 +36,4 @@ The exact Bash gate is in the header. Use isolated temporary files and synthetic
 
 ## Resume notes
 
-None yet.
+The lead added the registry schema to the editable paths. Record the decision owner and applicable D01–D25 IDs on the effective YAML row so the register can be derived and a missing owner rejected. Preserve compatibility with existing source and historical rows. The gate and acceptance are unchanged.
