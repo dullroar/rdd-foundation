@@ -1,0 +1,37 @@
+---
+id: 06-policy
+status: pending
+depends_on: [05-regulatory]
+touches:
+  - config/lending.yaml
+  - inventory/policy.csv
+  - inventory/dispositions.csv
+  - foundation/reconcile.py
+  - tests/test_policy.py
+lane: none
+gate: PYTHONPATH=tests python3 -m unittest -v test_policy && PYTHONPATH=tests python3 -m unittest -v test_regulatory
+requirements: [R2]
+claimed_by: ""
+claimed_at: ""
+evidence: ""
+---
+
+# Migrate decisions of the fictional lender
+
+## Inputs and boundaries
+
+Read the root agent contract, this plan's goal, spec and [shared decisions](../reference/contract.md). Use [the review](../reference/assessment.md) and [edge cases](../reference/regimes.md) for this scope. Apply [the issue rules](../reference/alignment.md) and [lender decisions](../reference/lender-decisions.md) to the assigned [seed rows](../reference/issues.csv). The predecessors in the header supply the working files. Confirm their revisions. Trace the listed paths to the reader, generated copies and failure path before editing. If a path or expectation is missing, record the exact amendment needed. Preserve protected tests and all files outside scope.
+
+## Work
+
+Fold all policy and synthetic settings into that same file. Map OI and P decisions, identity and unknowns, reporting entity, permissions and delegations, lending base and exposure, stock, pricing assumptions, YBS attribution, notices, risk scoring, retention, office rules, deadlines, warning colors, audit comparisons, evidence and exceptions. Distinguish P-16 operating marks, S-1 to S-4, guidance and actual duties. Resolve conflicts with citations or mark for review. Keep the 10-day flood target separate. Require every site to be a managed key, immutable source, runtime fact, algorithm or documented invariant. Add a check that rejects unexplained exclusions. Include any newly identified values from the two consumer inventories via an amended and re-cut release. Do not allow consumer-only YAML.
+
+## Acceptance
+
+Every decision, pack setting and census site has a disposition, consumer path and test. Mutate representative policy values one at a time. Reject an attempt to disable MI-2, waive legal deadlines or bypass dual control. Prove no second editable settings file.
+
+The exact Bash gate is in the header. Use isolated temporary files and synthetic data. For a new test module require actual executed assertions. Record any missing verification, remaining risk and next command. Do not claim completion on an empty discovery run. Keep the gate unchanged. Follow the driver for status and evidence.
+
+## Resume notes
+
+None yet.
