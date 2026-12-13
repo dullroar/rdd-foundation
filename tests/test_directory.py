@@ -2,6 +2,7 @@
 
 import json
 import copy
+import csv
 import os
 import re
 import subprocess
@@ -168,8 +169,50 @@ class DirectoryTests(unittest.TestCase):
         """The trace must distinguish duties from infrastructure and tests."""
         root = Path(__file__).resolve().parents[1]
         rows = [r for r in load_mapping(root)["rows"] if r["repository"] == "los"]
-        unclassified = [r["id"] for r in rows if not r["domain"] and not r["duty_facets"] and r["kind"] not in {"infrastructure", "acceptance_test"} and r["state"] != "unsupported"]
+        unclassified = [r["id"] for r in rows if not r["domain"] and not r["duty_facets"] and not r["source_disposition"] and r["kind"] not in {"infrastructure", "acceptance_test"} and r["state"] != "unsupported"]
         self.assertEqual(len(unclassified), 0, f"LOS rows lack a sourced duty or nonduty disposition: {', '.join(unclassified[:20])}")
+
+    def test_source_dispositions_preserve_native_lines_and_unknown_peers(self):
+        root = Path(__file__).resolve().parents[1]
+        mapping = load_mapping(root)
+        rows = [r for r in mapping["rows"] if r["repository"] == "los" and r["source_disposition"]]
+        self.assertEqual(len(rows), 301)
+        for row in rows:
+            disposition = row["source_disposition"]
+            self.assertEqual(disposition["peer_state"], "unresolved")
+            self.assertTrue(disposition["peer_reason"] and disposition["reason"] and disposition["owner"])
+        indexed = {r["id"]: r["source_disposition"] for r in rows}
+        for ident, expected_line in (("088", 226), ("081", 210), ("079", 208), ("121", 288)):
+            self.assertEqual(indexed[ident]["source_locator"]["line"], expected_line)
+            self.assertTrue(indexed[ident]["source_text"].startswith("| " + ident + " |"))
+        self.assertEqual(indexed["001"]["type"], "foundational_fact")
+        self.assertEqual(indexed["AR-04"]["domains"], ["trid"])
+        self.assertEqual(indexed["AR-04"]["peer_state"], "unresolved")
+        g03 = next(r for r in rows if r["id"] == "G-03")
+        self.assertIsNone(g03["domain"])
+        self.assertEqual(g03["source_disposition"]["type"], "workflow_gate")
+        los = os.environ.get("RDD_LOS_BASE")
+        if los:
+            cache = {}
+            with (Path(los) / "data/reference/regimes.csv").open(newline="") as stream:
+                regimes = list(csv.DictReader(stream))
+            for row in rows:
+                item = row["source_disposition"]
+                for key in ("source_locator", "trace_locator"):
+                    locator = item[key]
+                    path = locator["path"]
+                    if path not in cache:
+                        cache[path] = (Path(los) / path).read_text().splitlines()
+                    line = cache[path][locator["line"] - 1]
+                    if key == "source_locator":
+                        self.assertEqual(line, item["source_text"])
+                    else:
+                        self.assertTrue(line.startswith("| " + row["id"] + " |"))
+                for evidence in item["domain_evidence"]:
+                    self.assertEqual(evidence["path"], "data/reference/regimes.csv")
+                    native = regimes[evidence["line"] - 2]
+                    self.assertEqual(native["regime_id"], evidence["native_regime_id"])
+                    self.assertIn(row["id"], (native["rules"] + " " + native["deadlines"]).split())
 
     def test_domain_order_and_separate_auditor(self):
         self.assertEqual(

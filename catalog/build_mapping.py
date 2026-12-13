@@ -34,6 +34,27 @@ def main():
     sources = {r["source"]["id"] for r in index["records"] if "id" in r.get("source", {})}
     issue_path = ROOT / "plans/rdd-foundation/reference/issues.csv"
     facets = json.loads((ROOT / "catalog/los-duty-facets.json").read_text())
+    disposition_data = json.loads((ROOT / "catalog/los-source-dispositions.json").read_text())
+    if disposition_data["los_revision"] != inventory["los_revision"]:
+        raise ValueError("disposition pin differs from native inventory")
+    dispositions = {item["id"]: item for item in disposition_data["rows"]}
+    if len(dispositions) != len(disposition_data["rows"]):
+        raise ValueError("duplicate disposition")
+    for ident, item in dispositions.items():
+        if ident not in los or item["peer_state"] != "unresolved":
+            raise ValueError(f"invalid disposition for {ident}")
+        location = item["source_locator"]
+        if (LOS / location["path"]).read_text().splitlines()[location["line"] - 1] != item["source_text"]:
+            raise ValueError(f"native definition changed: {ident}")
+        trace = item["trace_locator"]
+        if not (LOS / trace["path"]).read_text().splitlines()[trace["line"] - 1].startswith(f"| {ident} |"):
+            raise ValueError(f"native trace changed: {ident}")
+        for evidence in item["domain_evidence"]:
+            with (LOS / evidence["path"]).open(newline="") as stream:
+                native_rows = list(csv.DictReader(stream))
+            native = native_rows[evidence["line"] - 2]
+            if native["regime_id"] != evidence["native_regime_id"] or ident not in (native["rules"] + " " + native["deadlines"]).split():
+                raise ValueError(f"native grouping does not list {ident}")
     with issue_path.open(newline="") as stream:
         issues = list(csv.DictReader(stream))
     issue_by_domain = {}
@@ -93,6 +114,9 @@ def main():
         links = [{"id": peer["id"], "relationship": "pinned_trace_reference", "equivalence": "unproved"} for peer in rows if peer["repository"] == "compliance" and any(link["id"] == ident for link in peer["links"])]
         peer_domains = {peer["domain"] for peer in rows if peer["repository"] == "compliance" and any(link["id"] == ident for link in peer["links"])}
         duty_facets = [facet for facet in facets if ident in facet["ids"]]
+        disposition = dispositions.get(ident)
+        if disposition and disposition["type"] != "workflow_gate":
+            peer_domains.update(disposition["domains"])
         if duty_facets:
             peer_domains.update(facet["domain"] for facet in duty_facets)
         domain = next(iter(peer_domains)) if len(peer_domains) == 1 else None
@@ -102,12 +126,13 @@ def main():
         if ident.startswith("AT-") and acceptance_line is None:
             raise ValueError(f"acceptance case not found in native specification: {ident}")
         rows.append({
-            "repository": "los", "id": ident, "domain": domain, "domain_assignment": "duty_facets" if duty_facets else ("trace_reference_only" if domain else "unassigned"), "kind": "acceptance_test" if acceptance_line else "native_trace_row",
+            "repository": "los", "id": ident, "domain": domain, "domain_assignment": "duty_facets" if duty_facets else ("native_group_membership" if disposition and disposition["domains"] else ("trace_reference_only" if domain else "unassigned")), "kind": "acceptance_test" if acceptance_line else "native_trace_row",
             "duty_facets": duty_facets,
+            "source_disposition": disposition,
             "nonduty_locator": {"path": "docs/spec/regulation-driven-loan-origination-requirements.md", "line": acceptance_line} if acceptance_line else None,
             "state": "unsupported" if is_deferred else "unresolved",
-            "owner": "LOS test lead" if acceptance_line else ("LOS implementation lead" if is_deferred else (next(iter(facet_owners)) if len(facet_owners) == 1 else "LOS crosswalk lead")),
-            "reason": "Native specification identifies this as an acceptance case, not a separate legal duty." if acceptance_line else (deferred[ident] if is_deferred else ("The native duty facets preserve scope; each comparison needs separate proof." if duty_facets else "Duty, infrastructure role and peer scope require individual assessment.")),
+            "owner": "LOS test lead" if acceptance_line else ("LOS implementation lead" if is_deferred else (disposition["owner"] if disposition else (next(iter(facet_owners)) if len(facet_owners) == 1 else "LOS crosswalk lead"))),
+            "reason": "Native specification identifies this as an acceptance case, not a separate legal duty." if acceptance_line else (deferred[ident] if is_deferred else (disposition["reason"] if disposition else ("The native duty facets preserve scope; each comparison needs separate proof." if duty_facets else "Duty, infrastructure role and peer scope require individual assessment."))),
             "spec": {"path": "docs/traceability.md", "id": ident},
             "fact_locator": {"path": "docs/traceability.md", "id": ident},
             "timing_locator": {"path": "docs/traceability.md", "id": ident},

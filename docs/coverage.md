@@ -45,8 +45,18 @@ HPML, YBS, Regulation B, monitoring, ATR, TRID, E-SIGN, lending-limit and
 borrower-rights paths. The AR-07 facets keep ECOA and VMI separate. Related
 native requirements are candidates, not proven equivalent obligations.
 The LOS specification identifies 94 `AT-` rows as acceptance cases; they
-are classified as tests rather than legal duties. Other unclassified LOS
-rows remain a material gap and make the directory gate fail.
+are classified as tests rather than legal duties. The remaining 301 rows
+have sourced role dispositions in `catalog/los-source-dispositions.json`.
+These include shared facts, actions, controls and unresolved scope. They
+retain the actual definition, trace, code and test locators. The 34 native
+group memberships are navigation evidence, not duty equivalence. A shared
+workflow gate remains cross-cutting even when one group lists it.
+
+Role dispositions do not resolve peer duties. In particular, absence of a
+peer link does not establish a one-sided legal obligation. Compare the same
+subject, act, source, evidence and time before changing the unresolved state.
+The FCA YBS bookletter and HVCRE memorandum are now in the archive as
+`ybs-bl-040` and `hvcre-memo`; their presence does not settle applicability.
 
 `catalog/assessed-gaps.json` records a separate one-sided ECOA valuation-copy
 gap with the source and its owner. `catalog/assessment-probes.json` retains

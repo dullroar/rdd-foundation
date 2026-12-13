@@ -37,9 +37,9 @@ The catalog is an incomplete mapping and navigation index. It does not prove
 duty equivalence or the step acceptance. The gate includes native split and
 withdrawal replay when the pinned baseline variables are present.
 
-- Failing command: `PYTHONPATH=tests python3 -m unittest -v test_directory` (exit 1: 301 LOS rows lack a sourced duty or nonduty disposition).
-- Working revision: `2b35ea1` plus the saved work on this branch.
-- Observed phase: gate.
+- Failing command: none in the final directory gate.
+- Working revision: `81fda7a0d564` plus the saved work on this branch.
+- Observed phase: verification.
 - Saved work: `catalog/`, `foundation/catalog.py`, `tests/test_directory.py`, and `docs/coverage.md` on this branch.
 - Missing permission or path: none. Live URL checks are assigned to the orchestrator.
 - Next verification: finish duty-level mappings and real native regression fixtures, then run `PYTHONPATH=tests python3 -m unittest -v test_directory`.
@@ -56,11 +56,13 @@ independent cases, not a shared loan. Verify public URLs separately. The
 future wire contract is owned by 08.
 
 The named HPML, YBS, ATR, TRID, ECOA, VMI, E-SIGN, lending-limit and
-borrower-rights paths now have sourced facets. The 94 native acceptance
-cases are identified as tests, not legal duties. The gate preserves the
-remaining classification gap instead of treating an incomplete inventory as
-a completed mapping. Ten other tests pass with both baseline paths supplied,
-including the offline native evaluator replay. Complete the 301 remaining
-row dispositions and their duty-specific evidence; do not assign a domain
-from a parent grouping alone. The four assessment observations still need
-their own replay, beyond the independent split and withdrawal probes.
+borrower-rights paths have sourced facets. The 94 native acceptance cases
+are tests, not legal duties. The other 301 previously unclassified rows now
+have source-backed role dispositions. Group membership is navigation
+evidence only; shared workflow gates remain cross-cutting. Twelve tests pass
+with both pinned baseline paths supplied, including offline evaluator replay
+and verification of the native defining lines. Peer comparisons remain
+unresolved unless the native record proves a link. The four assessment
+observations still need their own replay beyond the independent split and
+withdrawal probes. The `ybs-bl-040` and `hvcre-memo` archive entries are
+available; their legal applicability remains a separate assessment.

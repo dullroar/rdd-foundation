@@ -124,6 +124,27 @@ def validate_mapping(data: dict, root: Path) -> None:
             pack_sources.setdefault(record["manifest"], set()).add(record["source"]["id"])
     deferred = {item["id"].zfill(3): item["reason"] for item in json.loads((root / "catalog" / "los-deferred.json").read_text())["rows"]}
     facets = json.loads((root / "catalog" / "los-duty-facets.json").read_text())
+    disposition_data = json.loads((root / "catalog" / "los-source-dispositions.json").read_text())
+    if disposition_data.get("los_revision") != inventory["los_revision"]:
+        raise ValueError("invalid disposition revision")
+    dispositions = {item["id"]: item for item in disposition_data["rows"]}
+    if len(dispositions) != len(disposition_data["rows"]):
+        raise ValueError("duplicate source disposition")
+    disposition_types = {"foundational_fact", "business_action_or_evidence", "domain_data_or_evidence", "classification_or_control", "accounting_or_control_input", "deadline", "notice", "applicability_rule", "workflow_gate", "internal_control", "fact_lineage_control", "calendar_rule", "workflow_rule", "deadline_operating_rule", "credit_decision_control", "notice_operating_rule", "retention_operating_rule", "indeterminate_handling"}
+    for ident, item in dispositions.items():
+        if ("los", ident) not in expected or item.get("type") not in disposition_types or item.get("peer_state") != "unresolved":
+            raise ValueError(f"invalid source disposition: {ident}")
+        if not all(item.get(field) for field in ("source_locator", "source_text", "trace_locator", "reason", "owner", "peer_reason")):
+            raise ValueError(f"incomplete source disposition: {ident}")
+        if set(item.get("domains", [])) - {domain.key for domain in DOMAINS}:
+            raise ValueError(f"unknown disposition domain: {ident}")
+        if item.get("domains") and not item.get("domain_evidence"):
+            raise ValueError(f"unproven grouping: {ident}")
+        native = expected[("los", ident)]
+        for key, field in (("code_or_data", "code_or_data"), ("test_paths", "tests")):
+            paths = [x.strip() for x in native[field].split(",") if x.strip() and x.strip() != "-"]
+            if item[key] != paths:
+                raise ValueError(f"native trace paths changed: {ident}")
     source_ids.update(json.loads((root / "authorities" / "index.json").read_text())["aliases"])
     domain_keys = {domain.key for domain in DOMAINS}
     for facet in facets:
@@ -177,9 +198,16 @@ def validate_mapping(data: dict, root: Path) -> None:
             allowed = {r["id"] for r in inventory["compliance"] if ident in [x.strip() for x in r["los_references"].split(",") if x.strip()]}
             peer_domains = {r["domain"] for r in inventory["compliance"] if r["id"] in allowed}
             duty_facets = [facet for facet in facets if ident in facet["ids"]]
+            disposition = dispositions.get(ident)
+            if row.get("source_disposition") != disposition:
+                raise ValueError(f"source disposition changed: {key}")
+            if disposition and (row["owner"] != disposition["owner"] or row["reason"] != disposition["reason"]):
+                raise ValueError(f"source disposition owner or reason changed: {key}")
+            if disposition and disposition["type"] != "workflow_gate":
+                peer_domains.update(disposition["domains"])
             peer_domains.update(facet["domain"] for facet in duty_facets)
             domain = next(iter(peer_domains)) if len(peer_domains) == 1 else None
-            assignment = "duty_facets" if duty_facets else ("trace_reference_only" if domain else "unassigned")
+            assignment = "duty_facets" if duty_facets else ("native_group_membership" if disposition and disposition["domains"] else ("trace_reference_only" if domain else "unassigned"))
             if row.get("duty_facets") != duty_facets or row.get("domain") != domain or row.get("domain_assignment") != assignment:
                 raise ValueError(f"unproved LOS domain assignment: {key}")
             if {link.get("id") for link in row["links"]} != allowed or len(row["links"]) != len(allowed):
