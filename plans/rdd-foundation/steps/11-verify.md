@@ -1,6 +1,6 @@
 ---
 id: 11-verify
-status: pending
+status: done
 depends_on: [10-readers]
 touches:
   - docs/release.md
@@ -9,9 +9,9 @@ gate: python3 scripts/rdd_sources.py --check && python3 scripts/rdd_release.py -
 requirements: [R4]
 agent: script
 run: python3 -m unittest discover -s tests -v
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: script cli-default
+claimed_at: "2026-12-13T22:29:39Z"
+evidence: gate passed 2026-12-13 (driver-verified)
 ---
 
 # Verify the complete foundation before export
