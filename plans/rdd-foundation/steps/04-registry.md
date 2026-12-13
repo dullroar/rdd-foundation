@@ -1,6 +1,6 @@
 ---
 id: 04-registry
-status: pending
+status: done
 depends_on: [01-census]
 touches:
   - foundation/settings.py
@@ -10,9 +10,9 @@ touches:
 lane: none
 gate: PYTHONPATH=tests python3 -m unittest -v test_settings
 requirements: [R2]
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: codex gpt-6.1-terra
+claimed_at: "2026-12-13T18:28:53Z"
+evidence: gate passed 2026-12-13 (driver-verified)
 ---
 
 # Type and validate the single YAML
