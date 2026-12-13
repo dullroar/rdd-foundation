@@ -4,7 +4,7 @@ import csv
 from hashlib import sha256
 import os
 from pathlib import Path
-import shutil
+import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -147,7 +147,10 @@ class CensusMutationTest(unittest.TestCase):
         root = Path(cls.temp.name)
         cls.los, cls.compliance = root / "los", root / "compliance"
         for source, target in zip(values, (cls.los, cls.compliance)):
-            shutil.copytree(source, target, ignore=shutil.ignore_patterns(".git", ".venv", "__pycache__"))
+            subprocess.run(["git", "clone", "--quiet", "--shared", "--no-checkout",
+                            source, str(target)], check=True)
+            subprocess.run(["git", "-C", str(target), "checkout", "--quiet", "--detach"],
+                           check=True)
         cls.reference = Path(__file__).resolve().parents[1] / "plans/rdd-foundation/reference"
         cls.original = cls.build(cls.los, cls.compliance, cls.reference)
 
@@ -174,10 +177,21 @@ class CensusMutationTest(unittest.TestCase):
 
     def test_new_constant(self):
         path = self.los / "src/los/rules/ar05_hpml.py"
-        def change(target):
-            with target.open("a", encoding="utf-8") as stream:
-                stream.write("\nRDD_CENSUS_NEW_THRESHOLD = 7\n")
-        self.assert_change_detected(path, change)
+        original = path.read_bytes()
+        line = original.count(b"\n") + 2
+        try:
+            with path.open("ab") as stream:
+                stream.write(b"\nRDD_CENSUS_NEW_THRESHOLD = 7\n")
+            _, candidates = self.build(self.los, self.compliance, self.reference)
+            prior_ids = {row["site_id"] for row in self.original[1]}
+            new_sites = [row for row in candidates if row["site_id"] not in prior_ids]
+            self.assertTrue(any(row["repository"] == "los"
+                                and row["path"] == "src/los/rules/ar05_hpml.py"
+                                and row["kind"] == "python_literal"
+                                and row["locator"] == f"L{line}:C27"
+                                for row in new_sites), new_sites[-5:])
+        finally:
+            path.write_bytes(original)
 
     def test_removed_table(self):
         self.assert_change_detected(self.los / "data/reference/parameters/base.csv",
