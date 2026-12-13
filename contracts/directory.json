@@ -1,0 +1,118 @@
+{
+  "domains": [
+    {
+      "key": "elig",
+      "heading": "ELIG",
+      "name": "Borrower Eligibility and Scope of Financing",
+      "authority_url": "https://www.ecfr.gov/current/title-12/part-613"
+    },
+    {
+      "key": "terr",
+      "heading": "TERR",
+      "name": "Chartered Territory",
+      "authority_url": "https://www.ecfr.gov/current/title-12/section-614.4070"
+    },
+    {
+      "key": "llim",
+      "heading": "LLIM",
+      "name": "Lending and Leasing Limit",
+      "authority_url": "https://www.ecfr.gov/current/title-12/section-614.4353"
+    },
+    {
+      "key": "brr",
+      "heading": "BRR",
+      "name": "Borrower Rights and Effective Interest Rate Disclosures",
+      "authority_url": "https://www.ecfr.gov/current/title-12/part-617"
+    },
+    {
+      "key": "cev",
+      "heading": "CEV",
+      "name": "Collateral Evaluation",
+      "authority_url": "https://www.ecfr.gov/current/title-12/section-614.4260"
+    },
+    {
+      "key": "ybs",
+      "heading": "YBS",
+      "name": "Young, Beginning, and Small Farmers and Ranchers",
+      "authority_url": "https://www.ecfr.gov/current/title-12/section-614.4165"
+    },
+    {
+      "key": "hvcre",
+      "heading": "HVCRE",
+      "name": "High Volatility Commercial Real Estate",
+      "authority_url": "https://www.ecfr.gov/current/title-12/section-628.2"
+    },
+    {
+      "key": "trid",
+      "heading": "TRID",
+      "name": "Truth in Lending Act - Real Estate Settlement Procedures Act Integrated Disclosure",
+      "authority_url": "https://www.ecfr.gov/current/title-12/section-1026.19"
+    },
+    {
+      "key": "atr",
+      "heading": "ATR/QM",
+      "name": "Ability to Repay and Qualified Mortgages",
+      "authority_url": "https://www.ecfr.gov/current/title-12/section-1026.43"
+    },
+    {
+      "key": "hpml",
+      "heading": "HPML",
+      "name": "Higher-Priced Mortgage Loans",
+      "authority_url": "https://www.ecfr.gov/current/title-12/section-1026.35"
+    },
+    {
+      "key": "ecoa",
+      "heading": "ECOA",
+      "name": "Equal Credit Opportunity Act",
+      "authority_url": "https://www.ecfr.gov/current/title-12/part-1002"
+    },
+    {
+      "key": "vmi",
+      "heading": "VMI",
+      "name": "Voluntary Monitoring Information",
+      "authority_url": "https://www.ecfr.gov/current/title-12/section-1002.13"
+    },
+    {
+      "key": "hmda",
+      "heading": "HMDA",
+      "name": "Home Mortgage Disclosure Act",
+      "authority_url": "https://www.ecfr.gov/current/title-12/part-1003"
+    },
+    {
+      "key": "fcra",
+      "heading": "FCRA",
+      "name": "Fair Credit Reporting Act",
+      "authority_url": "https://www.ecfr.gov/current/title-12/part-1022/subpart-H"
+    },
+    {
+      "key": "esign",
+      "heading": "E-SIGN",
+      "name": "Electronic Signatures in Global and National Commerce Act",
+      "authority_url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap96-subchapI-sec7001.htm"
+    },
+    {
+      "key": "respa",
+      "heading": "RESPA",
+      "name": "Real Estate Settlement Procedures Act",
+      "authority_url": "https://www.ecfr.gov/current/title-12/part-1024"
+    },
+    {
+      "key": "fzd",
+      "heading": "FZD",
+      "name": "Flood Zone Determination and Flood Insurance",
+      "authority_url": "https://www.ecfr.gov/current/title-12/part-614/subpart-S"
+    },
+    {
+      "key": "mla",
+      "heading": "MLA",
+      "name": "Military Lending Act",
+      "authority_url": "https://www.ecfr.gov/current/title-32/part-232"
+    }
+  ],
+  "auditor": {
+    "key": "auditor",
+    "name": "Cross-Regime Audit",
+    "kind": "institution_policy",
+    "policy_url": "https://github.com/dullroar/compliance_poc/blob/2878a0cb6e3abfe352712c4ed22a962b335e15ef/compliance_mcp/auditor/pack/audit-policy.yaml"
+  }
+}

@@ -1,6 +1,6 @@
 ---
 id: 08-wire
-status: pending
+status: done
 depends_on: [07-crosswalk]
 touches:
   - contracts/**
@@ -10,9 +10,9 @@ touches:
 lane: none
 gate: PYTHONPATH=tests python3 -m unittest -v test_contract
 requirements: [R3]
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: codex gpt-6.1-terra
+claimed_at: "2026-12-13T19:43:26Z"
+evidence: gate passed 2026-12-13 (driver-verified)
 ---
 
 # Specify the local review exchange and independent answers
@@ -33,4 +33,19 @@ The exact Bash gate is in the header. Use isolated temporary files and synthetic
 
 ## Resume notes
 
-None yet.
+On 2026-12-13 the exact gate ran 16 tests with no skips. The same tests
+passed in an offline build environment with the pinned build packages and
+their required dependencies. The environment had neither MCP nor the optional
+RFC 3339 validator.
+
+The lead replayed the complete and changed cases in
+`vectors/domain-cases.json` through the native
+`compliance_mcp.<domain>.rules.evaluate_<domain>` functions at the frozen
+Compliance pin. All 36 expected outcomes matched. The contract records an
+explicit insufficient case for each domain. The auditor and the two role
+views have separate fixtures. These cases use independent synthetic inputs.
+The actual subprocess and paired loan replay belong to the application plans.
+
+Producer assembly checks private comparison evidence. The loan officer
+transport checks the shared commitment, identity and digest without carrying
+the examiner's detailed proof. The examiner view verifies the disclosed proof.

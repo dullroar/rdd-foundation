@@ -1,0 +1,101 @@
+[
+  {
+    "ids": ["AR-05"], "domain": "hpml", "kind": "duty",
+    "scope": "HPML pricing coverage and distinct escrow, first-appraisal and second-appraisal duties for a request.",
+    "facts": "Principal-dwelling security, lien, principal, APR/APOR spread and applicable limit; later appraisal facts remain distinct.",
+    "fact_locator": "src/los/rules/ar05_hpml.py:58", "clock": "Use the rate-set date for APOR and applicable limit; use consummation date for principal and appraisal-exemption year.",
+    "clock_locator": "src/los/rules/ar05_hpml.py:194", "authority_ids": ["ecfr-12-cfr-1026-35-2026-10-07", "fhfa-2026-cll-release"],
+    "comparison": "HPML-SPREAD", "comparison_locator": "specs/regimes/hpml.md:82", "relationship": "related_unproved",
+    "reason": "LOS compares to a baseline in _threshold; the applicable area limit may differ. An appraisal result is not the pricing result.",
+    "issue": "docs/spec/issues/s12-hpml-transfer-boundaries.md", "test": "tests/rules/test_ar05.py", "owner": "HPML domain lead"
+  },
+  {
+    "ids": ["AR-14"], "domain": "ybs", "kind": "duty",
+    "scope": "Young, beginning and small flags for a request and its primary obligors, with separate booked snapshot.",
+    "facts": "Primary obligors, qualifying producer and entity status, age, farming experience and exact aggregate income; exclude guarantors.",
+    "fact_locator": "src/los/rules/ar14_ybs.py:164", "clock": "Actual unique consummation date, else supported planned or evaluation date; do not rewrite the booked snapshot.",
+    "clock_locator": "src/los/rules/ar14_ybs.py:227", "authority_ids": ["institution-ybs-pilot-thresholds", "fca-ybs-faq"],
+    "comparison": "YBS-PERSON-SMALL-INCOME", "comparison_locator": "specs/regimes/ybs.md:170", "relationship": "related_unproved",
+    "reason": "Individual normal income and combined obligor income are different checks; the date and income sources also need comparison.",
+    "issue": "docs/spec/issues/audit-ybs-classification-evidence.md", "test": "tests/rules/test_ar14.py", "owner": "YBS domain lead"
+  },
+  {
+    "ids": ["AR-07"], "domain": "ecoa", "kind": "duty",
+    "scope": "First-lien dwelling valuation-copy applicability independent of purpose.",
+    "facts": "Request, dwelling and lien; each copy, recipient, version and waiver require separate evidence.",
+    "fact_locator": "docs/spec/regulation-driven-loan-origination-requirements.md:1354", "clock": "Notice, completion, waiver and consummation or nonconsummation use separate events.",
+    "clock_locator": "docs/spec/regulation-driven-loan-origination-requirements.md:1709", "authority_ids": ["ecfr-12-cfr-1002-14-2026-12-10"],
+    "comparison": null, "comparison_locator": "specs/regimes/ecoa.md:34", "relationship": "one_sided",
+    "reason": "The pinned Compliance ECOA specification excludes section 1002.14.", "issue": null, "test": "tests/rules/test_ar07.py", "owner": "Compliance ECOA domain lead"
+  },
+  {
+    "ids": ["AR-07", "MI-1", "MI-2"], "domain": "vmi", "kind": "duty",
+    "scope": "Monitoring applicability and restricted inquiry/access safeguards; a determination does not prove a person was asked.",
+    "facts": "Purpose, principal-residence use, security, inquiry and access evidence, without protected values.",
+    "fact_locator": "docs/spec/regulation-driven-loan-origination-requirements.md:1354", "clock": "Compare the inquiry event and evidence at review, not only request-level applicability.",
+    "clock_locator": "docs/spec/regulation-driven-loan-origination-requirements.md:963", "authority_ids": ["ecfr-12-cfr-1002-13-2026-10-07"],
+    "comparison": "VMI-COVERAGE", "comparison_locator": "specs/regimes/vmi.md:56", "relationship": "related_unproved",
+    "reason": "AR-07 applicability, MI-1 inquiry and MI-2 access control are distinct; none proves the others.",
+    "issue": "docs/spec/issues/audit-vmi-transfer-boundaries.md", "test": "tests/test_monitoring.py", "owner": "VMI domain lead"
+  },
+  {
+    "ids": ["AR-22"], "domain": "atr", "kind": "duty",
+    "scope": "General ability-to-repay determination and separate small-creditor portfolio QM analysis.",
+    "facts": "Underwriter's determination, income, debts, scope and consumer-specific verification; DTI alone is not the conclusion.",
+    "fact_locator": "docs/spec/regulation-driven-loan-origination-requirements.md:1563", "clock": "Determination at or before consummation; use the correct dates for pricing and asset lookback.",
+    "clock_locator": "docs/spec/regulation-driven-loan-origination-requirements.md:1573", "authority_ids": ["ecfr-12-cfr-1026-43-2026-12-07"],
+    "comparison": "ATR-DETERMINATION", "comparison_locator": "specs/regimes/atr.md:265", "relationship": "related_unproved",
+    "reason": "The LOS portfolio QM and Compliance general QM scopes differ; compare the same determination separately.",
+    "issue": "docs/spec/issues/t12-atr-transfer-boundaries.md", "test": "tests/rules/test_ar22.py", "owner": "ATR domain lead"
+  },
+  {
+    "ids": ["DL-01", "DL-02", "DL-03", "DL-04", "DL-05", "DL-06", "DL-07a", "DL-07b"], "domain": "trid", "kind": "deadline",
+    "scope": "Distinct Loan Estimate, Closing Disclosure, correction, refund and post-consummation deadlines.",
+    "facts": "Request and disclosure version, triggering event, delivery or receipt, as appropriate for the particular row.",
+    "fact_locator": "docs/spec/regulation-driven-loan-origination-requirements.md:1695", "clock": "Each row uses its own trigger and general-business, precise-business or calendar-day convention.",
+    "clock_locator": "docs/spec/regulation-driven-loan-origination-requirements.md:1695", "authority_ids": ["ecfr-12-cfr-1026-19-2026-10-07"],
+    "comparison": null, "comparison_locator": "specs/regimes/trid.md:183", "relationship": "unresolved",
+    "reason": "The individual deadline must be compared to the matching act, event and calendar; the family is not one duty.",
+    "issue": null, "test": "tests/deadlines/test_trid.py", "owner": "TRID domain lead"
+  },
+  {
+    "ids": ["DL-13", "DL-14", "DL-14a", "DL-14b"], "domain": "ecoa", "kind": "deadline",
+    "scope": "Separate valuation notice, copy, waiver and nonconsummation deadlines.",
+    "facts": "Same applicant and valuation version; notice, delivery, waiver and nonconsummation are separate acts.",
+    "fact_locator": "docs/spec/regulation-driven-loan-origination-requirements.md:1709", "clock": "Each listed deadline has its own trigger and time period.",
+    "clock_locator": "docs/spec/regulation-driven-loan-origination-requirements.md:1709", "authority_ids": ["ecfr-12-cfr-1002-14-2026-12-10"],
+    "comparison": null, "comparison_locator": "specs/regimes/ecoa.md:34", "relationship": "one_sided",
+    "reason": "The pinned Compliance ECOA specification excludes section 1002.14; the HPML copy rule is separate.",
+    "issue": null, "test": "tests/deadlines/test_notice_clocks.py", "owner": "Compliance ECOA domain lead"
+  },
+  {
+    "ids": ["N-R3"], "domain": "esign", "kind": "evidence_control",
+    "scope": "Consent before electronic disclosure to a consumer; separate from the content of a notice.",
+    "facts": "Recipient, consent scope and version, withdrawal, electronic delivery and receipt remain separate facts.",
+    "fact_locator": "docs/spec/regulation-driven-loan-origination-requirements.md:1957", "clock": "Consent precedes electronic disclosure; a withdrawal has its own receipt and effective times.",
+    "clock_locator": "docs/spec/regulation-driven-loan-origination-requirements.md:1957", "authority_ids": ["usc-15-7001-2024"],
+    "comparison": "ESIGN-CONSENT-NOT-WITHDRAWN", "comparison_locator": "specs/regimes/esign.md:134", "relationship": "related_unproved",
+    "reason": "Consent-before-send does not by itself establish withdrawal status or receipt for the same person and record.",
+    "issue": null, "test": "tests/notices/test_send.py", "owner": "E-SIGN domain lead"
+  },
+  {
+    "ids": ["AR-15", "DL-34"], "domain": "llim", "kind": "duty",
+    "scope": "Attributed exposure and lending-limit check before a commitment.",
+    "facts": "Borrower and related-party exposures, liabilities, exclusions and documented portfolio completeness.",
+    "fact_locator": "docs/spec/regulation-driven-loan-origination-requirements.md:1452", "clock": "Use the applicable lending-limit base and the actual commitment or other triggering event.",
+    "clock_locator": "docs/spec/regulation-driven-loan-origination-requirements.md:1455", "authority_ids": ["ecfr-12-cfr-614-4353-2026-12-07"],
+    "comparison": "LLIM-COVERAGE", "comparison_locator": "specs/regimes/llim.md:68", "relationship": "related_unproved",
+    "reason": "A borrower aggregate does not establish a complete portfolio, and policy hold and legal limit are distinct.",
+    "issue": "docs/spec/issues/audit-llim-portfolio-boundaries.md", "test": "tests/rules/test_ar15.py", "owner": "Lending-limit domain lead"
+  },
+  {
+    "ids": ["AR-09", "DL-18", "DL-19", "DL-20", "DL-21", "DL-22", "DL-23", "DL-24", "DL-25"], "domain": "brr", "kind": "duty",
+    "scope": "FCA effective-interest-rate disclosure and distinct borrower-rights notice and review deadlines.",
+    "facts": "TILA scope, recipient, decision, stock and charges, notice, review request and meeting evidence.",
+    "fact_locator": "docs/spec/regulation-driven-loan-origination-requirements.md:1374", "clock": "Compare each notice or review event and its own due date; a meeting scheduled is not proof it occurred.",
+    "clock_locator": "data/reference/deadline_rules/c05-deadlines-notice-clocks.csv:1", "authority_ids": ["brr-617-7100-7200"],
+    "comparison": null, "comparison_locator": "specs/regimes/brr.md:1", "relationship": "unresolved",
+    "reason": "The EIR and review notices have separate scope and recipients; a broader LOS reminder is not automatically a regulatory failure.",
+    "issue": "docs/spec/issues/audit-brr-transfer-boundaries.md", "test": "tests/reports/test_fca_rights_scope.py", "owner": "Borrower-rights domain lead"
+  }
+]

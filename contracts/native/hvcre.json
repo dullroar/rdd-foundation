@@ -1,0 +1,318 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Canonical HVCRE input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "loan_date"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "description": "The identifier of the case. No rule reads it."
+    },
+    "loan_date": {
+      "type": "string",
+      "format": "date",
+      "description": "The day the loan closed. A loan is considered to be made when it closes."
+    },
+    "material_change_after_closing": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "True when a modification of the loan or an alteration of the project materially changes the underwriting of the credit facility."
+    },
+    "material_change_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "The day of the material change after closing."
+    },
+    "credit_facility_amount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "The amount, in US dollars, for which the loan was originated. Do not use the amount that is outstanding or committed later. Null: not recorded."
+    },
+    "secured_by_land_or_improved_real_property": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "True when land or improved real property secures the credit facility."
+    },
+    "development_substantially_complete": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "True when the development or construction of the real property that the credit facility finances is substantially complete (paragraph (6)(i))."
+    },
+    "primarily_finances_adc": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "True when the credit facility primarily finances, has financed, or refinances the acquisition, development, or construction of real property (paragraph (1)(i))."
+    },
+    "purpose_income_producing": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "True when the credit facility has the purpose of providing financing to acquire, develop, or improve such real property into income producing real property (paragraph (1)(ii))."
+    },
+    "dependent_on_future_income_or_sales": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "True when repayment of the credit facility is dependent upon future income or sales proceeds from, or refinancing of, such real property (paragraph (1)(iii))."
+    },
+    "reclassified_to_non_hvcre": {
+      "type": "boolean",
+      "description": "True when the institution reclassified the facility as a non-HVCRE exposure."
+    },
+    "property": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "one_to_four_family_residential": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "True when the property is a one- to four-family residential property (paragraph (2)(i)(A))."
+        },
+        "dwelling_percent_of_collateral_value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100,
+          "description": "The percent (0 to 100) that the dwelling, with attached components such as garages, porches and decks, is of the total appraised value of the collateral that the first or a subsequent lien secures. Null: not recorded."
+        },
+        "finances_only_land_improvements": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "True when the credit facility does not finance the construction of one- to four-family residential structures, but solely finances improvements to land such as sewers and water pipes."
+        },
+        "commercial_real_property_project": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "True when the facility finances a commercial real property project (paragraph (2)(iv))."
+        },
+        "secured_by_mortgage_on_property": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "True when a mortgage on that property secures the credit facility (paragraphs (2)(ii) and (2)(iii))."
+        },
+        "agricultural_or_aquatic_land": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "True when the property is agricultural land, or real estate used as an integral part of an aquatic operation (paragraph (2)(i)(C))."
+        },
+        "agricultural_or_aquatic_needs": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "True when the financing is for the agricultural and aquatic needs of the borrower (paragraph (2)(i)(C))."
+        },
+        "bona_fide_farmer": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "True when the borrower is a bona fide farmer, rancher, or producer or harvester of aquatic products under 12 CFR 613.3000."
+        },
+        "farm_property_construction_or_land_development": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "True when the loan is for farm property construction, or for land development purposes, or for both. Each purpose alone defeats the agricultural exclusion."
+        },
+        "existing_income_producing": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "True when the facility finances the acquisition or refinance of existing income-producing real property (paragraph (2)(ii))."
+        },
+        "improvement_to_existing_income_producing": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "True when the facility finances improvements to existing income producing improved real property (paragraph (2)(iii))."
+        },
+        "cash_flow_sufficient_for_permanent": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "True when the cash flow that the real property generates is sufficient to support the debt service and expenses of the real property, in accordance with the institution's applicable loan underwriting criteria for permanent financings (paragraphs (2)(ii), (2)(iii) and (6)(ii))."
+        }
+      }
+    },
+    "capital": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "as_completed_value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "The appraised \"as completed\" value of the real property, in US dollars. Null: not recorded."
+        },
+        "as_is_value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "The appraised \"as is\" value of the real property, in US dollars. Used only when as_completed_value_not_available is true. Null: not recorded."
+        },
+        "value_basis": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "appraisal",
+            "evaluation",
+            null
+          ],
+          "description": "The basis of the real property value: appraisal or evaluation. An evaluation is allowed instead of an appraisal only if 12 CFR 614.4260(c) permits it."
+        },
+        "evaluation_permitted_by_614_4260c": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "True when 12 CFR 614.4260(c) permits an evaluation in lieu of an appraisal for the transaction. Needed only when the basis is evaluation."
+        },
+        "as_completed_value_not_available": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "True when an \"as completed\" value appraisal is not available."
+        },
+        "ltv_ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "The loan-to-value ratio, in percent (80 means 80 percent). Null: not recorded."
+        },
+        "loan_category": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "raw_land",
+            "land_development",
+            "construction_commercial",
+            "construction_residential",
+            "improved_property",
+            "owner_occupied_residential",
+            null
+          ],
+          "description": "The loan category of Table A of Appendix A to 12 CFR part 628. For a loan that funds more than one phase of the same project, the category of the final phase. The evaluator takes the loan-to-value limit, in percent, from Table A by this category."
+        },
+        "contributions": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "cash": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "description": "Cash that the borrower contributed, in US dollars. Null: not recorded."
+            },
+            "marketable_assets": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "description": "Unencumbered readily marketable assets that the borrower contributed, in US dollars. An encumbered asset is not counted. Null: not recorded."
+            },
+            "paid_development_expenses": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "description": "Development expenses that the borrower paid out-of-pocket, in US dollars. Null: not recorded."
+            },
+            "contributed_real_property_appraised": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "description": "The appraised value, in US dollars, of real property or improvements that the borrower contributed, as determined under subpart F of part 614 in connection with the extension of the credit facility or loan to this borrower. An old appraisal or a purchase price is not that value. Null: not recorded."
+            }
+          }
+        },
+        "contributed_before_advances": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "True when the borrower contributed the required capital before the institution advanced funds, other than a nominal sum to secure the lien."
+        },
+        "contractually_retained_until_reclassified": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "True when the contract requires that the minimum capital remain in the project until the exposure is reclassified as a non-HVCRE exposure under paragraph (6)."
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "description": "The documents that support the facts. No rule reads it.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

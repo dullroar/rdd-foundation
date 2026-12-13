@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Canonical FCRA input",
+  "description": "A fact that is not recorded is left out. The evaluator never treats a missing fact as compliance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["case_id", "review_date"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "review_date": {"type": "string", "format": "date"},
+    "evidence": {"type": "array"},
+    "applicant_is_consumer": {"type": "boolean", "description": "15 U.S.C. 1681a(c): a consumer is an individual."},
+    "primary_purpose": {"enum": ["consumer", "business", "commercial", "agricultural"], "description": "consumer = personal, family or household."},
+    "action": {"enum": ["approved", "denied", "counteroffer", "other"]},
+    "action_is_adverse": {"type": "boolean", "description": "For an action other than a denial. For credit, adverse action has the meaning of 15 U.S.C. 1681a(k)(1)(A), which is 15 U.S.C. 1691(d)(6)."},
+    "action_based_on_consumer_report": {"type": "boolean"},
+    "action_communicated_date": {"type": "string", "format": "date"},
+    "charge_increased": {"type": "boolean"},
+    "consumer_report_used": {"type": "boolean"},
+    "credit_granted": {"type": "boolean"},
+    "lender_is_initial_creditor": {"type": "boolean", "description": "True also when the lender assigns the credit immediately."},
+    "credit_type": {"enum": ["closed_end", "open_end"], "description": "12 CFR 1022.71(c) closed-end credit and 1022.71(p) open-end credit plan."},
+    "decision_date": {"type": "string", "format": "date"},
+    "approval_communicated_date": {"type": "string", "format": "date"},
+    "consummation_date": {"type": "string", "format": "date", "description": "12 CFR 1022.71(e): consummation has the meaning of 12 CFR 1026.2(a)(13)."},
+    "first_transaction_date": {"type": "string", "format": "date"},
+    "secured_by_one_to_four_residential_units": {"type": "boolean"},
+    "notice_approach": {"enum": ["risk_based_pricing_notice", "credit_score_disclosure"]},
+    "pricing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {"enum": ["direct_comparison", "credit_score_proxy", "tiered_pricing", "none"], "description": "none = the lender uses no method to find who is due a notice, and gives the credit score disclosure to each consumer."},
+        "terms_materially_less_favorable": {"type": "boolean", "description": "12 CFR 1022.71(n) material terms and 1022.71(o) materially less favorable: the cost of credit to this consumer is significantly greater than the cost to another consumer."},
+        "credit_score": {"type": "number"},
+        "score_available": {"type": "boolean"},
+        "cutoff_score": {"type": "number"},
+        "number_of_tiers": {"type": "integer", "minimum": 1},
+        "consumer_tier": {"type": "integer", "minimum": 1, "description": "Tier 1 has the lowest price."},
+        "top_group_tiers": {"type": "integer", "minimum": 1, "description": "The number of top tiers (tier 1 up) that the lender treats as the top group. Needed only when the consumer tier is between the smallest and the largest permitted group."}
+      }
+    },
+    "specific_terms": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "applied_for_and_granted": {"type": "boolean"},
+        "set_from_report_after_application": {"type": "boolean"}
+      }
+    },
+    "prescreened_firm_offer": {"type": "boolean", "description": "True when both conditions of 12 CFR 1022.74(c)(1) hold: the lender obtained a consumer report that is a prescreened list, and it used the report to make a firm offer of credit to the consumer."},
+    "prescreened_terms_set_from_report_after_response": {"type": "boolean", "description": "True when the lender set a material term of the credit from a consumer report after the consumer responded to the prescreened offer. False when no consumer report set the terms after the response."},
+    "cutoff": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": {"enum": ["own_consumers", "market_research", "third_party", "acquired_portfolio"]},
+        "last_calculation_date": {"type": "string", "format": "date"},
+        "first_use_date": {"type": "string", "format": "date"},
+        "sufficient_data_in_first_year": {"type": "boolean"},
+        "credit_to_new_consumers_since_first_use": {"type": "boolean"}
+      }
+    },
+    "credit_score_used_in_terms": {"type": "boolean"},
+    "risk_based_pricing_notice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provided": {"type": "boolean"},
+        "date": {"type": "string", "format": "date"},
+        "provided_before_consummation_or_first_transaction": {"type": "boolean"},
+        "form": {"enum": ["oral", "written", "electronic"]},
+        "clear_and_conspicuous": {"type": "boolean"},
+        "content": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "report_includes_credit_history": {"type": "boolean"},
+            "terms_set_from_report": {"type": "boolean"},
+            "terms_may_be_less_favorable": {"type": "boolean"},
+            "verify_and_dispute": {"type": "boolean"},
+            "agency_identity": {"type": "boolean"},
+            "free_report_within_60_days": {"type": "boolean"},
+            "how_to_obtain_report": {"type": "boolean"},
+            "bureau_website": {"type": "boolean"}
+          }
+        },
+        "score": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "statement": {"type": "boolean"},
+            "score": {"type": "boolean"},
+            "range": {"type": "boolean"},
+            "key_factors": {"type": "boolean"},
+            "date": {"type": "boolean"},
+            "provider_name": {"type": "boolean"},
+            "score_is_one_used": {"type": "boolean"},
+            "key_factor_count": {"type": "integer", "minimum": 0},
+            "enquiries_is_key_factor": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "credit_score_disclosure": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "notice_type": {"enum": ["credit_score", "no_score"]},
+        "provided": {"type": "boolean"},
+        "date": {"type": "string", "format": "date"},
+        "section_609g_date": {"type": "string", "format": "date"},
+        "score_obtained_date": {"type": "string", "format": "date"},
+        "score_requested_date": {"type": "string", "format": "date"},
+        "as_soon_as_practicable": {"type": "boolean"},
+        "provided_before_first_transaction": {"type": "boolean", "description": "For an open-end plan: the notice came before the first transaction. Needed only when the notice and the first transaction fall on the same day."},
+        "clear_and_conspicuous": {"type": "boolean"},
+        "in_writing": {"type": "boolean"},
+        "consumer_can_keep": {"type": "boolean"},
+        "segregated": {"type": "boolean", "description": "Separate from other information, except the section 609(g) notice for residential credit."},
+        "on_or_with_section_609g_notice": {"type": "boolean"},
+        "no_score": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "regularly_obtains_scores_and_gives_disclosures": {"type": "boolean"},
+            "score_available_from_regular_agency": {"type": "boolean"},
+            "score_obtained_from_another_agency": {"type": "boolean"}
+          }
+        },
+        "content": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "score_is_one_used": {"type": "boolean"},
+            "credit_report_record_statement": {"type": "boolean"},
+            "credit_history_statement": {"type": "boolean"},
+            "score_statement": {"type": "boolean"},
+            "score_affects_credit_statement": {"type": "boolean"},
+            "higher_scores_statement": {"type": "boolean"},
+            "no_score_effect_statement": {"type": "boolean"},
+            "score_unavailable_statement": {"type": "boolean"},
+            "section_609g_information": {"type": "boolean"},
+            "current_or_recent_score": {"type": "boolean"},
+            "score_range": {"type": "boolean"},
+            "score_distribution": {"type": "boolean"},
+            "score_date": {"type": "boolean"},
+            "score_provider_name": {"type": "boolean"},
+            "verify_and_dispute_statement": {"type": "boolean"},
+            "free_report_right_statement": {"type": "boolean"},
+            "centralized_source_contact": {"type": "boolean"},
+            "bureau_website_statement": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "consumers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id"],
+        "properties": {
+          "id": {"type": "string"},
+          "notice_received": {"type": "boolean"},
+          "joint_notice": {"type": "boolean"},
+          "notice_includes_score": {"type": "boolean"},
+          "includes_score_of_another_consumer": {"type": "boolean"}
+        }
+      }
+    },
+    "consumers_same_address": {"type": "boolean"},
+    "credit_score_used_in_adverse_action": {"type": "boolean"},
+    "adverse_action_notice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sent": {"type": "boolean"},
+        "form": {"enum": ["oral", "written", "electronic"]},
+        "only_notice_was_risk_based_pricing": {"type": "boolean"},
+        "score_disclosed": {"type": "boolean"},
+        "score": {
+          "type": "object",
+          "description": "Each item of 15 U.S.C. 1681g(f)(1)(C) to (E) in the notice.",
+          "additionalProperties": false,
+          "properties": {
+            "range": {"type": "boolean"},
+            "key_factors": {"type": "boolean"},
+            "date": {"type": "boolean"},
+            "provider_name": {"type": "boolean"},
+            "key_factor_count": {"type": "integer", "minimum": 0},
+            "enquiries_is_key_factor": {"type": "boolean"}
+          }
+        },
+        "score_disclosure_form": {"enum": ["oral", "written", "electronic"]},
+        "agencies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name_given": {"type": "boolean"},
+              "address_given": {"type": "boolean"},
+              "telephone_given": {"type": "boolean"},
+              "nationwide": {"type": "boolean"},
+              "telephone_is_toll_free": {"type": "boolean"}
+            }
+          }
+        },
+        "agency_did_not_decide_statement": {"type": "boolean", "description": "The notice states both halves of 15 U.S.C. 1681m(a)(3)(B): the agency did not make the decision to take the adverse action, and the agency is unable to provide the consumer the specific reasons why the action was taken."},
+        "free_report_right_given": {"type": "boolean"},
+        "free_report_sixty_day_period_shown": {"type": "boolean"},
+        "dispute_right_given": {"type": "boolean"}
+      }
+    },
+    "third_party": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "information_caused_action": {"type": "boolean", "description": "Information from a person that is not a consumer reporting agency."},
+        "information_bears_on_consumer": {"type": "boolean", "description": "The information bears upon the credit worthiness, credit standing, credit capacity, character, general reputation, personal characteristics or mode of living of the consumer (15 U.S.C. 1681m(b)(1))."},
+        "right_disclosed": {"type": "boolean"},
+        "right_disclosure_date": {"type": "string", "format": "date"},
+        "written_request_received": {"type": "boolean"},
+        "consumer_learned_date": {"type": "string", "format": "date"},
+        "request_received_date": {"type": "string", "format": "date"},
+        "reasons_disclosed": {"type": "boolean"},
+        "reasons_disclosure_date": {"type": "string", "format": "date"},
+        "lender_will_not_disclose": {"type": "boolean"},
+        "period_was_reasonable": {"type": "boolean"}
+      }
+    },
+    "affiliate_information": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "basis_for_action": {"type": "boolean"},
+        "from_person_under_common_control": {"type": "boolean"},
+        "only_own_transactions": {"type": "boolean"},
+        "in_consumer_report": {"type": "boolean"},
+        "transaction_initiated_by_consumer": {"type": "boolean", "description": "The action was taken in connection with a transaction initiated by the consumer (15 U.S.C. 1681m(b)(2)(B))."},
+        "information_bears_on_consumer": {"type": "boolean", "description": "The information bears on the credit worthiness, credit standing, credit capacity, character, general reputation, personal characteristics or mode of living of the consumer (15 U.S.C. 1681m(b)(2)(C)(i)(II))."},
+        "notice_sent": {"type": "boolean"},
+        "notice_states_right_to_information": {"type": "boolean"},
+        "notice_date": {"type": "string", "format": "date"},
+        "written_request_received": {"type": "boolean"},
+        "request_received_date": {"type": "string", "format": "date"},
+        "disclosure_date": {"type": "string", "format": "date"}
+      }
+    }
+  }
+}
