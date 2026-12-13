@@ -17,6 +17,8 @@ Read the list. Run only the scripts whose "Run me when" line matches your task.
   Run me when: I added, renamed, deleted or changed the gist of a memory, a plan or a script, and before every pull request.
 * [check_context.py](./check_context.py)
   Run me when: I changed any context file, and before every pull request.
+* [check_rdd_docs.py](./check_rdd_docs.py)
+  Run me when: I change the reader directory or check a consumer guide.
 * [controls-requirements.txt](./controls-requirements.txt)
   Run me when: I change the pinned version of the controls library.
 * [ctx_common.py](./ctx_common.py)

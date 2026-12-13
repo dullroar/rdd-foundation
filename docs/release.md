@@ -42,3 +42,13 @@ Review a change by key, dated row, unit, selector, source, native field and cons
 Keep the prior bundle and its independently recorded lock digest. Restore its matching lock, payload and consumer projections together. Verify the restored digest and replay the historical row; do not rewrite booked decisions or locked reports. A failed verification must not silently fall back to a previous bundle.
 
 The archive retains unknown historical rights and explicit unsupported requests, including the future APOR observation. It grants no publication rights. Source acquisition and matching hashes do not settle legal applicability, the HVCRE exact-day question or counsel review. The reader census still has held cohorts, and the 126 seed assignments need independent issue-to-control semantic review.
+
+## Reader guide checks
+
+Run `python3 scripts/check_rdd_docs.py` to check the Foundation directory and
+local document links offline. For a consumer's exported Markdown guide, run
+`python3 scripts/check_rdd_docs.py --document /absolute/path/to/guide.md`.
+The checker compares each visible heading, expansion and exact authority link
+with the Foundation directory. It does not establish current network access or
+legal applicability. Consumer-specific paths and source paragraphs still
+need independent review.
