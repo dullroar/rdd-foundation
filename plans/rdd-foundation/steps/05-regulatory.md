@@ -44,8 +44,8 @@ checked against the frozen census. It includes 63 LOS regulatory seed values,
 533 Compliance seed leaves, 55 annual cells, 102 holiday cells, 649 deadline
 cells, 26,847 literals, comparisons and fallbacks in LOS AR/deadline and
 Compliance domain rule files, and 26 individually traced outside sites. Of
-28,275 sites, 511 map to settings, 144 are for policy review, 905 are metadata
-and 26,715 remain unresolved. The full census has 146,528 sites. The other
+28,275 sites, 529 map to settings, 144 are for policy review, 912 are metadata
+and 26,690 remain unresolved. The full census has 146,528 sites. The other
 118,253 are partitioned into 4,958 named, owned review cohorts with a path,
 site IDs and a next review action. Cohort membership does not assert that a
 site is nonregulatory. Other source paths and code outside the selected boundary
@@ -79,10 +79,18 @@ establish that every actual regulatory site is reconciled. Continue the native
 reader, source, event and unit review; then rerun the exact gate in the driver
 worktree with both pins.
 
-The unresolved set still includes 39 leaves from the 26 Compliance value
-packs. These include pack coverage windows, 2025 FHFA baseline provenance,
-HMDA FIG field limits and business-purpose mappings, and LLIM transition
-details. The HVCRE native evaluator applies an absolute owner-occupied LTV cap
+The previously identified 39 pack leaves now have individual dispositions.
+Seventeen remain unresolved: sixteen native replay start/end boundaries do not
+prove continuous legal applicability, and the LLIM commitment transition needs
+its own exception and condition evidence. Seven source-reference strings are
+metadata; the 2025 national one-unit limit is derived from the archived 2026
+release and its announced increase. Native HMDA field limits remain engineering
+reference data, and the cash-out purpose requires the refinancing definition.
+The 2012-07-01 LLIM 15% effective day is sourced; later historical continuity
+is not inferred. The LOS HVCRE risk weight needs the absent section 628.32(j),
+while the small-creditor asset amounts need the separate annual escrow sources.
+The committee-decision seed has no identified raw reader; flood exemption needs
+original principal and contractual term evidence. The HVCRE native evaluator applies an absolute owner-occupied LTV cap
 without the Table A footnote 2 enhancement. The LOS ATR evidence service uses a
 false default for a missing securing-dwelling marker; the MLA draft anchors a
 30-day check to recorded receipt without proving initiation. Keep these as
@@ -90,8 +98,8 @@ scoped review issues; do not alter consumer decisions in this step.
 
 Minimum plan amendment if this work is handed off: add one sequential step
 after 05 and before 06, with the same four data, reconciliation and test paths
-as touches. Require it to resolve or individually disposition the remaining
-39 pack leaves, then trace source-bearing duties in each named code and
+as touches. Require it to resolve the 17 explicitly bounded pack boundary/transition
+questions, then trace source-bearing duties in each named code and
 reference cohort to a setting, a documented non-setting safeguard, a policy
 owner or a specific unresolved fact/source. Its gate must retain the full
 partition and existing source/digest tests and fail on any missing identified

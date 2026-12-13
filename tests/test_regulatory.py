@@ -307,6 +307,9 @@ class RegulatoryTests(unittest.TestCase):
 
     def test_limit_flood_and_hvcre_snapshot_boundaries(self):
         limit = self.registry.lookup('llim.borrower.maximum_fraction', 'event_date', '2026-12-07', 'fca_lending_limit')
+        effective = self.registry.lookup('llim.borrower.maximum_fraction', 'event_date', '2012-07-01', 'fca_lending_limit')
+        self.assertEqual(effective['value'], '15')
+        self.assertEqual(self.registry.lookup('llim.borrower.maximum_fraction', 'event_date', '2012-07-02', 'fca_lending_limit')['status'], 'review_required')
         cap = Decimal('200000000') * Decimal(limit['value']) / 100
         self.assertEqual(cap, Decimal('30000000'))
         self.assertTrue(Decimal('30000000') <= cap)
@@ -330,6 +333,9 @@ class RegulatoryTests(unittest.TestCase):
 
     def test_fhfa_selection_and_unsupported_period(self):
         key = 'hpml.fhfa.national_one_unit'
+        derived = self.registry.lookup(key, 'rate_set_date', '2025-12-31', 'conforming_limit_national_one_unit')
+        self.assertEqual(derived['value'], str(832750 - 26250))
+        self.assertEqual(derived['reference'], 'fhfa-national-2026')
         old = self.registry.lookup(key, 'rate_set_date', '2026-12-31', 'conforming_limit_national_one_unit')
         new = self.registry.lookup(key, 'rate_set_date', '2027-01-01', 'conforming_limit_national_one_unit')
         self.assertEqual((old['value'], new['value']), ('832750', '855400'))

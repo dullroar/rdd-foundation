@@ -339,6 +339,14 @@ settings:
     tests: [fhfa-limit-year-boundary]
     minimum: "0"
     rows:
+      - id: fhfa-national-2025
+        start: "2025-01-01"
+        end: "2026-01-01"
+        status: known
+        value: "806500"
+        rationale: "FHFA 2026 announcement states a 2026 baseline of 832750 USD and a 26250 USD increase from 2025. The 2025 one-unit baseline is derived by subtraction. It is not an area-specific limit."
+        review: "source checked; derived prior-year figure; counsel review required"
+        predecessor: ""
       - id: fhfa-national-2026
         start: "2026-01-01"
         end: "2027-01-01"
@@ -346,7 +354,7 @@ settings:
         value: "832750"
         rationale: "FHFA 2026 national baseline. The applicable property limit can differ by area and unit count."
         review: "source checked; counsel review required"
-        predecessor: ""
+        predecessor: fhfa-national-2025
       - id: fhfa-national-2027
         start: "2027-01-01"
         end: "2028-01-01"
@@ -395,6 +403,15 @@ settings:
     operator: le
     minimum: "0"
     rows:
+      - id: llim-final-rule-2012
+        start: "2012-07-01"
+        end: "2012-07-02"
+        reference: fr-76-29992
+        status: known
+        value: "15"
+        rationale: "76 FR 29992 amends 614.4353 to 15 percent. The effective-date notice 77 FR 39387 states 2012-07-01. The intervening history needs review."
+        review: "source checked; counsel review required"
+        predecessor: ""
       - id: llim-snapshot
         start: "2026-12-07"
         end: "2026-12-08"
@@ -402,7 +419,7 @@ settings:
         value: "15"
         rationale: "12 CFR 614.4353(a), subject to the rule's specific exceptions. Use the prior month-end lending-limit base. The archive confirms this snapshot date only."
         review: "source checked; counsel review required"
-        predecessor: ""
+        predecessor: llim-final-rule-2012
   - key: fzd.small_loan.original_principal
     kind: law
     type: decimal
@@ -831,6 +848,24 @@ settings:
           - {number: "38", name: "Business or commercial purpose flag", cite: "12 CFR 1003.4(a)(38)", optional: "true"}
         rationale: "Native HMDA engineering pack item table derived from 12 CFR 1003.4(a) and partial exemption 1003.3(d). Optional marks describe partial exemption scope, not a general waiver. Pack date is not a legal effective date. Verify each filing guide and code list separately."
         review: "native pack traced; filing-year code parity needs review"
+        predecessor: ""
+  - key: hmda.lar.native_validation_limits
+    kind: reference_data
+    type: object
+    unit: none
+    selector: review_date
+    scope: hmda_engineering_pack
+    reference: pack-hmda-lar-items
+    consumers: [compliance]
+    tests: [hmda-native-validation-limits]
+    rows:
+      - id: hmda-native-validation-snapshot
+        start: "2026-10-09"
+        end: "2026-10-10"
+        status: known
+        value: {uli_min_length: "23", uli_max_length: "45", nuli_max_length: "22", max_age_years: "150", percentage_upper_bound: "100", multifamily_minimum_units: "5"}
+        rationale: "Captured HMDA engineering pack lar_items.yaml limits. This records native validation, not proof that each value is a legal requirement or applies to every filing year. Compare the selected filing guide and authority. Pack date is not a legal effective date."
+        review: "native pack traced; official guide parity and age rule remain under review"
         predecessor: ""
   - key: ecoa.valuation_copy_requirements
     kind: law
@@ -1774,6 +1809,24 @@ settings:
         rationale: "12 CFR 1003.3(d)(2)-(3) and (6). The applicable insured depository or credit union must have fewer than 500 covered originations in each of the two preceding years. Account for product class, excluded loans and CRA conditions. Snapshot only."
         review: "source checked; institution class, CRA and both annual counts remain required"
         predecessor: ""
+  - key: hmda.business_purpose.nonexcluded_purposes
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: hmda_business_purpose
+    reference: ecfr-12-cfr-1003-3-2026-10-07
+    consumers: [compliance]
+    tests: [hmda-business-purpose]
+    rows:
+      - id: hmda-business-purpose-snapshot
+        start: "2026-10-07"
+        end: "2026-10-08"
+        status: known
+        value: {purposes: [home_improvement, home_purchase, refinancing], cash_out_refinancing: "only when it meets the refinancing definition", refinancing: "new dwelling-secured debt satisfies and replaces existing dwelling-secured debt of the same borrower"}
+        rationale: "12 CFR 1003.3(c)(10) and 1003.2(p). These purposes avoid that specific business-purpose exclusion; other exclusions and institution coverage still apply. Snapshot only."
+        review: "source checked; purpose, debt replacement and other coverage evidence remain required"
+        predecessor: ""
   - key: trid.estimated_charges.aggregate_tolerance
     kind: law
     type: decimal
@@ -1979,6 +2032,26 @@ settings:
         value: "2500"
         rationale: "12 CFR 613.3030(a)(3). Rural area means open country and may include a town or village with not more than 2500 persons. Other rural-home eligibility conditions remain separate. Snapshot only."
         review: "source checked; geography and eligibility evidence remain required"
+        predecessor: ""
+  - key: elig.rural_home.direct_lender_portfolio_cap
+    kind: law
+    type: decimal
+    unit: percent
+    selector: event_date
+    scope: fca_direct_lender_rural_home_portfolio
+    reference: ecfr-12-cfr-613-3030-2026-12-07
+    consumers: [los]
+    tests: [elig-rural-home-portfolio]
+    operator: le
+    minimum: "0"
+    rows:
+      - id: elig-rural-home-portfolio-snapshot
+        start: "2026-12-07"
+        end: "2026-12-08"
+        status: known
+        value: "15"
+        rationale: "12 CFR 613.3030(d)(2). Compare direct lender association rural home loans with its total outstanding loans at preceding fiscal year end, subject to prior funding-bank approval. Other bank and combined-association limits are distinct. Snapshot only."
+        review: "source checked; portfolio, date and approval evidence remain required"
         predecessor: ""
   - key: elig.farm_related_service.income_share
     kind: law
