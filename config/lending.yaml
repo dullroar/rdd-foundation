@@ -2122,3 +2122,1715 @@ settings:
         rationale: "12 CFR 613.3020(b)(1)-(2). More than 50 percent and 50 percent or less have different activity scopes; apply the consistent gross or net sales measure and other eligibility conditions. Snapshot only."
         review: "source checked; income basis and qualifying services remain required"
         predecessor: ""
+  - key: policy.native.flood_escrow_lender_profile
+    kind: policy
+    type: text
+    unit: none
+    selector: effective_date
+    scope: native_parameter.flood_escrow_lender_profile
+    reference: OI-09
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-flood-escrow-lender-profile
+      start: '2026-01-01'
+      end: ongoing
+      status: unknown
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+  - key: policy.native.institution_name
+    kind: policy
+    type: text
+    unit: none
+    selector: effective_date
+    scope: native_parameter.institution_name
+    reference: P-0
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-institution-name
+      start: '2026-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+      value: Demonstration Farm Credit, ACA
+  - key: policy.native.institution_type
+    kind: policy
+    type: text
+    unit: none
+    selector: effective_date
+    scope: native_parameter.institution_type
+    reference: P-0
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-institution-type
+      start: '2026-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+      value: ACA
+  - key: policy.native.lending_limit_base
+    kind: policy
+    type: decimal
+    unit: USD
+    selector: event_date
+    scope: native_parameter.lending_limit_base
+    reference: P-3
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-lending-limit-base
+      start: '2026-01-01'
+      end: '2027-03-01'
+      status: unknown
+      rationale: The dated February 2027 base does not establish an earlier value.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+    - id: native-lending-limit-base-feb-2027
+      start: '2027-03-01'
+      end: '2027-04-01'
+      status: known
+      rationale: Synthetic February 2027 month-end base for the next month; it is not
+        portfolio proof.
+      review: Native baseline; review its applicable scope.
+      predecessor: native-lending-limit-base
+      value: '200000000.00'
+    - id: native-lending-limit-base-after-feb-2027
+      start: '2027-04-01'
+      end: ongoing
+      status: unknown
+      rationale: Later months need a separate dated base.
+      review: Require a documented finance reconciliation.
+      predecessor: native-lending-limit-base-feb-2027
+  - key: policy.native.lending_limit_base_as_of
+    kind: policy
+    type: text
+    unit: none
+    selector: effective_date
+    scope: native_parameter.lending_limit_base_as_of
+    reference: P-3
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-lending-limit-base-as-of
+      start: '2026-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native reader and source require reconciliation.
+      predecessor: ''
+      value: '2027-02-28'
+  - key: policy.native.outstanding_loans_prior_fye
+    kind: policy
+    type: decimal
+    unit: USD
+    selector: effective_date
+    scope: native_parameter.outstanding_loans_prior_fye
+    reference: P-3
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-outstanding-loans-prior-fye
+      start: '2026-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+      value: '1670000000.00'
+  - key: policy.native.hmda_reporter_closed_end
+    kind: policy
+    type: boolean
+    unit: none
+    selector: effective_date
+    scope: native_parameter.hmda_reporter_closed_end
+    reference: OI-01
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-hmda-reporter-closed-end
+      start: '2026-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+      value: 'true'
+  - key: policy.native.hmda_reporter_open_end
+    kind: policy
+    type: boolean
+    unit: none
+    selector: effective_date
+    scope: native_parameter.hmda_reporter_open_end
+    reference: OI-01
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-hmda-reporter-open-end
+      start: '2026-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+      value: 'false'
+  - key: policy.native.hmda_lei
+    kind: policy
+    type: text
+    unit: none
+    selector: effective_date
+    scope: native_parameter.hmda_lei
+    reference: P-12
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-hmda-lei
+      start: '2026-01-01'
+      end: ongoing
+      status: unknown
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+  - key: policy.native.hpml_small_creditor_escrow_exempt
+    kind: policy
+    type: boolean
+    unit: none
+    selector: consummation_date
+    scope: native_parameter.hpml_small_creditor_escrow_exempt
+    reference: OI-02
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-hpml-small-creditor-escrow-exempt
+      start: '2026-01-01'
+      end: '2027-01-01'
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+      value: 'true'
+    - id: native-hpml-exemption-new
+      start: '2027-01-01'
+      end: ongoing
+      status: unknown
+      rationale: The historical 2026 assumption does not establish a later exemption.
+      review: The prospective institution decision requires separate adoption and evidence.
+      predecessor: native-hpml-small-creditor-escrow-exempt
+  - key: policy.native.offers_differential_rates
+    kind: policy
+    type: boolean
+    unit: none
+    selector: effective_date
+    scope: native_parameter.offers_differential_rates
+    reference: P-4
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-offers-differential-rates
+      start: '2026-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+      value: 'true'
+  - key: policy.native.ecoa_agency_name_address
+    kind: policy
+    type: text
+    unit: none
+    selector: effective_date
+    scope: native_parameter.ecoa_agency_name_address
+    reference: OI-13
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-ecoa-agency-name-address
+      start: '2026-01-01'
+      end: ongoing
+      status: unknown
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+  - key: policy.native.internal_hold_limit_pct
+    kind: policy
+    type: decimal
+    unit: percent
+    selector: effective_date
+    scope: native_parameter.internal_hold_limit_pct
+    reference: P-9
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-internal-hold-limit-pct
+      start: '2026-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+      value: '10'
+  - key: policy.native.prompt_decision_notice_days
+    kind: policy
+    type: integer
+    unit: day
+    selector: event_date
+    scope: native_parameter.prompt_decision_notice_days
+    reference: OI-03a
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-prompt-decision-notice-days
+      start: '2026-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+      value: '30'
+  - key: policy.native.flood_notice_lead_days
+    kind: policy
+    type: integer
+    unit: day
+    selector: consummation_date
+    scope: native_parameter.flood_notice_lead_days
+    reference: OI-03b
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-flood-notice-lead-days
+      start: '2026-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+      value: '10'
+  - key: policy.native.regime_c_notice_days
+    kind: policy
+    type: integer
+    unit: day
+    selector: event_date
+    scope: native_parameter.regime_c_notice_days
+    reference: OI-03c
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-regime-c-notice-days
+      start: '2026-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+      value: '30'
+  - key: policy.native.incomplete_cure_days
+    kind: policy
+    type: integer
+    unit: day
+    selector: event_date
+    scope: native_parameter.incomplete_cure_days
+    reference: OI-03d
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-incomplete-cure-days
+      start: '2026-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+      value: '30'
+  - key: policy.native.deadline_warning_lead_days
+    kind: policy
+    type: integer
+    unit: day
+    selector: review_date
+    scope: native_parameter.deadline_warning_lead_days
+    reference: P-10
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-deadline-warning-lead-days
+      start: '2026-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+      value: '5'
+  - key: policy.native.stock_requirement_pct
+    kind: policy
+    type: decimal
+    unit: percent
+    selector: effective_date
+    scope: native_parameter.stock_requirement_pct
+    reference: P-1
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-stock-requirement-pct
+      start: '2026-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native reader and source require reconciliation.
+      predecessor: ''
+      value: '2.0'
+  - key: policy.native.stock_requirement_cap
+    kind: policy
+    type: decimal
+    unit: USD
+    selector: effective_date
+    scope: native_parameter.stock_requirement_cap
+    reference: P-1
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-stock-requirement-cap
+      start: '2026-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native reader and source require reconciliation.
+      predecessor: ''
+      value: '1000.00'
+  - key: policy.native.eir_allocation_method
+    kind: policy
+    type: text
+    unit: none
+    selector: effective_date
+    scope: native_parameter.eir_allocation_method
+    reference: OI-06
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-eir-allocation-method
+      start: '2026-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+      value: pro_rata_by_principal
+  - key: policy.native.qualified_mortgage_lending
+    kind: policy
+    type: boolean
+    unit: none
+    selector: effective_date
+    scope: native_parameter.qualified_mortgage_lending
+    reference: OI-08
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-qualified-mortgage-lending
+      start: '2026-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native reader and source require reconciliation.
+      predecessor: ''
+      value: 'true'
+  - key: policy.native.flood_cap_at_insurable_value
+    kind: policy
+    type: boolean
+    unit: none
+    selector: effective_date
+    scope: native_parameter.flood_cap_at_insurable_value
+    reference: OI-05
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-flood-cap-at-insurable-value
+      start: '2026-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native reader and source require reconciliation.
+      predecessor: ''
+      value: 'true'
+  - key: policy.native.reduced_approval_is_adverse
+    kind: policy
+    type: boolean
+    unit: none
+    selector: effective_date
+    scope: native_parameter.reduced_approval_is_adverse
+    reference: OI-12
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-reduced-approval-is-adverse
+      start: '2026-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+      value: 'true'
+  - key: policy.native.business_day_rule_reg_b_appraisal
+    kind: policy
+    type: text
+    unit: none
+    selector: effective_date
+    scope: native_parameter.business_day_rule_reg_b_appraisal
+    reference: OI-04
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-business-day-rule-reg-b-appraisal
+      start: '2026-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native reader and source require reconciliation.
+      predecessor: ''
+      value: BD-G
+  - key: policy.native.retention_policy_years_after_payoff
+    kind: policy
+    type: integer
+    unit: year
+    selector: effective_date
+    scope: native_parameter.retention_policy_years_after_payoff
+    reference: OI-14
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-retention-policy-years-after-payoff
+      start: '2026-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+      value: '7'
+  - key: policy.native.rural_home_loans_outstanding
+    kind: policy
+    type: decimal
+    unit: USD
+    selector: effective_date
+    scope: native_parameter.rural_home_loans_outstanding
+    reference: P-11
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-rural-home-loans-outstanding
+      start: '2026-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+      value: '83500000.00'
+  - key: policy.native.chartered_territory
+    kind: policy
+    type: table
+    unit: none
+    selector: effective_date
+    scope: native_parameter.chartered_territory
+    reference: P-2
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-chartered-territory
+      start: '2026-01-01'
+      end: '2026-12-13'
+      status: unknown
+      rationale: The source table has no per-county effective dates.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+    - id: native-chartered-territory-snapshot
+      start: '2026-12-13'
+      end: '2026-12-14'
+      status: known
+      value:
+      - state_fips: '19'
+        county_fips: '19151'
+        county_name: Pocahontas County
+      - state_fips: '19'
+        county_fips: '19091'
+        county_name: Humboldt County
+      - state_fips: '19'
+        county_fips: '19197'
+        county_name: Wright County
+      - state_fips: '19'
+        county_fips: '19069'
+        county_name: Franklin County
+      - state_fips: '19'
+        county_fips: '19023'
+        county_name: Butler County
+      - state_fips: '19'
+        county_fips: '19025'
+        county_name: Calhoun County
+      - state_fips: '19'
+        county_fips: '19187'
+        county_name: Webster County
+      - state_fips: '19'
+        county_fips: '19079'
+        county_name: Hamilton County
+      - state_fips: '19'
+        county_fips: '19083'
+        county_name: Hardin County
+      - state_fips: '19'
+        county_fips: '19075'
+        county_name: Grundy County
+      - state_fips: '19'
+        county_fips: '19073'
+        county_name: Greene County
+      - state_fips: '19'
+        county_fips: '19015'
+        county_name: Boone County
+      - state_fips: '19'
+        county_fips: '19169'
+        county_name: Story County
+      - state_fips: '19'
+        county_fips: '19127'
+        county_name: Marshall County
+      - state_fips: '19'
+        county_fips: '19171'
+        county_name: Tama County
+      - state_fips: '19'
+        county_fips: '19077'
+        county_name: Guthrie County
+      - state_fips: '19'
+        county_fips: '19049'
+        county_name: Dallas County
+      - state_fips: '19'
+        county_fips: '19153'
+        county_name: Polk County
+      - state_fips: '19'
+        county_fips: '19099'
+        county_name: Jasper County
+      - state_fips: '19'
+        county_fips: '19157'
+        county_name: Poweshiek County
+      - state_fips: '19'
+        county_fips: '19001'
+        county_name: Adair County
+      - state_fips: '19'
+        county_fips: '19121'
+        county_name: Madison County
+      - state_fips: '19'
+        county_fips: '19181'
+        county_name: Warren County
+      - state_fips: '19'
+        county_fips: '19125'
+        county_name: Marion County
+      - state_fips: '19'
+        county_fips: '19123'
+        county_name: Mahaska County
+      rationale: Synthetic county set observed at the pinned revision.
+      review: The charter and each county effective date need independent evidence.
+      predecessor: native-chartered-territory
+    - id: native-chartered-territory-after-snapshot
+      start: '2026-12-14'
+      end: ongoing
+      status: unknown
+      rationale: The snapshot does not establish later charter membership.
+      review: A later dated charter needs separate adoption.
+      predecessor: native-chartered-territory-snapshot
+  - key: policy.native.ybs_young_max_age
+    kind: adoption
+    type: integer
+    unit: year
+    selector: origination_date
+    scope: native_parameter.ybs_young_max_age
+    reference: P-5
+    consumers:
+    - los
+    - compliance
+    tests:
+    - policy-native-selection
+    operator: le
+    rows:
+    - id: native-ybs-young-max-age
+      start: '2024-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+      value: '35'
+  - key: policy.native.ybs_beginning_max_years
+    kind: adoption
+    type: integer
+    unit: year
+    selector: origination_date
+    scope: native_parameter.ybs_beginning_max_years
+    reference: P-5
+    consumers:
+    - los
+    - compliance
+    tests:
+    - policy-native-selection
+    operator: le
+    rows:
+    - id: native-ybs-beginning-max-years
+      start: '2024-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+      value: '10'
+  - key: policy.native.ybs_small_max_income
+    kind: adoption
+    type: decimal
+    unit: USD
+    selector: origination_date
+    scope: native_parameter.ybs_small_max_income
+    reference: P-5
+    consumers:
+    - los
+    - compliance
+    tests:
+    - policy-native-selection
+    operator: lt
+    rows:
+    - id: native-ybs-small-max-income
+      start: '2024-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+      value: '350000.00'
+  - key: policy.native.hmda_contact_name
+    kind: policy
+    type: text
+    unit: none
+    selector: effective_date
+    scope: native_parameter.hmda_contact_name
+    reference: P-0
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-hmda-contact-name
+      start: '2026-01-01'
+      end: ongoing
+      status: unknown
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+  - key: policy.native.hmda_contact_phone
+    kind: policy
+    type: text
+    unit: none
+    selector: effective_date
+    scope: native_parameter.hmda_contact_phone
+    reference: P-0
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-hmda-contact-phone
+      start: '2026-01-01'
+      end: ongoing
+      status: unknown
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+  - key: policy.native.hmda_contact_email
+    kind: policy
+    type: text
+    unit: none
+    selector: effective_date
+    scope: native_parameter.hmda_contact_email
+    reference: P-0
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-hmda-contact-email
+      start: '2026-01-01'
+      end: ongoing
+      status: unknown
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+  - key: policy.native.hmda_contact_street
+    kind: policy
+    type: text
+    unit: none
+    selector: effective_date
+    scope: native_parameter.hmda_contact_street
+    reference: P-0
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-hmda-contact-street
+      start: '2026-01-01'
+      end: ongoing
+      status: unknown
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+  - key: policy.native.hmda_contact_city
+    kind: policy
+    type: text
+    unit: none
+    selector: effective_date
+    scope: native_parameter.hmda_contact_city
+    reference: P-0
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-hmda-contact-city
+      start: '2026-01-01'
+      end: ongoing
+      status: unknown
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+  - key: policy.native.hmda_contact_postal_abbreviation
+    kind: policy
+    type: text
+    unit: none
+    selector: effective_date
+    scope: native_parameter.hmda_contact_postal_abbreviation
+    reference: P-0
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-hmda-contact-postal-abbreviation
+      start: '2026-01-01'
+      end: ongoing
+      status: unknown
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+  - key: policy.native.hmda_contact_zip
+    kind: policy
+    type: text
+    unit: none
+    selector: effective_date
+    scope: native_parameter.hmda_contact_zip
+    reference: P-0
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-hmda-contact-zip
+      start: '2026-01-01'
+      end: ongoing
+      status: unknown
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+  - key: policy.native.hmda_federal_agency
+    kind: policy
+    type: text
+    unit: none
+    selector: effective_date
+    scope: native_parameter.hmda_federal_agency
+    reference: P-0
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-hmda-federal-agency
+      start: '2026-01-01'
+      end: ongoing
+      status: unknown
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+  - key: policy.native.hmda_tax_id
+    kind: policy
+    type: text
+    unit: none
+    selector: effective_date
+    scope: native_parameter.hmda_tax_id
+    reference: P-0
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-hmda-tax-id
+      start: '2026-01-01'
+      end: ongoing
+      status: unknown
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+  - key: policy.native.credit_bureau_name
+    kind: policy
+    type: text
+    unit: none
+    selector: effective_date
+    scope: native_parameter.credit_bureau_name
+    reference: P-14
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-credit-bureau-name
+      start: '2025-01-01'
+      end: ongoing
+      status: unknown
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+  - key: policy.native.credit_bureau_address
+    kind: policy
+    type: text
+    unit: none
+    selector: effective_date
+    scope: native_parameter.credit_bureau_address
+    reference: P-14
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-credit-bureau-address
+      start: '2025-01-01'
+      end: ongoing
+      status: unknown
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+  - key: policy.native.credit_bureau_phone
+    kind: policy
+    type: text
+    unit: none
+    selector: effective_date
+    scope: native_parameter.credit_bureau_phone
+    reference: P-14
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-credit-bureau-phone
+      start: '2025-01-01'
+      end: ongoing
+      status: unknown
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+  - key: policy.native.credit_bureau_score_name
+    kind: policy
+    type: text
+    unit: none
+    selector: effective_date
+    scope: native_parameter.credit_bureau_score_name
+    reference: P-14
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-credit-bureau-score-name
+      start: '2025-01-01'
+      end: ongoing
+      status: unknown
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+  - key: policy.native.credit_bureau_score_version
+    kind: policy
+    type: text
+    unit: none
+    selector: effective_date
+    scope: native_parameter.credit_bureau_score_version
+    reference: P-14
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-credit-bureau-score-version
+      start: '2025-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+      value: '1.0'
+  - key: policy.native.credit_bureau_score_min
+    kind: policy
+    type: integer
+    unit: count
+    selector: effective_date
+    scope: native_parameter.credit_bureau_score_min
+    reference: P-14
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-credit-bureau-score-min
+      start: '2025-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+      value: '300'
+  - key: policy.native.credit_bureau_score_max
+    kind: policy
+    type: integer
+    unit: count
+    selector: effective_date
+    scope: native_parameter.credit_bureau_score_max
+    reference: P-14
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-credit-bureau-score-max
+      start: '2025-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+      value: '850'
+  - key: policy.native.scorecard_enabled
+    kind: policy
+    type: boolean
+    unit: none
+    selector: review_date
+    scope: native_parameter.scorecard_enabled
+    reference: P-15
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-scorecard-enabled
+      start: '2025-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+      value: 'true'
+  - key: policy.native.scorecard_max_amount
+    kind: policy
+    type: decimal
+    unit: USD
+    selector: review_date
+    scope: native_parameter.scorecard_max_amount
+    reference: P-15
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-scorecard-max-amount
+      start: '2025-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+      value: '250000.00'
+  - key: policy.native.scorecard_approve_min_score
+    kind: policy
+    type: integer
+    unit: count
+    selector: review_date
+    scope: native_parameter.scorecard_approve_min_score
+    reference: P-15
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-scorecard-approve-min-score
+      start: '2025-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+      value: '720'
+  - key: policy.native.scorecard_refer_min_score
+    kind: policy
+    type: integer
+    unit: count
+    selector: review_date
+    scope: native_parameter.scorecard_refer_min_score
+    reference: P-15
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-scorecard-refer-min-score
+      start: '2025-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+      value: '660'
+  - key: policy.native.valuation_copy_prompt_days
+    kind: policy
+    type: integer
+    unit: day
+    selector: effective_date
+    scope: native_parameter.valuation_copy_prompt_days
+    reference: OI-14
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-valuation-copy-prompt-days
+      start: '2026-01-01'
+      end: ongoing
+      status: known
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+      value: '0'
+  - key: policy.native.institution_address
+    kind: policy
+    type: text
+    unit: none
+    selector: effective_date
+    scope: native_parameter.institution_address
+    reference: P-0
+    consumers:
+    - los
+    tests:
+    - policy-native-selection
+    rows:
+    - id: native-institution-address
+      start: '2025-01-01'
+      end: ongoing
+      status: unknown
+      rationale: Recorded native demonstration setting; it is not evidence that a historical
+        event occurred.
+      review: Native baseline; review its applicable scope.
+      predecessor: ''
+  - key: reference.atr.native_dti_agreement_tolerance_points
+    kind: reference_data
+    type: decimal
+    unit: percentage_point
+    selector: review_date
+    scope: native_pack_atr_reconciliation
+    reference: pack-atr-thresholds
+    consumers:
+    - compliance
+    tests:
+    - policy-atr-tolerances
+    rows:
+    - id: policy-atr-dti-agreement-tolerance-points
+      start: '2026-12-09'
+      end: '2026-12-10'
+      status: known
+      value: '0.05'
+      rationale: Native pack snapshot; not an underwriting threshold.
+      review: The pack does not establish the policy effective period.
+      predecessor: ''
+    - id: policy-atr-dti-agreement-outside-snapshot
+      start: '2026-12-10'
+      end: ongoing
+      status: unknown
+      rationale: The native pack does not establish an effective period.
+      review: A later institution decision needs separate adoption.
+      predecessor: policy-atr-dti-agreement-tolerance-points
+  - key: reference.atr.native_residual_agreement_tolerance_dollars
+    kind: reference_data
+    type: decimal
+    unit: USD
+    selector: review_date
+    scope: native_pack_atr_reconciliation
+    reference: pack-atr-thresholds
+    consumers:
+    - compliance
+    tests:
+    - policy-atr-tolerances
+    rows:
+    - id: policy-atr-residual-agreement-tolerance-dollars
+      start: '2026-12-09'
+      end: '2026-12-10'
+      status: known
+      value: '0.50'
+      rationale: Native pack snapshot; not an underwriting threshold.
+      review: The pack does not establish the policy effective period.
+      predecessor: ''
+    - id: policy-atr-residual-agreement-outside-snapshot
+      start: '2026-12-10'
+      end: ongoing
+      status: unknown
+      rationale: The native pack does not establish an effective period.
+      review: A later institution decision needs separate adoption.
+      predecessor: policy-atr-residual-agreement-tolerance-dollars
+  - key: policy.native.role_catalog
+    kind: synthetic
+    type: table
+    unit: none
+    selector: recorded_date
+    scope: native_role_catalog
+    reference: P-13
+    consumers:
+    - los
+    tests:
+    - policy-native-role-catalog
+    rows:
+    - id: native-role-catalog-snapshot
+      start: '2026-12-13'
+      end: '2026-12-14'
+      status: known
+      value:
+      - role: loan_officer
+        label: Loan Officer
+        read_only: N
+        description: Owns the relationship with the customer and the loan file.
+        sort_order: '1'
+      - role: customer_service_rep
+        label: Customer Service Representative
+        read_only: N
+        description: Enters the data, makes the documents and calls the customer for
+          missing items.
+        sort_order: '2'
+      - role: underwriter
+        label: Credit Analyst
+        read_only: N
+        description: Analyses the credit and writes the credit narrative.
+        sort_order: '3'
+      - role: appraiser
+        label: Appraiser
+        read_only: N
+        description: Values the property.
+        sort_order: '4'
+      - role: compliance
+        label: Compliance Specialist
+        read_only: N
+        description: Monitors compliance for the lender.
+        sort_order: '5'
+      - role: examiner
+        label: Examiner
+        read_only: Y
+        description: Audits the work. This role reads and does not change data.
+        sort_order: '6'
+      - role: approver
+        label: Approver
+        read_only: N
+        description: Decides credit requests within a delegated authority.
+        sort_order: '7'
+      - role: closer
+        label: Closer
+        read_only: N
+        description: Prepares and records the loan closing.
+        sort_order: '8'
+      - role: funding_authorizer
+        label: Funding Authorizer
+        read_only: N
+        description: Authorizes a disbursement.
+        sort_order: '9'
+      - role: funding_releaser
+        label: Funding Releaser
+        read_only: N
+        description: Releases an authorized disbursement.
+        sort_order: '10'
+      - role: administrator
+        label: Administrator
+        read_only: N
+        description: Manages the parameters and the settings of the demonstration.
+        sort_order: '11'
+      rationale: Native role catalog at the pinned revision, not an operation grant.
+      review: No role effective dates are recorded.
+      predecessor: ''
+    - id: native-role-catalog-after-snapshot
+      start: '2026-12-14'
+      end: ongoing
+      status: unknown
+      rationale: The native role catalog supplies no later effective date.
+      review: Use an adopted and dated role catalog.
+      predecessor: native-role-catalog-snapshot
+  - key: reference.audit.native_expected_agents
+    kind: reference_data
+    type: table
+    unit: none
+    selector: recorded_date
+    scope: native_expected_agents
+    reference: pack-auditor-thresholds
+    consumers:
+    - compliance
+    tests:
+    - policy-native-auditor-snapshot
+    rows:
+    - id: reference-audit-native_expected_agents-snapshot
+      start: '2026-12-13'
+      end: '2026-12-14'
+      status: known
+      value:
+      - field: expected_agents.0
+        value: hmda
+      - field: expected_agents.1
+        value: ecoa
+      - field: expected_agents.2
+        value: hvcre
+      - field: expected_agents.3
+        value: hpml
+      - field: expected_agents.4
+        value: trid
+      - field: expected_agents.5
+        value: fzd
+      - field: expected_agents.6
+        value: ybs
+      - field: expected_agents.7
+        value: vmi
+      - field: expected_agents.8
+        value: atr
+      - field: expected_agents.9
+        value: respa
+      - field: expected_agents.10
+        value: mla
+      - field: expected_agents.11
+        value: fcra
+      - field: expected_agents.12
+        value: esign
+      - field: expected_agents.13
+        value: brr
+      - field: expected_agents.14
+        value: elig
+      - field: expected_agents.15
+        value: terr
+      - field: expected_agents.16
+        value: cev
+      - field: expected_agents.17
+        value: llim
+      rationale: Draft native pack snapshot at the pinned revision.
+      review: This is historical engineering data, not an adopted lender decision.
+      predecessor: ''
+    - id: reference-audit-native_expected_agents-after-snapshot
+      start: '2026-12-14'
+      end: ongoing
+      status: unknown
+      rationale: The native snapshot does not establish a later policy window.
+      review: A dated institution decision needs separate adoption.
+      predecessor: reference-audit-native_expected_agents-snapshot
+  - key: reference.audit.native_lender_kind
+    kind: reference_data
+    type: table
+    unit: none
+    selector: recorded_date
+    scope: native_auditor_lender_kind
+    reference: pack-auditor-audit-policy
+    consumers:
+    - compliance
+    tests:
+    - policy-native-auditor-snapshot
+    rows:
+    - id: reference-audit-native_lender_kind-snapshot
+      start: '2026-12-13'
+      end: '2026-12-14'
+      status: known
+      value:
+      - field: related_facts.lender_kind.brr_case.lender_kind.bank_for_cooperatives.0
+        value: bank_for_cooperatives
+      - field: related_facts.lender_kind.brr_case.lender_kind.not_qualified_lender.0
+        value: not_a_system_lender
+      - field: related_facts.lender_kind.brr_case.lender_kind.other_financing_institution.0
+        value: other_financing_institution
+      - field: related_facts.lender_kind.brr_case.lender_kind.system_institution.0
+        value: association
+      - field: related_facts.lender_kind.brr_case.lender_kind.system_institution.1
+        value: farm_credit_bank
+      - field: related_facts.lender_kind.brr_case.lender_kind.system_institution.2
+        value: agricultural_credit_bank
+      - field: related_facts.lender_kind.cev_case.lender_is_system_institution.false.0
+        value: not_a_system_lender
+      - field: related_facts.lender_kind.cev_case.lender_is_system_institution.true.0
+        value: association
+      - field: related_facts.lender_kind.cev_case.lender_is_system_institution.true.1
+        value: farm_credit_bank
+      - field: related_facts.lender_kind.cev_case.lender_is_system_institution.true.2
+        value: agricultural_credit_bank
+      - field: related_facts.lender_kind.cev_case.lender_is_system_institution.true.3
+        value: bank_for_cooperatives
+      - field: related_facts.lender_kind.cev_case.lender_is_system_institution.true.4
+        value: other_financing_institution
+      - field: related_facts.lender_kind.elig_case.lender_kind.agricultural_credit_bank.0
+        value: agricultural_credit_bank
+      - field: related_facts.lender_kind.elig_case.lender_kind.association.0
+        value: association
+      - field: related_facts.lender_kind.elig_case.lender_kind.bank_for_cooperatives.0
+        value: bank_for_cooperatives
+      - field: related_facts.lender_kind.elig_case.lender_kind.farm_credit_bank.0
+        value: farm_credit_bank
+      - field: related_facts.lender_kind.elig_case.lender_kind.not_farm_credit.0
+        value: not_a_system_lender
+      - field: related_facts.lender_kind.elig_case.lender_kind.other_financing_institution.0
+        value: other_financing_institution
+      - field: related_facts.lender_kind.llim_case.lender_kind.agricultural_credit_bank.0
+        value: agricultural_credit_bank
+      - field: related_facts.lender_kind.llim_case.lender_kind.bank_for_cooperatives.0
+        value: bank_for_cooperatives
+      - field: related_facts.lender_kind.llim_case.lender_kind.direct_lender_association.0
+        value: association
+      - field: related_facts.lender_kind.llim_case.lender_kind.farm_credit_bank.0
+        value: farm_credit_bank
+      - field: related_facts.lender_kind.llim_case.lender_kind.other.0
+        value: other_financing_institution
+      - field: related_facts.lender_kind.llim_case.lender_kind.other.1
+        value: not_a_system_lender
+      - field: related_facts.lender_kind.terr_case.lender_kind.agricultural_credit_association.0
+        value: association
+      - field: related_facts.lender_kind.terr_case.lender_kind.agricultural_credit_bank.0
+        value: agricultural_credit_bank
+      - field: related_facts.lender_kind.terr_case.lender_kind.farm_credit_bank.0
+        value: farm_credit_bank
+      - field: related_facts.lender_kind.terr_case.lender_kind.federal_land_bank_association.0
+        value: association
+      - field: related_facts.lender_kind.terr_case.lender_kind.federal_land_credit_association.0
+        value: association
+      - field: related_facts.lender_kind.terr_case.lender_kind.other.0
+        value: bank_for_cooperatives
+      - field: related_facts.lender_kind.terr_case.lender_kind.other.1
+        value: other_financing_institution
+      - field: related_facts.lender_kind.terr_case.lender_kind.other.2
+        value: not_a_system_lender
+      - field: related_facts.lender_kind.terr_case.lender_kind.production_credit_association.0
+        value: association
+      rationale: Draft native pack snapshot at the pinned revision.
+      review: This is historical engineering data, not an adopted lender decision.
+      predecessor: ''
+    - id: reference-audit-native_lender_kind-after-snapshot
+      start: '2026-12-14'
+      end: ongoing
+      status: unknown
+      rationale: The native snapshot does not establish a later policy window.
+      review: A dated institution decision needs separate adoption.
+      predecessor: reference-audit-native_lender_kind-snapshot
+  - key: reference.audit.native_regz_categories
+    kind: reference_data
+    type: table
+    unit: none
+    selector: recorded_date
+    scope: native_auditor_regz_categories
+    reference: pack-auditor-audit-policy
+    consumers:
+    - compliance
+    tests:
+    - policy-native-auditor-snapshot
+    rows:
+    - id: reference-audit-native_regz_categories-snapshot
+      start: '2026-12-13'
+      end: '2026-12-14'
+      status: known
+      value:
+      - field: related_facts.regulation_z_coverage.covered_classifications.0
+        value: TRID Covered
+      - field: related_facts.regulation_z_coverage.covered_classifications.1
+        value: Covered
+      - field: related_facts.regulation_z_coverage.covered_classifications.2
+        value: Exempt From Repayment Ability
+      - field: related_facts.regulation_z_coverage.covered_classifications.3
+        value: HPML
+      - field: related_facts.regulation_z_coverage.covered_classifications.4
+        value: Not HPML
+      rationale: Draft native pack snapshot at the pinned revision.
+      review: This is historical engineering data, not an adopted lender decision.
+      predecessor: ''
+    - id: reference-audit-native_regz_categories-after-snapshot
+      start: '2026-12-14'
+      end: ongoing
+      status: unknown
+      rationale: The native snapshot does not establish a later policy window.
+      review: A dated institution decision needs separate adoption.
+      predecessor: reference-audit-native_regz_categories-snapshot
+  - key: reference.fzd.native_notice_lead_days
+    kind: reference_data
+    type: integer
+    unit: day
+    selector: recorded_date
+    scope: native_pack_fzd_notice
+    reference: pack-fzd-thresholds
+    consumers:
+    - compliance
+    tests:
+    - policy-mixed-pack-snapshot
+    rows:
+    - id: reference-fzd-native_notice_lead_days-snapshot
+      start: '2026-12-13'
+      end: '2026-12-14'
+      status: known
+      value: '10'
+      rationale: Native engineering pack value observed at the pinned revision.
+      review: This snapshot does not establish an institution adoption or full effective
+        window.
+      predecessor: ''
+    - id: reference-fzd-native_notice_lead_days-after-snapshot
+      start: '2026-12-14'
+      end: ongoing
+      status: unknown
+      rationale: Later policy selection requires a dated institution decision.
+      review: Confirm the consuming event and source before adoption.
+      predecessor: reference-fzd-native_notice_lead_days-snapshot
+  - key: reference.hvcre.native_implementation_date
+    kind: reference_data
+    type: text
+    unit: none
+    selector: recorded_date
+    scope: native_pack_hvcre_implementation
+    reference: pack-hvcre-policy
+    consumers:
+    - compliance
+    tests:
+    - policy-mixed-pack-snapshot
+    rows:
+    - id: reference-hvcre-native_implementation_date-snapshot
+      start: '2026-12-13'
+      end: '2026-12-14'
+      status: known
+      value: '2026-01-01'
+      rationale: Native engineering pack value observed at the pinned revision.
+      review: This snapshot does not establish an institution adoption or full effective
+        window.
+      predecessor: ''
+    - id: reference-hvcre-native_implementation_date-after-snapshot
+      start: '2026-12-14'
+      end: ongoing
+      status: unknown
+      rationale: Later policy selection requires a dated institution decision.
+      review: Confirm the consuming event and source before adoption.
+      predecessor: reference-hvcre-native_implementation_date-snapshot
+  - key: reference.trid.native_creditor_open_weekdays
+    kind: reference_data
+    type: table
+    unit: none
+    selector: recorded_date
+    scope: native_pack_trid_creditor_days
+    reference: pack-trid-thresholds
+    consumers:
+    - compliance
+    tests:
+    - policy-mixed-pack-snapshot
+    rows:
+    - id: reference-trid-native_creditor_open_weekdays-snapshot
+      start: '2026-12-13'
+      end: '2026-12-14'
+      status: known
+      value:
+      - day: mon
+      - day: tue
+      - day: wed
+      - day: thu
+      - day: fri
+      rationale: Native engineering pack value observed at the pinned revision.
+      review: This snapshot does not establish an institution adoption or full effective
+        window.
+      predecessor: ''
+    - id: reference-trid-native_creditor_open_weekdays-after-snapshot
+      start: '2026-12-14'
+      end: ongoing
+      status: unknown
+      rationale: Later policy selection requires a dated institution decision.
+      review: Confirm the consuming event and source before adoption.
+      predecessor: reference-trid-native_creditor_open_weekdays-snapshot
+  - key: policy.native.role_wide_delegations
+    kind: policy
+    type: table
+    unit: none
+    selector: recorded_date
+    scope: native_role_wide_delegation_snapshot
+    reference: P-8
+    consumers: [los]
+    tests: [policy-native-tables]
+    rows:
+    - id: native-role-wide-delegations-snapshot
+      start: '2026-12-13'
+      end: '2026-12-14'
+      status: known
+      value:
+      - delegation_id: DEL-LO
+        role: loan_officer
+        actor_scope: role_wide
+        max_exposure: '250000.00'
+        weakest_risk_rating: '6'
+        can_approve_exceptions: 'false'
+        native_effective_from: '2026-01-01'
+        native_effective_to: ''
+      - delegation_id: DEL-UW
+        role: underwriter
+        actor_scope: role_wide
+        max_exposure: '1000000.00'
+        weakest_risk_rating: '8'
+        can_approve_exceptions: 'false'
+        native_effective_from: '2026-01-01'
+        native_effective_to: ''
+      rationale: Two fictional role-wide tiers observed at the pinned LOS revision.
+      review: Actor-scoped tiers require a protected resolver; separate controls still apply.
+      predecessor: ''
+  - key: policy.native.retention_class_anchors
+    kind: policy
+    type: table
+    unit: none
+    selector: recorded_date
+    scope: native_policy_retention_class_snapshot
+    reference: OI-14
+    consumers: [los]
+    tests: [policy-native-tables]
+    rows:
+    - id: native-retention-classes-snapshot
+      start: '2026-12-13'
+      end: '2026-12-14'
+      status: known
+      value:
+      - record_type: credit_review_file
+        period_parameter: retention_policy_years_after_payoff
+        native_runs_from: final_disposition
+        runtime_anchor: committee_decision_made
+      - record_type: appraisal_exemption
+        period_parameter: retention_policy_years_after_payoff
+        native_runs_from: payoff
+        runtime_anchor: loan_ownership_ended
+      - record_type: origination_snapshot
+        period_parameter: retention_policy_years_after_payoff
+        native_runs_from: payoff
+        runtime_anchor: loan_ownership_ended
+      rationale: Three P-marked classes observed at the pinned LOS revision.
+      review: Legal floors and holds remain independent; ownership end can include sale.
+      predecessor: ''
+  - key: policy.native.office_closures
+    kind: policy
+    type: table
+    unit: none
+    selector: recorded_date
+    scope: native_office_closure_snapshot
+    reference: P-2
+    consumers: [los]
+    tests: [policy-native-tables]
+    rows:
+    - id: native-office-closures-snapshot
+      start: '2026-12-13'
+      end: '2026-12-14'
+      status: known
+      value: []
+      rationale: The pinned office closure file contains its header and no rows.
+      review: The empty snapshot does not establish future closures or alter precise calendars.
+      predecessor: ''
