@@ -37,4 +37,15 @@ The exact Bash gate is in the header. Use isolated temporary files and synthetic
 
 ## Resume notes
 
-None yet.
+The lead independently checked all eight issue tests on worker commit
+`166fee5c1525dd5f5de0fa5526b0ad5bbedfb5a9` and exported that clean
+revision. The exported lock matched the worker's separate double-build
+check. Offline verification with both native checkout paths unset
+checked all 632 payload files.
+
+The frozen CSV matches the original seed bytes. All 386 original
+entries, 126 linked decisions and 85 Decision routes remain intact.
+The disposition schema requires independently verified evidence for
+closure, boundary and implemented-policy claims. The 25 mutation
+vectors specify proof for the consumer reader steps. The Foundation
+release does not assign downstream results.
