@@ -1,0 +1,1287 @@
+{
+  "examiner": {
+    "request": {
+      "application_ref": "ref-app",
+      "as_of": "2026-06-03T12:00:00Z",
+      "bundle_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "cases": [
+        {
+          "case": {
+            "transaction_date": "2026-06-01"
+          },
+          "domain": "elig",
+          "state": "ready"
+        },
+        {
+          "domain": "terr",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "llim",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "brr",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "cev",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "ybs",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "hvcre",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "trid",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "atr",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "hpml",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "ecoa",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "vmi",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "hmda",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "fcra",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "esign",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "respa",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "fzd",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "mla",
+          "reason": "not_built",
+          "state": "not_run"
+        }
+      ],
+      "config_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "evidence": [
+        {
+          "domain": "elig",
+          "effective_at": "2026-06-01T00:00:00Z",
+          "event": "decision",
+          "field": "/transaction_date",
+          "meaning": "other",
+          "purpose": "business",
+          "recorded_at": "2026-06-02T00:00:00Z",
+          "request_ref": "ref-request",
+          "source_ref": "ref-evidence",
+          "source_type": "record",
+          "source_version": "ref-v1",
+          "subject_ref": "ref-subject",
+          "unit": "none"
+        }
+      ],
+      "input_digest": "06a21a5e4aa35901d336effcec487700046697c521493a80e31d524eaa1a1285",
+      "request_ref": "ref-request",
+      "role": "examiner",
+      "stage": "decision",
+      "time_zone": "America/Denver",
+      "version": "1.0"
+    },
+    "response": {
+      "application_ref": "ref-app",
+      "as_of": "2026-06-03T12:00:00Z",
+      "auditor": {
+        "state": "not_run"
+      },
+      "bundle_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "comparison_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "config_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "decision_digest": "028ca415226d1a6d986c8a3fa9dec8be90c6a44b8d96160905aa494974408dfb",
+      "decisions_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "domains": [
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "elig",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "terr",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "llim",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "brr",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "cev",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "ybs",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "hvcre",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "trid",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "atr",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "hpml",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "ecoa",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "vmi",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "hmda",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "fcra",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "esign",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "respa",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "fzd",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "mla",
+          "reason": "not_built",
+          "state": "not_run"
+        }
+      ],
+      "input_digest": "06a21a5e4aa35901d336effcec487700046697c521493a80e31d524eaa1a1285",
+      "operational_state": "pending",
+      "overflow": false,
+      "request_ref": "ref-request",
+      "role": "examiner",
+      "version": "1.0",
+      "view": {
+        "comparisons": [],
+        "findings": [],
+        "kind": "examiner",
+        "summary": "Review is limited."
+      }
+    }
+  },
+  "invalid": [
+    {
+      "id": "cross-role",
+      "kind": "response",
+      "value": {
+        "application_ref": "ref-app",
+        "as_of": "2026-06-03T12:00:00Z",
+        "auditor": {
+          "state": "not_run"
+        },
+        "bundle_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "comparison_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "config_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "decision_digest": "028ca415226d1a6d986c8a3fa9dec8be90c6a44b8d96160905aa494974408dfb",
+        "decisions_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "domains": [
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "elig",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "terr",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "llim",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "brr",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "cev",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "ybs",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "hvcre",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "trid",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "atr",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "hpml",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "ecoa",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "vmi",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "hmda",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "fcra",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "esign",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "respa",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "fzd",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "mla",
+            "reason": "not_built",
+            "state": "not_run"
+          }
+        ],
+        "input_digest": "06a21a5e4aa35901d336effcec487700046697c521493a80e31d524eaa1a1285",
+        "operational_state": "pending",
+        "overflow": false,
+        "request_ref": "ref-request",
+        "role": "loan_officer",
+        "version": "1.0",
+        "view": {
+          "comparisons": [],
+          "findings": [],
+          "kind": "examiner",
+          "summary": "Review is limited."
+        }
+      }
+    },
+    {
+      "id": "unknown-major",
+      "kind": "request",
+      "value": {
+        "application_ref": "ref-app",
+        "as_of": "2026-06-03T12:00:00Z",
+        "bundle_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": [
+          {
+            "case": {
+              "transaction_date": "2026-06-01"
+            },
+            "domain": "elig",
+            "state": "ready"
+          },
+          {
+            "domain": "terr",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "llim",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "brr",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "cev",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "ybs",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "hvcre",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "trid",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "atr",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "hpml",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "ecoa",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "vmi",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "hmda",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "fcra",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "esign",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "respa",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "fzd",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "mla",
+            "reason": "not_built",
+            "state": "not_run"
+          }
+        ],
+        "config_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "evidence": [
+          {
+            "domain": "elig",
+            "effective_at": "2026-06-01T00:00:00Z",
+            "event": "decision",
+            "field": "/transaction_date",
+            "meaning": "other",
+            "purpose": "business",
+            "recorded_at": "2026-06-02T00:00:00Z",
+            "request_ref": "ref-request",
+            "source_ref": "ref-evidence",
+            "source_type": "record",
+            "source_version": "ref-v1",
+            "subject_ref": "ref-subject",
+            "unit": "none"
+          }
+        ],
+        "input_digest": "06a21a5e4aa35901d336effcec487700046697c521493a80e31d524eaa1a1285",
+        "request_ref": "ref-request",
+        "role": "examiner",
+        "stage": "decision",
+        "time_zone": "America/Denver",
+        "version": "2.0"
+      }
+    },
+    {
+      "id": "stale-config",
+      "kind": "request",
+      "value": {
+        "application_ref": "ref-app",
+        "as_of": "2026-06-03T12:00:00Z",
+        "bundle_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cases": [
+          {
+            "case": {
+              "transaction_date": "2026-06-01"
+            },
+            "domain": "elig",
+            "state": "ready"
+          },
+          {
+            "domain": "terr",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "llim",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "brr",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "cev",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "ybs",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "hvcre",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "trid",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "atr",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "hpml",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "ecoa",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "vmi",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "hmda",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "fcra",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "esign",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "respa",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "fzd",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "domain": "mla",
+            "reason": "not_built",
+            "state": "not_run"
+          }
+        ],
+        "config_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "evidence": [
+          {
+            "domain": "elig",
+            "effective_at": "2026-06-01T00:00:00Z",
+            "event": "decision",
+            "field": "/transaction_date",
+            "meaning": "other",
+            "purpose": "business",
+            "recorded_at": "2026-06-02T00:00:00Z",
+            "request_ref": "ref-request",
+            "source_ref": "ref-evidence",
+            "source_type": "record",
+            "source_version": "ref-v1",
+            "subject_ref": "ref-subject",
+            "unit": "none"
+          }
+        ],
+        "input_digest": "06a21a5e4aa35901d336effcec487700046697c521493a80e31d524eaa1a1285",
+        "request_ref": "ref-request",
+        "role": "examiner",
+        "stage": "decision",
+        "time_zone": "America/Denver",
+        "version": "1.0"
+      }
+    },
+    {
+      "id": "unexpected-key",
+      "kind": "response",
+      "value": {
+        "application_ref": "ref-app",
+        "as_of": "2026-06-03T12:00:00Z",
+        "auditor": {
+          "state": "not_run"
+        },
+        "bundle_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "comparison_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "config_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "decision_digest": "028ca415226d1a6d986c8a3fa9dec8be90c6a44b8d96160905aa494974408dfb",
+        "decisions_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "domains": [
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "elig",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "terr",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "llim",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "brr",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "cev",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "ybs",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "hvcre",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "trid",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "atr",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "hpml",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "ecoa",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "vmi",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "hmda",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "fcra",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "esign",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "respa",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "fzd",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "mla",
+            "reason": "not_built",
+            "state": "not_run"
+          }
+        ],
+        "input_digest": "06a21a5e4aa35901d336effcec487700046697c521493a80e31d524eaa1a1285",
+        "operational_state": "pending",
+        "overflow": false,
+        "request_ref": "ref-request",
+        "role": "examiner",
+        "unexpected": true,
+        "version": "1.0",
+        "view": {
+          "comparisons": [],
+          "findings": [],
+          "kind": "examiner",
+          "summary": "Review is limited."
+        }
+      }
+    },
+    {
+      "id": "missing-request",
+      "kind": "response",
+      "value": {
+        "application_ref": "ref-app",
+        "as_of": "2026-06-03T12:00:00Z",
+        "auditor": {
+          "state": "not_run"
+        },
+        "bundle_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "comparison_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "config_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "decision_digest": "028ca415226d1a6d986c8a3fa9dec8be90c6a44b8d96160905aa494974408dfb",
+        "decisions_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "domains": [
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "elig",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "terr",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "llim",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "brr",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "cev",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "ybs",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "hvcre",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "trid",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "atr",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "hpml",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "ecoa",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "vmi",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "hmda",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "fcra",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "esign",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "respa",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "fzd",
+            "reason": "not_built",
+            "state": "not_run"
+          },
+          {
+            "comparison": "not_run",
+            "coverage": "unknown",
+            "domain": "mla",
+            "reason": "not_built",
+            "state": "not_run"
+          }
+        ],
+        "input_digest": "06a21a5e4aa35901d336effcec487700046697c521493a80e31d524eaa1a1285",
+        "operational_state": "pending",
+        "overflow": false,
+        "role": "examiner",
+        "version": "1.0",
+        "view": {
+          "comparisons": [],
+          "findings": [],
+          "kind": "examiner",
+          "summary": "Review is limited."
+        }
+      }
+    }
+  ],
+  "loan_officer": {
+    "request": {
+      "application_ref": "ref-app",
+      "as_of": "2026-06-03T12:00:00Z",
+      "bundle_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "cases": [
+        {
+          "case": {
+            "transaction_date": "2026-06-01"
+          },
+          "domain": "elig",
+          "state": "ready"
+        },
+        {
+          "domain": "terr",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "llim",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "brr",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "cev",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "ybs",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "hvcre",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "trid",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "atr",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "hpml",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "ecoa",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "vmi",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "hmda",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "fcra",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "esign",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "respa",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "fzd",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "domain": "mla",
+          "reason": "not_built",
+          "state": "not_run"
+        }
+      ],
+      "config_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "evidence": [
+        {
+          "domain": "elig",
+          "effective_at": "2026-06-01T00:00:00Z",
+          "event": "decision",
+          "field": "/transaction_date",
+          "meaning": "other",
+          "purpose": "business",
+          "recorded_at": "2026-06-02T00:00:00Z",
+          "request_ref": "ref-request",
+          "source_ref": "ref-evidence",
+          "source_type": "record",
+          "source_version": "ref-v1",
+          "subject_ref": "ref-subject",
+          "unit": "none"
+        }
+      ],
+      "input_digest": "06a21a5e4aa35901d336effcec487700046697c521493a80e31d524eaa1a1285",
+      "request_ref": "ref-request",
+      "role": "loan_officer",
+      "stage": "decision",
+      "time_zone": "America/Denver",
+      "version": "1.0"
+    },
+    "response": {
+      "application_ref": "ref-app",
+      "as_of": "2026-06-03T12:00:00Z",
+      "auditor": {
+        "state": "not_run"
+      },
+      "bundle_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "comparison_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "config_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "decision_digest": "028ca415226d1a6d986c8a3fa9dec8be90c6a44b8d96160905aa494974408dfb",
+      "decisions_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "domains": [
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "elig",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "terr",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "llim",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "brr",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "cev",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "ybs",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "hvcre",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "trid",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "atr",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "hpml",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "ecoa",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "vmi",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "hmda",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "fcra",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "esign",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "respa",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "fzd",
+          "reason": "not_built",
+          "state": "not_run"
+        },
+        {
+          "comparison": "not_run",
+          "coverage": "unknown",
+          "domain": "mla",
+          "reason": "not_built",
+          "state": "not_run"
+        }
+      ],
+      "input_digest": "06a21a5e4aa35901d336effcec487700046697c521493a80e31d524eaa1a1285",
+      "operational_state": "pending",
+      "overflow": false,
+      "request_ref": "ref-request",
+      "role": "loan_officer",
+      "version": "1.0",
+      "view": {
+        "actions": [
+          {
+            "actor": "loan_officer",
+            "category": "do",
+            "link_id": "elig",
+            "text": "Review the record."
+          }
+        ],
+        "kind": "loan_officer",
+        "summary": "Review is limited."
+      }
+    }
+  },
+  "scope": "synthetic transport examples only"
+}

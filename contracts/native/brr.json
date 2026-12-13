@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Canonical BRR input",
+  "description": "One loan file at origination. Omit a fact that the file does not record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["application_date", "review_date"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "application_date": {"type": "string", "format": "date"},
+    "review_date": {"type": "string", "format": "date", "description": "As-of date of the review of the file"},
+    "lender_kind": {"enum": ["system_institution", "bank_for_cooperatives", "other_financing_institution", "not_qualified_lender"]},
+    "discounted_or_pledged_under_1_7_b_1": {"type": "boolean"},
+    "borrower_farmer_rancher_or_aquatic": {"type": "boolean"},
+    "subject_to_tila": {"type": "boolean"},
+    "decision": {"enum": ["approved", "denied", "withdrawn_before_decision"]},
+    "decision_date": {"type": "string", "format": "date"},
+    "requested_amount": {"type": "number", "minimum": 0},
+    "approved_amount": {"type": "number", "minimum": 0},
+    "loan_closed": {"type": "boolean"},
+    "closing_date": {"type": "string", "format": "date", "description": "Record it only when the loan closed"},
+    "existing_borrower": {"type": "boolean"},
+    "transaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "advance_under_future_advance_contract": {"type": "boolean"},
+        "new_note": {"type": "boolean"},
+        "new_note_date": {"type": "string", "format": "date"},
+        "new_stock_purchase": {"type": "boolean", "description": "Stock bought as a condition of new funds"},
+        "new_stock_purchase_date": {"type": "string", "format": "date"},
+        "added_origination_charge": {"type": "boolean", "description": "Charge paid as a condition of new funds"},
+        "added_origination_charge_date": {"type": "string", "format": "date"}
+      }
+    },
+    "borrower_count": {"type": "integer", "minimum": 1},
+    "primarily_liable_borrowers": {"type": "array", "items": {"type": "string"}},
+    "recipient_designation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "in_writing_by_all_borrowers": {"type": "boolean"},
+        "person": {"type": "string"}
+      }
+    },
+    "stock_purchase_required": {"type": "boolean"},
+    "borrower_holds_stock": {"type": "boolean", "description": "The borrower holds stock or participation certificates of the lender"},
+    "origination_charges_exist": {"type": "boolean"},
+    "rate_can_change": {"type": "boolean"},
+    "tied_to_external_index": {"type": "boolean"},
+    "eir_disclosure": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provided": {"type": "boolean", "description": "false: no disclosure was provided"},
+        "date": {"type": "string", "format": "date"},
+        "in_writing": {"type": "boolean"},
+        "recipients": {"type": "array", "items": {"type": "string"}},
+        "clear_and_conspicuous": {"type": "boolean"},
+        "easy_to_read": {"type": "boolean"},
+        "keepable": {"type": "boolean"},
+        "not_combined_with_unrelated": {"type": "boolean"},
+        "states_interest_rate": {"type": "boolean"},
+        "states_effective_interest_rate": {"type": "boolean"},
+        "states_stock_amount": {"type": "boolean"},
+        "states_origination_charges": {"type": "boolean"},
+        "stock_risk_statement": {"enum": ["complete", "incomplete", "absent"]},
+        "loan_options_explained": {"type": "boolean"},
+        "adjustment_circumstances": {"type": "boolean"},
+        "adjustment_limits": {"type": "boolean"},
+        "adjustment_frequency": {"type": "boolean"},
+        "adjustment_amount_or_frequency_limitations": {"type": "boolean"},
+        "adjustment_factors": {"type": "boolean"},
+        "index_information_source": {"type": "boolean"},
+        "index_notice_timing": {"type": "boolean"}
+      }
+    },
+    "eir_calculation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {"enum": ["discounted_cash_flow", "other"]},
+        "includes_principal_and_interest": {"type": "boolean"},
+        "includes_stock_cost": {"type": "boolean"},
+        "includes_origination_charges": {"type": "boolean", "description": "Each one-time charge, also points"}
+      }
+    },
+    "more_than_one_rate_offered": {"type": "boolean"},
+    "rate_review_notice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provided": {"type": "boolean"},
+        "date": {"type": "string", "format": "date"},
+        "in_writing": {"type": "boolean"},
+        "clear_and_conspicuous": {"type": "boolean"},
+        "easy_to_read": {"type": "boolean"},
+        "keepable": {"type": "boolean"},
+        "recipients": {"type": "array", "items": {"type": "string"}, "description": "Who received the notice"}
+      }
+    },
+    "waiver_obtained": {"type": "boolean"},
+    "waiver": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rights_waived": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"enum": ["distressed_loan_restructuring", "credit_review", "right_of_first_refusal", "other"]}
+        },
+        "relies_on_loan_sale": {"type": "boolean"},
+        "voluntary": {"type": "boolean"},
+        "in_writing": {"type": "boolean"},
+        "clearly_explains_rights": {"type": "boolean"},
+        "states_legal_counsel": {"type": "boolean"},
+        "sale_disclosure": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The written disclosure before the consent to a loan sale (12 CFR 617.7015(c)(2))",
+          "properties": {
+            "in_writing_before_consent": {"type": "boolean"},
+            "describes_rights_waived": {"type": "boolean"},
+            "states_term_changes_if_not_sold": {"type": "boolean"},
+            "states_waiver_not_effective_unless_sold": {"type": "boolean"},
+            "states_rights_return_on_repurchase": {"type": "boolean"}
+          }
+        },
+        "signed_consent_states_waiver": {"type": "boolean", "description": "The borrower signed a written consent to the sale that clearly states the waiver of statutory borrower rights (12 CFR 617.7015(c)(1)(ii))"},
+        "loan_conditioned_on_consent": {"type": "boolean", "description": "The loan was made conditioned on the consent to the sale and the waiver (12 CFR 617.7015(c)(4))"}
+      }
+    },
+    "secondary_market": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The secondary market designation of the loan (12 CFR 617.7015(b))",
+      "properties": {
+        "designated_when_made": {"type": "boolean"},
+        "designation_date": {"type": "string", "format": "date"},
+        "sold": {"type": "boolean"},
+        "sale_date": {"type": "string", "format": "date"}
+      }
+    },
+    "sba_guaranteed": {"type": "boolean"},
+    "syndication": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "with_non_system_lenders": {"type": "boolean"},
+        "each_lender_direct_contract": {"type": "boolean"},
+        "created_to_avoid_borrower_rights": {"type": "boolean"},
+        "act_otherwise_requires_borrower_rights": {"type": "boolean"}
+      }
+    },
+    "electronic_delivery_used": {"type": "boolean"},
+    "electronic_delivery_agreed": {"type": "boolean"},
+    "primary_applicants": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "decision_notice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sent": {"type": "boolean"},
+        "date": {"type": "string", "format": "date"},
+        "in_writing": {"type": "boolean"},
+        "recipients": {"type": "array", "items": {"type": "string"}, "description": "Who received the original or a copy"},
+        "reasons": {"enum": ["specific", "not_specific", "none"]},
+        "states_review_right": {"type": "boolean"},
+        "states_written_request_period": {"type": "boolean"},
+        "review_request_days": {"type": "integer", "minimum": 0},
+        "explains_process": {"type": "boolean"},
+        "explains_collateral_review": {"type": "boolean"},
+        "names_contact": {"type": "boolean"},
+        "explains_right_to_appear": {"type": "boolean"}
+      }
+    },
+    "review_requested": {"type": "boolean"},
+    "crc": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "farmer_elected_board_member_served": {"type": "boolean"},
+        "loan_officer_served": {"type": "boolean"},
+        "meeting_date": {"type": "string", "format": "date"},
+        "applicant_informed": {"type": "boolean"},
+        "applicant_informed_date": {"type": "string", "format": "date"},
+        "appearance_refused": {"type": "boolean", "description": "the committee refused a personal appearance"},
+        "representative_refused": {"type": "boolean", "description": "the committee refused counsel or another representative"},
+        "evaluation_used_by_lender": {"type": "boolean", "description": "the lender used a collateral evaluation"},
+        "evaluation_copy_requested": {"type": "boolean"},
+        "evaluation_copy_refused": {"type": "boolean"},
+        "evaluation_copy_provided": {"type": "boolean", "description": "the applicant got a copy of each evaluation that the lender used"},
+        "collateral_evaluation_requested": {"type": "boolean"},
+        "evaluation_request_date": {"type": "string", "format": "date"},
+        "evaluation_request_refused": {"type": "boolean"},
+        "evaluator_list_date": {"type": "string", "format": "date"},
+        "evaluator_count": {"type": "integer", "minimum": 0, "description": "independent evaluators approved by the lender on the list"},
+        "part_614_subpart_f_copy_provided": {"type": "boolean"},
+        "evaluation_delivered": {"type": "boolean", "description": "the applicant delivered the requested independent collateral evaluation"},
+        "evaluation_delivery_date": {"type": "string", "format": "date"},
+        "evaluation_conforms": {"type": "boolean", "description": "the evaluation conforms to part 614, subpart F"},
+        "committee_considered_evaluation": {"type": "boolean"},
+        "decision_date": {"type": "string", "format": "date"},
+        "notice_sent": {"type": "boolean"},
+        "notice_date": {"type": "string", "format": "date"},
+        "notice_in_writing": {"type": "boolean"},
+        "notice_has_reasons": {"type": "boolean"},
+        "request_in_file": {"type": "boolean"},
+        "minutes_in_file": {"type": "boolean"},
+        "disposition_in_file": {"type": "boolean"}
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "type"],
+        "properties": {"id": {"type": "string"}, "type": {"type": "string"}}
+      }
+    }
+  }
+}

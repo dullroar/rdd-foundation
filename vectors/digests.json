@@ -1,0 +1,11 @@
+{
+  "canonical_example": {
+    "amount": 12.5,
+    "event": "receipt",
+    "ref": "ref-example"
+  },
+  "canonical_utf8": "{\"amount\":12.5,\"event\":\"receipt\",\"ref\":\"ref-example\"}",
+  "decision_digest": "028ca415226d1a6d986c8a3fa9dec8be90c6a44b8d96160905aa494974408dfb",
+  "input_digest": "06a21a5e4aa35901d336effcec487700046697c521493a80e31d524eaa1a1285",
+  "sha256": "6976ec9ae8386dcc14d1da0ddd9d480f39e323308be4bb19c6a8fab81e535bd3"
+}

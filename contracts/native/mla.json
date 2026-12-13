@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Canonical MLA input",
+  "description": "A fact that is not recorded is left out. The evaluator never treats a missing fact as compliance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["case_id", "review_date"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "review_date": {"type": "string", "format": "date"},
+    "evidence": {"type": "array"},
+    "obligation_date": {"type": "string", "format": "date", "description": "The borrower becomes obligated or establishes the account."},
+    "obligation_time": {"type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"},
+    "borrower_is_natural_person": {"type": "boolean"},
+    "primary_purpose": {"enum": ["consumer", "business", "commercial", "agricultural", "other"], "description": "consumer = personal, family or household."},
+    "has_finance_charge": {"type": "boolean"},
+    "installments": {"type": "integer", "minimum": 0, "description": "The number of installments of the written agreement."},
+    "secured_by_dwelling": {"type": "boolean", "description": "A dwelling is a residential structure with one to four units. It includes an individual condominium unit, cooperative unit, mobile home and manufactured home."},
+    "vehicle_purchase_express": {"type": "boolean", "description": "Expressly intended to finance the purchase of a vehicle: a self-propelled vehicle for on-road transportation, primarily for personal, family or household use. It is not a motor home, recreational vehicle, golf cart or motor scooter."},
+    "secured_by_purchased_vehicle": {"type": "boolean", "description": "The vehicle being purchased, as defined for vehicle_purchase_express, secures the credit."},
+    "property_purchase_express": {"type": "boolean", "description": "Expressly intended to finance the purchase of other personal property."},
+    "secured_by_purchased_property": {"type": "boolean"},
+    "purchase_credit_has_other_money": {"type": "boolean", "description": "The credit also finances an amount that is not the acquisition of the property."},
+    "regulation_z_exempt_or_not_subject": {"type": "boolean", "description": "Exempt (not by 12 CFR 1026.29) or not subject to the disclosures."},
+    "borrowers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id"],
+        "properties": {
+          "id": {"type": "string"},
+          "active_duty": {"type": "boolean", "description": "On active duty on the obligation date."},
+          "active_duty_order_30_days_or_fewer": {"type": "boolean", "description": "The call or order specifies 30 days or fewer."},
+          "active_guard_reserve": {"type": "boolean"},
+          "dependent_of_covered_member": {"type": "boolean"},
+          "status_check": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "method": {"enum": ["dod_database", "consumer_report_indicator", "own_method", "none"]},
+              "result": {"enum": ["covered", "not_covered", "inconclusive"]},
+              "date": {"type": "string", "format": "date"},
+              "record_kept": {"type": "boolean", "description": "The lender created the record at that time and keeps it."}
+            }
+          }
+        }
+      }
+    },
+    "initiation_date": {"type": "string", "format": "date"},
+    "application_date": {"type": "string", "format": "date"},
+    "firm_offer_date": {"type": "string", "format": "date", "description": "A firm offer that has the covered-borrower status as a criterion."},
+    "firm_offer_response_date": {"type": "string", "format": "date"},
+    "database_queries": {
+      "type": "array",
+      "description": "Each query of the Department database. An empty list records that there was none.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query_date": {"type": "string", "format": "date"},
+          "status_as_of_date": {"type": "string", "format": "date"}
+        }
+      }
+    },
+    "credit_type": {"enum": ["closed_end", "open_end"]},
+    "mapr": {"type": "number", "minimum": 0, "description": "Percent. A Regulation Z annual percentage rate is not the MAPR."},
+    "billing_cycle_maprs": {"type": "array", "items": {"type": ["number", "null"], "minimum": 0}},
+    "lender_is_federal_credit_union_or_insured_depository": {"type": "boolean"},
+    "short_term_small_amount_loan": {"type": "boolean"},
+    "credit_card_account": {"type": "boolean", "description": "A credit card account under an open-end (not home-secured) plan."},
+    "charges": {
+      "type": "array",
+      "description": "Each charge of the loan. An empty list records that there is none.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string"},
+          "type": {"enum": ["credit_insurance", "debt_cancellation", "debt_suspension", "ancillary_product", "finance_charge", "application_fee", "participation_fee", "other"]},
+          "included_in_mapr": {"type": "boolean"},
+          "excluded_as_bona_fide_fee": {"type": "boolean"},
+          "periodic_rate": {"type": "boolean"},
+          "charged_not_more_than_once_in_12_months": {"type": "boolean"},
+          "stated_in_agreement": {"type": "boolean", "description": "In the credit agreement or the promissory note."},
+          "permitted_by_law": {"type": "boolean"}
+        }
+      }
+    },
+    "disclosures": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mapr_statement": {"$ref": "#/$defs/disclosure"},
+        "payment_obligation": {"$ref": "#/$defs/disclosure"},
+        "regulation_z": {"$ref": "#/$defs/disclosure", "description": "The disclosures that Regulation Z requires (32 CFR 232.6(a)(2)). The case records whether and when the lender gave them. It does not record their content."},
+        "regulation_z_permits_later_time": {"type": "boolean", "description": "Regulation Z permits a time after the obligation, for example a request for credit by mail, telephone or fax (12 CFR 1026.17(g))."},
+        "oral": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "in_person": {"type": "boolean"},
+            "date": {"type": "string", "format": "date", "description": "The date of the oral information given in person."},
+            "time": {"type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"},
+            "given_at_obligation": {"type": "boolean"},
+            "toll_free_number_provided": {"type": "boolean", "description": "A number that delivers the oral information."},
+            "number_on_application_form": {"type": "boolean"},
+            "number_on_written_disclosure": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "refinance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "new_transaction_under_regulation_z": {"type": "boolean", "description": "For a refinance or renewal: the transaction is a new transaction that requires disclosures under Regulation Z (32 CFR 232.6(e)). False means that no new disclosures are due."},
+        "refinances_same_lender_credit": {"type": "boolean", "description": "Rolls over, renews, repays, refinances or consolidates it."},
+        "borrower_covered_at_original_transaction": {"type": "boolean"},
+        "lender_subject_to_payday_law": {"type": "boolean", "description": "Law on deferred presentment or similar payday loans."}
+      }
+    },
+    "lender_chartered_bank_savings_or_credit_union": {"type": "boolean"},
+    "terms": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "requires_waiver_of_legal_recourse": {"type": "boolean"},
+        "requires_arbitration": {"type": "boolean"},
+        "savings_clause_excludes_covered_borrowers": {"type": "boolean", "description": "The agreement has a savings clause that limits the prohibited terms to borrowers who are not covered."},
+        "notice_provision_review": {"enum": ["none", "acceptable", "onerous_or_unreasonable", "not_judged"], "description": "not_judged = a notice term for disputes with no judgment."},
+        "prepayment_permitted": {"type": "boolean"},
+        "prepayment_penalty_fee": {"type": "boolean"}
+      }
+    },
+    "account_access": {
+      "type": "array",
+      "description": "Each method of access to an account of the borrower. An empty list records that there is none.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "type": {"enum": ["electronic_fund_transfer_repayment", "direct_deposit_salary", "security_interest_in_deposits", "borrower_authorized_payment", "remotely_created_check_or_payment_order", "post_dated_check", "other_method"]},
+          "other_law": {"enum": ["does_not_prohibit", "prohibits", "may_prohibit"], "description": "What the record says about other law and this use."}
+        }
+      }
+    },
+    "vehicle_title_secures_credit": {"type": "boolean"},
+    "lender_is_military_welfare_or_relief_society": {"type": "boolean"},
+    "allotment_required": {"type": "boolean"}
+  },
+  "$defs": {
+    "disclosure": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provided": {"type": "boolean"},
+        "date": {"type": "string", "format": "date"},
+        "time": {"type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"},
+        "given_at_obligation": {"type": "boolean"},
+        "in_writing": {"type": "boolean"},
+        "consumer_can_keep": {"type": "boolean"}
+      }
+    }
+  }
+}
