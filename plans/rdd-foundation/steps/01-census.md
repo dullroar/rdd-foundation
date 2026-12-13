@@ -1,6 +1,6 @@
 ---
 id: 01-census
-status: pending
+status: done
 depends_on: []
 touches:
   - foundation/__init__.py
@@ -14,9 +14,9 @@ touches:
 lane: none
 gate: PYTHONPATH=tests python3 -m unittest -v test_census && python3 scripts/rdd_census.py --check
 requirements: [R1]
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: codex gpt-6.1-terra
+claimed_at: "2026-12-13T18:20:27Z"
+evidence: gate passed 2026-12-13 (driver-verified)
 ---
 
 # Freeze the comparison and discover configuration
