@@ -14,10 +14,38 @@ it does not establish that a listed LOS reference is an equivalent duty.
 
 This is not a completed crosswalk. Individual fact and timing locators,
 verified duty links, gap ownership and regression cases still need work.
-The links have not been checked for live access. Do not use the index to
-claim coverage or to compare decisions.
+Do not use the index to claim coverage or to compare decisions.
 
-`open_mapping_gaps(root)` lists each of the 845 native rows as unresolved,
-with the crosswalk maintainer as initial owner. This is a triage assignment,
-not proof that a peer is absent or unsupported. The individual assessments
-must replace these placeholders with evidenced results and decision owners.
+The current eCFR landing pages returned an access interstitial in the
+orchestrator's environment. `FALLBACK_AUTHORITIES` supplies separately
+checked official reader links. The GovInfo links name their dated edition;
+they do not replace the archive's pinned legal source. The primary E-SIGN
+link uses the 2024 U.S. Code because the earlier House link returned 404.
+`SUPPLEMENTAL_AUTHORITIES` lists valuation copies, FCRA section 615 and YBS
+guidance. Live access can change and does not establish legal applicability.
+
+`load_mapping(root)` validates all 845 rows against the retained native
+inventory and archive. Fourteen Compliance requirements have pinned LOS
+references. Each link is a trace reference, with equivalence unproved. The
+mapping preserves both directions, native code and test paths. It links each
+Compliance requirement to its specification section and its archive source
+IDs. Fact, timing, basis and authority locators point to the same native
+section until a narrower locator is assessed; they are not extracted facts.
+Issue links are domain-level discovery aids, not assertions that every issue
+applies to every row.
+
+`open_mapping_gaps(root)` lists 788 unresolved rows, 27 unsupported LOS
+deferred rows and 30 separate policy-auditor rows. Owners are initial domain
+or implementation leads. These labels do not prove that an unresolved row
+has no peer. The individual assessments need evidenced duty-level results.
+The historical 17-row report directory is in `catalog/legacy-reports.json`.
+
+`catalog/assessed-gaps.json` records a separate one-sided ECOA valuation-copy
+gap with the source and its owner. `catalog/assessment-probes.json` retains
+the four assessment probes and their expected follow-up. They are historical
+observations, not new reruns. The independent native split and withdrawal
+probes are reproducible with `catalog/native_probes.py` from the pinned
+Compliance checkout with that checkout and its tests on `PYTHONPATH`. The
+directory test reruns those probes when `RDD_COMPLIANCE_BASE` is set. Without
+that variable it checks only the recorded outputs and catalog IDs. It does
+not prove that one shared loan produced those independent results.

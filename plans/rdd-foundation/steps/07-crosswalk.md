@@ -33,22 +33,24 @@ The exact Bash gate is in the header. Use isolated temporary files and synthetic
 
 ## Resume notes
 
-The catalog is an incomplete inventory and navigation index. It does not
-prove duty equivalence or the step acceptance. Four inventory and navigation
-tests ran, but they do not cover the required comparisons.
+The catalog is an incomplete mapping and navigation index. It does not prove
+duty equivalence or the step acceptance. The gate includes native split and
+withdrawal replay when the pinned baseline variables are present.
 
 - Failing command: none; the gate currently passes only the partial tests.
-- Working revision: `60d571eb4658` plus the saved work on this branch.
+- Working revision: `7565ab3` plus the saved work on this branch.
 - Observed phase: implementation.
-- Saved work: `catalog/`, `foundation/catalog.py`, `tests/test_directory.py`, and `docs/coverage.md`.
+- Saved work: `catalog/`, `foundation/catalog.py`, `tests/test_directory.py`, and `docs/coverage.md` on this branch.
 - Missing permission or path: none. Live URL checks are assigned to the orchestrator.
 - Next verification: finish duty-level mappings and real native regression fixtures, then run `PYTHONPATH=tests python3 -m unittest -v test_directory`.
 
 The inventory has 387 Compliance rows, 458 LOS rows and 27 LOS deferred
-reasons. The gap function labels all rows unresolved. It is a triage list,
-not an assessment. Replace it with independently evidenced mappings and
-distinct one-sided or unsupported states with decision owners. Preserve
-identity, fact, timing, basis and test locators. Add the assessment probes,
-split and consent-withdrawal cases, report compatibility and authority
-checks before claiming acceptance. The future wire contract is owned by 08;
-it is not a prerequisite for the catalog's own regression cases.
+reasons. It retains the 14 native Compliance rows that name LOS IDs as
+unproved trace references in both directions. It also records a specific
+one-sided ECOA gap. It does not assess the remaining comparable duties or
+prove that unlinked rows lack peers. Replace unresolved states with evidenced
+duty-level results and decision owners. Refine fact and timing hooks to the
+actual facts and events. The four assessment probes are recorded from the
+review but have not been rerun. The split and withdrawal native probes are
+independent cases, not a shared loan. Verify public URLs separately. The
+future wire contract is owned by 08.

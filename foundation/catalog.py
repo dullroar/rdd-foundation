@@ -33,11 +33,40 @@ DOMAINS = (
     Domain("vmi", "VMI", "Voluntary Monitoring Information", "https://www.ecfr.gov/current/title-12/section-1002.13", ("ecoa",)),
     Domain("hmda", "HMDA", "Home Mortgage Disclosure Act", "https://www.ecfr.gov/current/title-12/part-1003", ("hmda",)),
     Domain("fcra", "FCRA", "Fair Credit Reporting Act", "https://www.ecfr.gov/current/title-12/part-1022/subpart-H", ("fcra",)),
-    Domain("esign", "E-SIGN", "Electronic Signatures in Global and National Commerce Act", "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title15-section7001&num=0&edition=prelim"),
+    Domain("esign", "E-SIGN", "Electronic Signatures in Global and National Commerce Act", "https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap96-subchapI-sec7001.htm"),
     Domain("respa", "RESPA", "Real Estate Settlement Procedures Act", "https://www.ecfr.gov/current/title-12/part-1024", ("respa",)),
     Domain("fzd", "FZD", "Flood Zone Determination and Flood Insurance", "https://www.ecfr.gov/current/title-12/part-614/subpart-S", ("flood",)),
     Domain("mla", "MLA", "Military Lending Act", "https://www.ecfr.gov/current/title-32/part-232", ("mla",)),
 )
+
+_GOVINFO_12 = "https://www.govinfo.gov/content/pkg/CFR-2025-title12-vol7/xhtml/CFR-2025-title12-vol7-part"
+_CFPB = "https://www.consumerfinance.gov/rules-policy/regulations/"
+FALLBACK_AUTHORITIES = {
+    "elig": ("2025 CFR edition, part 613", _GOVINFO_12 + "613.html"),
+    "terr": ("2025 CFR edition, part 614", _GOVINFO_12 + "614.html"),
+    "llim": ("2025 CFR edition, part 614", _GOVINFO_12 + "614.html"),
+    "brr": ("2025 CFR edition, part 617", _GOVINFO_12 + "617.html"),
+    "cev": ("2025 CFR edition, part 614", _GOVINFO_12 + "614.html"),
+    "ybs": ("2025 CFR edition, part 614", _GOVINFO_12 + "614.html"),
+    "hvcre": ("2025 CFR edition, part 628", _GOVINFO_12 + "628.html"),
+    "trid": ("CFPB Regulation Z, section 1026.19", _CFPB + "1026/19/"),
+    "atr": ("CFPB Regulation Z, section 1026.43", _CFPB + "1026/43/"),
+    "hpml": ("CFPB Regulation Z, section 1026.35", _CFPB + "1026/35/"),
+    "ecoa": ("CFPB Regulation B", _CFPB + "1002/"),
+    "vmi": ("CFPB Regulation B, section 1002.13", _CFPB + "1002/13/"),
+    "hmda": ("CFPB Regulation C", _CFPB + "1003/"),
+    "fcra": ("CFPB Regulation V, section 1022.70", _CFPB + "1022/70/"),
+    "esign": ("2024 U.S. Code, section 7001", "https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap96-subchapI-sec7001.htm"),
+    "respa": ("CFPB Regulation X", _CFPB + "1024/"),
+    "fzd": ("2025 CFR edition, part 614", _GOVINFO_12 + "614.html"),
+    "mla": ("2025 CFR edition, part 232", "https://www.govinfo.gov/content/pkg/CFR-2025-title32-vol2/xhtml/CFR-2025-title32-vol2-part232.html"),
+}
+
+SUPPLEMENTAL_AUTHORITIES = {
+    "ecoa": (("Regulation B valuation copies, section 1002.14", _CFPB + "1002/14/"),),
+    "fcra": (("2024 U.S. Code, FCRA section 615", "https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap41-subchapIII-sec1681m.htm"),),
+    "ybs": (("Farm Credit Administration YBS guidance", "https://www.fca.gov/bank-oversight/guidance-faqs/young-beginning-and-small-farmers-and-ranchers"),),
+}
 
 AUDITOR = {
     "key": "auditor",
@@ -70,18 +99,96 @@ def native_inventory(root: Path) -> dict:
     return json.loads((root / "catalog" / "native-trace.json").read_text())
 
 
+def load_mapping(root: Path) -> dict:
+    """Load and validate the versioned native mapping."""
+    data = json.loads((root / "catalog" / "mapping.json").read_text())
+    validate_mapping(data, root)
+    return data
+
+
+def validate_mapping(data: dict, root: Path) -> None:
+    """Reject omitted rows, ungrounded links and invented policy authority."""
+    if data.get("version") != 1 or data.get("status") != "incomplete":
+        raise ValueError("unsupported mapping version or status")
+    inventory = native_inventory(root)
+    expected = {(repo, row["id"]): row for repo in ("compliance", "los") for row in inventory[repo]}
+    rows = data.get("rows", [])
+    actual = {(row.get("repository"), row.get("id")): row for row in rows}
+    if len(actual) != len(rows) or actual.keys() != expected.keys():
+        raise ValueError("native rows are missing, duplicated or unknown")
+    records = json.loads((root / "authorities" / "index.json").read_text())["records"]
+    source_ids = {r["source"]["id"] for r in records if "id" in r.get("source", {})}
+    pack_sources = {}
+    for record in records:
+        if "id" in record.get("source", {}):
+            pack_sources.setdefault(record["manifest"], set()).add(record["source"]["id"])
+    deferred = {item["id"].zfill(3): item["reason"] for item in json.loads((root / "catalog" / "los-deferred.json").read_text())["rows"]}
+    for key, row in actual.items():
+        repo, ident = key
+        if row.get("state") not in {"unresolved", "unsupported", "policy_only"} or not row.get("reason") or not row.get("owner"):
+            raise ValueError(f"invalid state, reason or owner: {key}")
+        for locator in ("spec", "fact_locator", "timing_locator", "basis_locator", "authority_locator"):
+            if not row.get(locator, {}).get("path"):
+                raise ValueError(f"missing {locator}: {key}")
+        if set(row.get("authority_source_ids", [])) - source_ids:
+            raise ValueError(f"unknown authority source: {key}")
+        if repo == "compliance":
+            native = expected[key]
+            if row.get("domain") != native["domain"] or row.get("basis") != native["basis"] or row.get("mark") != native["mark"] or row.get("citations") != native["citations"]:
+                raise ValueError(f"native basis or domain changed: {key}")
+            if row.get("domain_assignment") != "native_pack":
+                raise ValueError(f"invalid native domain assignment: {key}")
+            manifest = f"compliance_mcp/{row['domain']}/pack/manifest.yaml"
+            if not row["authority_source_ids"] or set(row["authority_source_ids"]) - pack_sources.get(manifest, set()):
+                raise ValueError(f"authority source is outside the native pack: {key}")
+            if any(row[locator]["path"] != f"specs/regimes/{row['domain']}.md" or not isinstance(row[locator].get("line"), int) or row[locator]["line"] < 1 for locator in ("spec", "fact_locator", "timing_locator", "basis_locator", "authority_locator")):
+                raise ValueError(f"invalid specification locator: {key}")
+            if row["domain"] == "auditor" and (row["kind"] != "policy_auditor" or row["state"] != "policy_only" or row["basis"] != "institution_policy"):
+                raise ValueError("auditor is institution policy only")
+            allowed = {x.strip() for x in native["los_references"].split(",") if x.strip()}
+            if {link.get("id") for link in row["links"]} != allowed or len(row["links"]) != len(allowed):
+                raise ValueError(f"missing or invented trace link: {key}")
+            target = "los"
+        else:
+            if ident in deferred:
+                if row["state"] != "unsupported" or row["reason"] != deferred[ident]:
+                    raise ValueError(f"deferred reason changed: {key}")
+            elif row["state"] != "unresolved":
+                raise ValueError(f"unproved LOS disposition: {key}")
+            if any(row[locator] != {"path": "docs/traceability.md", "id": ident} for locator in ("spec", "fact_locator", "timing_locator", "basis_locator", "authority_locator")):
+                raise ValueError(f"invalid LOS trace locator: {key}")
+            allowed = {r["id"] for r in inventory["compliance"] if ident in [x.strip() for x in r["los_references"].split(",") if x.strip()]}
+            peer_domains = {r["domain"] for r in inventory["compliance"] if r["id"] in allowed}
+            domain = next(iter(peer_domains)) if len(peer_domains) == 1 else None
+            if row.get("domain") != domain or row.get("domain_assignment") != ("trace_reference_only" if domain else "unassigned"):
+                raise ValueError(f"unproved LOS domain assignment: {key}")
+            if {link.get("id") for link in row["links"]} != allowed or len(row["links"]) != len(allowed):
+                raise ValueError(f"missing or invented reverse trace link: {key}")
+            target = "compliance"
+        for link in row["links"]:
+            if (target, link.get("id")) not in expected or link.get("relationship") != "pinned_trace_reference" or link.get("equivalence") != "unproved":
+                raise ValueError(f"invalid or unproved link: {key}")
+            if repo == "compliance":
+                target_row = expected[("los", link["id"])]
+                if link.get("los_code_or_data") != target_row["code_or_data"] or link.get("los_tests") != target_row["tests"]:
+                    raise ValueError(f"trace evidence changed: {key}")
+
+
 def open_mapping_gaps(root: Path) -> tuple[dict, ...]:
     """List each native row that still needs a duty-level assessment."""
-    inventory = native_inventory(root)
     return tuple(
         {
-            "repository": repository,
+            "repository": row["repository"],
             "id": row["id"],
-            "state": "unresolved",
-            "owner": "crosswalk maintainer",
-            "reason": "Duty-level scope, facts and timing have not been compared.",
-            "peers": [],
+            "state": row["state"],
+            "owner": row["owner"],
+            "reason": row["reason"],
+            "peers": row["links"],
         }
-        for repository in ("compliance", "los")
-        for row in inventory[repository]
+        for row in load_mapping(root)["rows"]
     )
+
+
+def assessed_gaps(root: Path) -> tuple[dict, ...]:
+    """Return specifically assessed gaps, separate from unresolved rows."""
+    return tuple(json.loads((root / "catalog" / "assessed-gaps.json").read_text()))

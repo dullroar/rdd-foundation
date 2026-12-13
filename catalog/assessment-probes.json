@@ -1,0 +1,58 @@
+[
+  {
+    "id": "assessment-hpml-area-limit",
+    "domain": "hpml",
+    "native_ids": ["HPML-SPREAD", "AR-05"],
+    "authority_ids": ["ecfr-12-cfr-1026-35-2026-10-07", "pack-hpml-thresholds"],
+    "identity_and_clock": "Same first-lien transaction and dwelling; compare principal at consummation with limit on rate-set date, and APR/APOR from the same pricing event.",
+    "issue_ids": ["LOS-043", "HPML-015"],
+    "source": "plans/rdd-foundation/reference/assessment.md#reproduced-differences",
+    "inputs": "Covered closed-end first lien on principal dwelling; $900,000 principal; rate set 2026-06-01; closing 2026-07-01; spread 2.000 points; 2026 baseline $832,750.",
+    "observed": "LOS selected 2.500 and not_hpml. Compliance was unable to determine with no applicable limit; a hypothetical sourced $1,000,000 limit gave HPML with duties unresolved, and a sourced $832,750 limit gave Not HPML.",
+    "owner": "HPML domain lead",
+    "state": "unresolved",
+    "next": "Reproduce with the exact applicable sourced limit and compare rate-set and consummation facts. Keep the 2.499/2.500 boundary with evidence."
+  },
+  {
+    "id": "assessment-hpml-year-drift",
+    "domain": "hpml",
+    "native_ids": ["HPML-SPREAD", "AR-05"],
+    "authority_ids": ["ecfr-12-cfr-1026-35-2026-10-07", "pack-hpml-thresholds"],
+    "identity_and_clock": "Same first-lien transaction; keep rate-set date, APOR observation date and consummation date distinct.",
+    "issue_ids": ["LOS-043", "HPML-015"],
+    "source": "plans/rdd-foundation/reference/assessment.md#reproduced-differences",
+    "inputs": "$400,000 first lien; 2.000 points; rate date 2027-03-01; APOR date 2027-02-26.",
+    "observed": "LOS selected 1.500 for 2027. Compliance returned unknown for a missing applicable limit. The assessment records tables ending in 2026.",
+    "owner": "HPML domain lead",
+    "state": "unresolved",
+    "next": "Verify each 2027 source and applicability separately. Keep unpublished APOR observations unsupported."
+  },
+  {
+    "id": "assessment-ybs-one-cent",
+    "domain": "ybs",
+    "native_ids": ["YBS-CASE-SMALL-OBLIGORS", "YBS-PERSON-SMALL-INCOME", "AR-14"],
+    "authority_ids": ["institution-ybs-pilot-thresholds", "fca-ybs-faq"],
+    "identity_and_clock": "Same two primary obligors and combined income as of the 2026-06-01 origination date; retain exact cents.",
+    "issue_ids": ["YBS-008"],
+    "source": "plans/rdd-foundation/reference/assessment.md#reproduced-differences",
+    "inputs": "Two producer primary obligors on 2026-06-01, with $175,000 and $174,999.99.",
+    "observed": "The result records $349,999.99 and eligible, but its text rounds to 350000 and says it meets the 350000 limit.",
+    "owner": "YBS domain lead",
+    "state": "unresolved",
+    "next": "Preserve cents and test one cent below in both obligor orders; preserve the separate adopted-guidance basis."
+  },
+  {
+    "id": "assessment-auditor-provenance",
+    "domain": "auditor",
+    "native_ids": ["AUD-AMOUNT", "AUD-DATES-APPLICATION", "AUD-DATES-*"],
+    "authority_ids": ["pack-auditor-audit-policy"],
+    "identity_and_clock": "Requested and approved amounts have different meanings; ECOA application and TRID receipt are distinct events unless provenance establishes otherwise.",
+    "issue_ids": [],
+    "source": "plans/rdd-foundation/reference/assessment.md#reproduced-differences",
+    "inputs": "BRR requested $425,000; approved and HMDA amount $400,000. ECOA application 2026-02-02; TRID receipt 2026-02-05.",
+    "observed": "AUD-AMOUNT and AUD-DATES-APPLICATION returned Potential Issue with clean domain stubs.",
+    "owner": "auditor maintainer",
+    "state": "unresolved",
+    "next": "Carry documented counteroffer and distinct receipt events; retain same-subject true-conflict tests."
+  }
+]

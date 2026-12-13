@@ -1,10 +1,15 @@
 """Tests for the navigation portion of the foundation catalog."""
 
 import json
+import copy
+import os
+import re
+import subprocess
+import sys
 from pathlib import Path
 import unittest
 
-from foundation.catalog import AUDITOR, DOMAINS, archived_pack_sources, domains_for_legacy_id, open_mapping_gaps
+from foundation.catalog import AUDITOR, DOMAINS, FALLBACK_AUTHORITIES, SUPPLEMENTAL_AUTHORITIES, archived_pack_sources, domains_for_legacy_id, load_mapping, open_mapping_gaps, validate_mapping
 
 
 class DirectoryTests(unittest.TestCase):
@@ -24,7 +29,103 @@ class DirectoryTests(unittest.TestCase):
         ))
         gaps = open_mapping_gaps(root)
         self.assertEqual(len(gaps), 845)
-        self.assertTrue(all(gap["owner"] and gap["reason"] and not gap["peers"] for gap in gaps))
+        self.assertTrue(all(gap["owner"] and gap["reason"] for gap in gaps))
+        self.assertEqual(sum(gap["state"] == "unsupported" for gap in gaps), 27)
+        self.assertEqual(sum(gap["state"] == "policy_only" for gap in gaps), 30)
+
+    def test_trace_references_and_rejection_paths(self):
+        root = Path(__file__).resolve().parents[1]
+        original = load_mapping(root)
+        rows = original["rows"]
+        comp = [r for r in rows if r["repository"] == "compliance"]
+        self.assertEqual(sum(bool(r["links"]) for r in comp), 14)
+        determination = next(r for r in comp if r["id"] == "ATR-DETERMINATION")
+        self.assertEqual({x["id"] for x in determination["links"]}, {"038", "AR-22"})
+        self.assertTrue(all(x["equivalence"] == "unproved" for x in determination["links"]))
+        self.assertIn("ecfr-12-cfr-1026-43-2026-12-07", determination["authority_source_ids"])
+        for mutation in ("omission", "link", "equivalence", "auditor", "authority"):
+            altered = copy.deepcopy(original)
+            if mutation == "omission":
+                altered["rows"].pop()
+            elif mutation == "link":
+                next(r for r in altered["rows"] if r["id"] == "ATR-DETERMINATION")["links"][0]["id"] = "FAKE"
+            elif mutation == "equivalence":
+                next(r for r in altered["rows"] if r["id"] == "ATR-DETERMINATION")["links"][0]["equivalence"] = "equal"
+            elif mutation == "auditor":
+                next(r for r in altered["rows"] if r["domain"] == "auditor")["basis"] = "regulatory"
+            else:
+                next(r for r in altered["rows"] if r["id"] == "ATR-DETERMINATION")["authority_source_ids"] = ["fabricated"]
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                validate_mapping(altered, root)
+
+    def test_legacy_report_directory_is_preserved(self):
+        root = Path(__file__).resolve().parents[1]
+        reports = json.loads((root / "catalog/legacy-reports.json").read_text())
+        self.assertEqual(len(reports), 17)
+        self.assertEqual(sum(not row["regime_id"] for row in reports), 2)
+        self.assertEqual(next(r for r in reports if r["regime_id"] == "hmda")["where"], "/reports/hmda")
+
+    def test_native_independent_outcomes_match_catalog_domains(self):
+        root = Path(__file__).resolve().parents[1]
+        recorded = json.loads((root / "catalog/native-probes.json").read_text())
+        rows = {r["id"]: r for r in load_mapping(root)["rows"] if r["repository"] == "compliance"}
+        for domain, ident in (("trid", "TRID-LE-3DAY"), ("atr", "ATR-CONSIDER-INCOME"), ("ecoa", "ECOA-NOTICE-TIMING"), ("vmi", "VMI-COVERAGE"), ("esign", "ESIGN-CONSENT-NOT-WITHDRAWN")):
+            self.assertEqual(rows[ident]["domain"], domain)
+        self.assertEqual(recorded["trid"]["TRID-LE-3DAY"], "satisfied")
+        self.assertEqual(recorded["atr"]["ATR-CONSIDER-INCOME"], "unable_to_determine")
+        self.assertEqual(recorded["ecoa"]["ECOA-NOTICE-TIMING"], "satisfied")
+        self.assertEqual(recorded["vmi"]["VMI-COVERAGE"], "does_not_apply")
+        self.assertTrue(recorded["electronic_records_unchanged"])
+        self.assertEqual(recorded["esign_before"]["ESIGN-CONSENT-NOT-WITHDRAWN"], "satisfied")
+        self.assertEqual(recorded["esign_after"]["ESIGN-CONSENT-NOT-WITHDRAWN"], "not_satisfied")
+        pin = os.environ.get("RDD_COMPLIANCE_BASE")
+        if pin:
+            env = dict(os.environ, PYTHONPATH=os.pathsep.join((pin, str(Path(pin) / "tests"))))
+            actual = subprocess.run([sys.executable, str(root / "catalog/native_probes.py")], cwd=pin, env=env, text=True, capture_output=True, check=True)
+            self.assertEqual(json.loads(actual.stdout), recorded)
+
+    def test_pinned_locators_when_baselines_are_supplied(self):
+        root = Path(__file__).resolve().parents[1]
+        compliance = os.environ.get("RDD_COMPLIANCE_BASE")
+        los = os.environ.get("RDD_LOS_BASE")
+        rows = load_mapping(root)["rows"]
+        if compliance:
+            for row in rows:
+                if row["repository"] != "compliance":
+                    continue
+                lines = (Path(compliance) / row["spec"]["path"]).read_text().splitlines()
+                start = row["spec"]["line"] - 1
+                self.assertEqual(lines[start], "### " + row["id"])
+                end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("### ")), len(lines))
+                sources = [m.group(1) for line in lines[start:end] if (m := re.match(r"\s*- source:\s*[\"']?([^\s\"']+)", line))]
+                self.assertEqual(row["authority_source_ids"], sources)
+                for path in row["test_paths"]:
+                    self.assertTrue((Path(compliance) / path).is_file(), path)
+        if los:
+            for row in rows:
+                if row["repository"] == "los":
+                    for path in row["test_paths"] + row["code_or_data"]:
+                        self.assertTrue((Path(los) / path).is_file(), path)
+
+    def test_assessment_probes_and_one_sided_scope(self):
+        root = Path(__file__).resolve().parents[1]
+        probes = json.loads((root / "catalog/assessment-probes.json").read_text())
+        self.assertEqual(len(probes), 4)
+        self.assertTrue(all(p["native_ids"] and p["identity_and_clock"] and p["authority_ids"] and p["owner"] and p["next"] for p in probes))
+        archive = json.loads((root / "authorities/index.json").read_text())
+        source_ids = {r["source"]["id"] for r in archive["records"] if "id" in r.get("source", {})}
+        source_ids.update(archive["aliases"])
+        self.assertTrue(all(set(p["authority_ids"]) <= source_ids for p in probes))
+        gap = json.loads((root / "catalog/assessed-gaps.json").read_text())[0]
+        self.assertEqual(gap["state"], "one_sided")
+        self.assertTrue(gap["owner"] and gap["next"])
+        self.assertIn(gap["authority_source_id"], source_ids)
+        los_ids = {r["id"] for r in load_mapping(root)["rows"] if r["repository"] == "los"}
+        self.assertTrue(set(gap["los_ids"]) <= los_ids)
+        pin = os.environ.get("RDD_COMPLIANCE_BASE")
+        if pin:
+            text = (Path(pin) / "specs/regimes/ecoa.md").read_text()
+            self.assertIn("1002.14 and Appendix A. The pack does not pin them", text)
 
     def test_domain_order_and_separate_auditor(self):
         self.assertEqual(
@@ -33,6 +134,10 @@ class DirectoryTests(unittest.TestCase):
         )
         self.assertEqual(AUDITOR["kind"], "institution_policy")
         self.assertNotIn(AUDITOR["key"], {item.key for item in DOMAINS})
+        self.assertEqual(set(FALLBACK_AUTHORITIES), {item.key for item in DOMAINS})
+        self.assertTrue(all(label and url.startswith("https://") for label, url in FALLBACK_AUTHORITIES.values()))
+        self.assertEqual(set(SUPPLEMENTAL_AUTHORITIES), {"ecoa", "fcra", "ybs"})
+        self.assertIn("USCODE-2024-title15-chap96-subchapI-sec7001.htm", next(x.authority_url for x in DOMAINS if x.key == "esign"))
 
     def test_historical_groups_resolve_to_separate_domains(self):
         self.assertEqual([x.key for x in domains_for_legacy_id("reg_z_trid")], ["trid", "atr"])

@@ -1,0 +1,55 @@
+{
+  "revision": "2878a0cb6e3abfe352712c4ed22a962b335e15ef",
+  "scope": "independent synthetic native cases; not a joined loan",
+  "trid": {
+    "summary": [
+      "TRID Covered",
+      "Determined",
+      "Compliant"
+    ],
+    "TRID-LE-3DAY": "satisfied",
+    "TRID-CD-3DAY": "satisfied"
+  },
+  "atr": {
+    "summary": [
+      "Covered",
+      "Determined",
+      "Potential Issue"
+    ],
+    "ATR-CONSIDER-INCOME": "unable_to_determine"
+  },
+  "ecoa": {
+    "summary": [
+      "Adverse Action Notice Required",
+      "Determined",
+      "Compliant"
+    ],
+    "ECOA-NOTICE-TIMING": "satisfied",
+    "ECOA-NOTICE-CONTENT": "satisfied"
+  },
+  "vmi": {
+    "summary": [
+      "VMI Not Required",
+      "Determined",
+      "Not Applicable"
+    ],
+    "VMI-COVERAGE": "does_not_apply"
+  },
+  "esign_before": {
+    "summary": [
+      "Covered",
+      "Determined",
+      "Compliant"
+    ],
+    "ESIGN-CONSENT-NOT-WITHDRAWN": "satisfied"
+  },
+  "esign_after": {
+    "summary": [
+      "Covered",
+      "Determined",
+      "Non-Compliant"
+    ],
+    "ESIGN-CONSENT-NOT-WITHDRAWN": "not_satisfied"
+  },
+  "electronic_records_unchanged": true
+}
