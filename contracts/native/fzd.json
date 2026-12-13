@@ -1,0 +1,382 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Canonical flood-insurance input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "transaction_type",
+    "transaction_date"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "transaction_type": {
+      "enum": [
+        "make",
+        "increase",
+        "extend",
+        "renew"
+      ]
+    },
+    "transaction_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "credit_purpose": {
+      "enum": [
+        "consumer",
+        "business",
+        "commercial",
+        "agricultural"
+      ]
+    },
+    "lien_position": {
+      "enum": [
+        "first",
+        "subordinate"
+      ]
+    },
+    "senior_lien_flood_insured": {
+      "type": "boolean",
+      "description": "True when the borrower has flood insurance on the senior lien that meets the requirements of 614.4930 (614.4935(a)(2)(ii))."
+    },
+    "heloc": {
+      "type": "boolean"
+    },
+    "nonperforming_90_days": {
+      "type": "boolean"
+    },
+    "loan_balance": {
+      "type": "number",
+      "minimum": 0,
+      "description": "The outstanding principal balance of the designated loan (614.4930(a))"
+    },
+    "original_principal_balance": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Original principal balance of the loan, for the small loan exemption (614.4932(b))"
+    },
+    "term_months": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "collateral": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "structure": {
+          "enum": [
+            "building",
+            "mobile_home",
+            "none"
+          ]
+        },
+        "residential": {
+          "type": "boolean"
+        },
+        "state_owned_self_insured": {
+          "type": "boolean",
+          "description": "The conclusion of the institution that the property is State-owned and under a self-insurance policy that satisfies the Administrator of FEMA (614.4932(a))"
+        },
+        "personal_property": {
+          "type": "boolean",
+          "description": "True if personal property also secures the loan (614.4930(a))"
+        }
+      }
+    },
+    "determination": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "completed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "standard_form_used": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "retained": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "sfha": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "in_sfha": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "flood_insurance_available": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "zone": {
+          "type": "string"
+        }
+      }
+    },
+    "insurance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "nfip",
+            "private_compliant",
+            "private_discretionary",
+            "mutual_aid",
+            "none"
+          ]
+        },
+        "in_force": {
+          "type": "boolean"
+        },
+        "coverage_amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_available_coverage": {
+          "type": "number",
+          "minimum": 0,
+          "description": "The lesser of the NFIP limit for the type of property and the insurable value of the building or mobile home (supplied)"
+        },
+        "effective_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "expiration_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "discretionary_sufficiency_documented": {
+          "type": "boolean"
+        },
+        "mutual_aid_fca_determination": {
+          "type": "boolean"
+        },
+        "mutual_aid_sufficiency_documented": {
+          "type": "boolean",
+          "description": "The institution documented in writing that the mutual aid plan gives sufficient protection (614.4930(c)(4)(iv))"
+        },
+        "insurer_approved": {
+          "type": "boolean",
+          "description": "The insurer has the license, approval or surplus lines status of 614.4930(c)(3)(ii)"
+        },
+        "loss_payees_include_mortgagor_and_mortgagee": {
+          "type": "boolean"
+        },
+        "personal_property_coverage_amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "personal_property_max_available_coverage": {
+          "type": "number",
+          "minimum": 0,
+          "description": "The lesser of the NFIP limit for the type of property and the insurable value of the personal property (supplied)"
+        },
+        "condo_master_policy": {
+          "type": "boolean",
+          "description": "A condominium association, cooperative, homeowners association or other group provides the policy and pays the premium as a common expense"
+        }
+      }
+    },
+    "notice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "borrower_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Date on which the institution mailed or delivered the notice of special flood hazards to the borrower (614.4955(a), (c))"
+        },
+        "institution_is_servicer": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "True if the institution itself is the servicer of the loan: the person responsible for the receipt of the scheduled periodic payments and for the escrow (Servicer, 614.4925). Then no servicer notice date is necessary"
+        },
+        "servicer_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Date on which the notice of special flood hazards was given to the servicer. Not necessary when the institution is the servicer"
+        },
+        "borrower_receipt_retained": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "True if the record of receipt of the notice by the borrower is retained (614.4955(d)). Not necessary with a retained seller or lessor assurance and no notice of the institution"
+        },
+        "servicer_receipt_retained": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "True if the record of receipt of the notice by the servicer is retained (614.4955(d))"
+        },
+        "seller_assurance": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Written assurance from a seller or lessor that replaces only the notice to the borrower. It applies to a sale or lease transaction (614.4955(e))",
+          "properties": {
+            "provided_date": {
+              "type": "string",
+              "format": "date",
+              "description": "Date on which the seller or lessor gave the notice to the purchaser or lessee"
+            },
+            "retained": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        },
+        "contents": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "warning": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "purchase_requirement_description": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "nfip_private_availability": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "same_coverage_private_statement": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "compare_policies_statement": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "description": "True if the notice holds both statements of 614.4955(b)(5): the borrower should compare policies, and the borrower should direct inquiries on the availability, cost and comparison of flood insurance coverage to an insurance agent"
+            },
+            "disaster_relief_statement": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "escrow": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "escrowed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "small_lender_exception": {
+          "type": "boolean",
+          "description": "The conclusion of the institution that all conditions of 614.4935(c) are met and that no State law requires escrow"
+        },
+        "notice_given_with_flood_notice": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "The escrow notice was given with the notice of special flood hazards (614.4935(b))"
+        }
+      }
+    },
+    "fema_servicer_notice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "given": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "True if the institution notified the Administrator of FEMA, or the designee, in writing of the identity of the servicer (614.4960(a))"
+        }
+      }
+    },
+    "monitoring": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lapse_or_shortfall_detected": {
+          "type": "boolean"
+        },
+        "borrower_notified_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "coverage_restored_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Date on which cover of a sufficient amount (614.4930) was restored"
+        },
+        "force_placed_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "review_date": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

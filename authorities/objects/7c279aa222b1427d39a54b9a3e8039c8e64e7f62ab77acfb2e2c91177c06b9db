@@ -1,0 +1,62 @@
+id: atr
+version: 0.1.11
+status: draft_engineering_review
+git_revision: uncommitted
+effective_date: '2026-12-09'
+files:
+  authorities: authorities.yaml
+  thresholds: thresholds.yaml
+  annual_amounts: annual_amounts.yaml
+  input_schema: input.schema.json
+  decision_record_schema: decision-record.schema.json
+sources:
+- id: pack-atr-thresholds
+  type: institution_policy
+  citation: ATR pack agreement tolerances
+  local_path: compliance_mcp/atr/pack/thresholds.yaml
+  sha256: 78dd8aa61990d2ce7eb3ca345c4f5890d722c079e643ec3f239246b17a1c1094
+- id: pack-atr-annual-amounts
+  type: reference_data
+  citation: ATR annual dollar amounts of the qualified mortgage limits, 2024 to 2027 (91 FR 80837)
+  local_path: compliance_mcp/atr/pack/annual_amounts.yaml
+  sha256: 8262bfc7046abb4cf4ef843d3d49a6d24c6cc8a8830aea2b836cc2925a636a84
+- id: ecfr-12-cfr-1026-3-2026-12-07
+  type: regulatory
+  citation: 12 CFR 1026.3
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=1026&section=1026.3
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/atr/pack/sources/12-cfr-1026-3.xml
+  sha256: 0f84dc75bf434b13716984b51b2bc879d56d7f940f7db1a024d62f6089bb6c80
+- id: ecfr-12-cfr-1026-43-2026-12-07
+  type: regulatory
+  citation: 12 CFR 1026.43
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=1026&section=1026.43
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/atr/pack/sources/12-cfr-1026-43.xml
+  sha256: 7b8401ab646f79d63be8387975d4964e5c6a5b4a1cb2150e5b2b20032614ffb0
+- id: ecfr-12-cfr-1026-supplement-i-2026-12-10
+  type: regulatory
+  citation: Supplement I to 12 CFR part 1026
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1026&appendix=Supplement%20I%20to%20Part%201026
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/atr/pack/sources/12-cfr-1026-supplement-i.xml
+  sha256: 1cb0c0e53e1d2d5b3a77f9b4f9c06e6a864ffbf1829b050e88f612148fa8d748
+- id: fr-91-80837
+  type: regulatory
+  citation: 91 FR 80837
+  url: https://www.govinfo.gov/content/pkg/FR-2026-12-10/html/2026-25165.htm
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/atr/pack/sources/fr-2026-25165.htm
+  sha256: e2790a2e4a10fca4f6925dc6ced83f4d7937ddbd6339c98787ab244dd31a435a
+- id: ecfr-12-cfr-1026-36-2026-12-10
+  type: regulatory
+  citation: 12 CFR 1026.36
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1026&section=1026.36
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/atr/pack/sources/12-cfr-1026-36.xml
+  sha256: 4aa8aa1fb7fbd5fe08c2e39a2014cd0dac0681ff49056d85f492d1642a107187

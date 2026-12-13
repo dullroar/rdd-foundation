@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Canonical TERR input",
+  "description": "One loan to finance the operations of a borrower, the location facts and the records in the file. A fact that is not recorded is omitted. It is never compliance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["review_date"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "review_date": {"type": "string", "format": "date", "description": "Date of this review of the loan file"},
+    "loan_date": {"type": "string", "format": "date", "description": "Date on which the lender makes the loan"},
+    "lender_kind": {"enum": ["farm_credit_bank", "agricultural_credit_bank", "federal_land_bank_association", "federal_land_credit_association", "production_credit_association", "agricultural_credit_association", "other"], "description": "other records that the lender is not a bank or association chartered under title I or II"},
+    "transaction_kind": {"enum": ["loan", "loan_participation", "loan_sale", "loan_purchase", "lease"], "description": "loan is the financing of the operations of a borrower"},
+    "operations_location": {"enum": ["wholly_within", "partly_outside", "wholly_outside"], "description": "Location of the financed operations against the chartered territory of the lender"},
+    "headquarters_location": {"enum": ["within", "outside"], "description": "Headquarters of the borrower against the territory of the lender"},
+    "similar_credit_institutions": {
+      "type": "array",
+      "description": "Each Farm Credit institution, not the lender, that provides similar credit where the financed operations are conducted",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "notice_given": {"type": "boolean"},
+          "notice_date": {"type": "string", "format": "date"},
+          "concurrence_given": {"type": "boolean"},
+          "concurrence_date": {"type": "string", "format": "date"}
+        }
+      }
+    },
+    "no_institution_provides_similar_credit": {"type": "boolean", "description": "The lender recorded a finding that no other Farm Credit institution provides similar credit where the financed operations are conducted"},
+    "policies_authorize_loan": {"type": "boolean", "description": "The policies of the bank or association involved authorize the loan"},
+    "volume_shift_determination": {"enum": ["no_significant_shift", "significant_shift"], "description": "Determination of the lender, with this loan"},
+    "designated_out_of_territory": {"type": "boolean", "description": "The loan has a designation that identifies it as an out-of-territory loan"},
+    "included_in_out_of_territory_monitoring": {"type": "boolean", "description": "The loan is in the monitored number and volume"},
+    "lender_monitors_out_of_territory_loans": {"type": "boolean"},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "type"],
+        "properties": {"id": {"type": "string"}, "type": {"type": "string"}}
+      }
+    }
+  }
+}

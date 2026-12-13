@@ -1,0 +1,112 @@
+id: llim
+version: 0.2.8
+status: draft_engineering_review
+git_revision: uncommitted
+effective_date: '2026-12-09'
+files:
+  authorities: authorities.yaml
+  thresholds: thresholds.yaml
+  input_schema: input.schema.json
+  decision_record_schema: decision-record.schema.json
+sources:
+- id: ecfr-12-cfr-614-4350-2026-12-07
+  type: regulatory
+  citation: 12 CFR 614.4350
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4350
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/llim/pack/sources/12-cfr-614-4350.xml
+  sha256: 3f2422a3edc08e6c5b1e5222e504b1a859a95e9b841704499b231329b836fd6d
+- id: ecfr-12-cfr-614-4351-2026-12-07
+  type: regulatory
+  citation: 12 CFR 614.4351
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4351
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/llim/pack/sources/12-cfr-614-4351.xml
+  sha256: 2f92bc7f1a510796f197bbb2053755eb37dc0102f787e23179ed4889f6b923e8
+- id: ecfr-12-cfr-614-4353-2026-12-07
+  type: regulatory
+  citation: 12 CFR 614.4353
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4353
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/llim/pack/sources/12-cfr-614-4353.xml
+  sha256: 2173970b78d9d71848cd91caa12f106113d0de2d89af3012f2668078617ed4b6
+- id: ecfr-12-cfr-614-4358-2026-12-07
+  type: regulatory
+  citation: 12 CFR 614.4358
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4358
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/llim/pack/sources/12-cfr-614-4358.xml
+  sha256: f41231797805aa0051b062c8c12c46626034e434a31be28c2486b75a4cb9baba
+- id: ecfr-12-cfr-614-4359-2026-12-07
+  type: regulatory
+  citation: 12 CFR 614.4359
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4359
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/llim/pack/sources/12-cfr-614-4359.xml
+  sha256: 2be4c8aed10dfda5cf188cde086655ac14531d97c394ce217eb8273eb9da433d
+- id: ecfr-12-cfr-614-4360-2026-12-07
+  type: regulatory
+  citation: 12 CFR 614.4360
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4360
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/llim/pack/sources/12-cfr-614-4360.xml
+  sha256: 68bc158918e5f3c119808fab973c54eeb14c52fef35b25ff9fb61b0565619cc3
+- id: ecfr-12-cfr-614-4361-2026-12-10
+  type: regulatory
+  citation: 12 CFR 614.4361
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=614&section=614.4361
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/llim/pack/sources/12-cfr-614-4361.xml
+  sha256: 94cf898f982b9f29adf713a829268ced3e83c46c26b204d322901ee51647617c
+- id: ecfr-12-cfr-614-4362-2026-12-10
+  type: regulatory
+  citation: 12 CFR 614.4362
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=614&section=614.4362
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/llim/pack/sources/12-cfr-614-4362.xml
+  sha256: ef373ecdd2d22954697847f471e488919017ca9cd5f8dcb8d7b7dd8d90096222
+- id: ecfr-12-cfr-614-4345-2026-12-10
+  type: regulatory
+  citation: 12 CFR 614.4345
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=614&section=614.4345
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/llim/pack/sources/12-cfr-614-4345.xml
+  sha256: 259ddca4245e786e8d5b0814c7588129e680aa3cec3eafe2daa55bc7e09a864e
+- id: fr-77-39387
+  type: regulatory
+  citation: 77 FR 39387 (2012-07-03), notice of the effective date of the final rule 76 FR 29992
+  url: https://www.govinfo.gov/content/pkg/FR-2012-07-03/html/2012-16318.htm
+  retrieved_date: '2026-12-12'
+  issue_date: '2012-07-03'
+  local_path: compliance_mcp/llim/pack/sources/fr-2012-16318.htm
+  sha256: 5efd9dc40e59ec59c554bca17ea086b0d683a6a75a7c266e22cc25953ef03b09
+- id: fr-76-29992
+  type: regulatory
+  citation: 76 FR 29992 (2011-05-24), final rule, lending and leasing limits and risk management
+  url: https://www.govinfo.gov/content/pkg/FR-2011-05-24/html/2011-12771.htm
+  retrieved_date: '2026-12-12'
+  issue_date: '2011-05-24'
+  local_path: compliance_mcp/llim/pack/sources/fr-2011-12771.htm
+  sha256: a0b8359aeac45292ad498af1e9b8720aadb54062dc7bec9a0e779d60ac691a25
+- id: fr-75-50936
+  type: regulatory
+  citation: 75 FR 50936 (2010-08-18), proposed rule, lending and leasing limits and risk management
+  url: https://www.govinfo.gov/content/pkg/FR-2010-08-18/html/2010-20367.htm
+  retrieved_date: '2026-12-12'
+  issue_date: '2010-08-18'
+  local_path: compliance_mcp/llim/pack/sources/fr-2010-20367.htm
+  sha256: ce3a85dce4f9fb546983f4b1c2100b2dd0465fc10bcbb215bd9a24136d8b85bb
+- id: pack-llim-thresholds
+  type: reference_data
+  citation: LLIM pack percentages, periods and effective date (12 CFR 614.4353, 614.4359 and 614.4360, and 77 FR 39387)
+  local_path: compliance_mcp/llim/pack/thresholds.yaml
+  sha256: 1399aca0a68f9726af601cc96bf8a9d57369633500a0a2bfc8d2ad6c6cf069df

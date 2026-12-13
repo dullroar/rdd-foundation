@@ -1,0 +1,4063 @@
+{
+  "aliases": {
+    "apor-methodology": "25c12a318cd3c2e140a9352a6eded828f070c8beac312acad799bb1c45b76bb3",
+    "atr-qm-2027": "480dc991f67cd99e39da3c2ae3dcfdb60fe3d3b2c29cc4000fa0e441c1720cb7",
+    "brr-617-7100-7200": "ebe20142d40e7548fcbf328e37f374661cd5976c7fd4fbf4c0aff7229e93fd12",
+    "ecfr-12-cfr-1002-14-2026-12-10": "7484ac2c9f258695e3fc03767ef5d9a4409401d2fba8da0943350f614ea1d1e3",
+    "ecfr-12-cfr-614-4150-2026-12-10": "9a2d47a251d923a4fb2e3d322531e8fc1991faeb81648611dfc06682fe19091e",
+    "ecfr-44-cfr-61-6-2026-12-10": "da5ce1caff9b57d244483efa8f86aec8ae48b8f79cb581cd096b45fb66a20767",
+    "ecoa-statute-701": "2e29648cc33586a8ee7c84196f8e20772bc5a9f09e3422d3c42fab5342c13784",
+    "fca-bl-040-revision-2023-12-29": "9a68c1731d85c208bc9e2bec1f438e3e3336478285f442ec213f61d403a02ced",
+    "fca-hvcre-implementation-memo-2024-10-16": "ca038b2165257323e5f60dcc8013ecae42a6897076478d4a970d3c61b0b8c5be",
+    "federal-holidays-6103": "6909183aef19c2e16b1540ff3058f3a1bbb2c5ca13f249dee494f059604ea28f",
+    "fhfa-county-2026": "37bcc60143ee4f58ea2be1f6467122a99df7ba4ef71a11ff3c1cfe1fa81f2fd6",
+    "fhfa-county-2027": "e51647a55f183588a8c6848daf6e25affb0b36f9d9695ebe9efad51573e5398c",
+    "fhfa-national-2026": "e39383030554f2a2f593dd6e0c5ef1afef8d8b6e632bbc83aa4ba89e4574a4dd",
+    "fhfa-national-2027": "b1ed18db9f307419cb168ab48a14dced9d07a1d001ad131e922396c5c75ba05e",
+    "flood-qa-2022": "7b207eaa671d80a51efc8b17f672c3100aa0e4e210d40b9e4d04a9012e4258c0",
+    "fr-90-58141": "ccd480378bfa861522310aa0ffc584418121453945f1021778dfdcee919b7782",
+    "fr-91-76955": "073bbe0fdc1e305252910ed16eb1c23d1ec514dc62071f524e00883254272c93",
+    "hmda-1003-5": "1e276acca90f0ea656bb209ba2433ac922f3f38aa6a44c7c779e66252b306237",
+    "hmda-1003-5-interpretations": "20c8fb10c0e3f324a6820181d0f9c6d8a4c8892769c8b22cf16ba402b6c34efd",
+    "hmda-fig-2026": "397fedbe73d637d91339dd69788ebed3808188086cb4d1da0bec7a1c0f9e8c4a",
+    "hmda-fig-2027": "d18af8e56d9e56ccc6f68f009a9189d2d534bff5713e98579214d5eedb6a06f8",
+    "hpml-2026": "ccd480378bfa861522310aa0ffc584418121453945f1021778dfdcee919b7782",
+    "hpml-2027": "073bbe0fdc1e305252910ed16eb1c23d1ec514dc62071f524e00883254272c93",
+    "hpml-appendix-o": "36c57f2360d1641a3be19962ade420bd2ebf96373b468f47839b5cb2074d15cf",
+    "hvcre-faq": "48d590710765a54df25c48a582fbcc032b8e950a0d872cdab266972b88a0c4d0",
+    "hvcre-ltv-correction-2026": "ba388621b6bc1cd29387c2c516a7d9c0c19073c22f7fe1ae5f001f8a85a85ad9",
+    "hvcre-memo": "ca038b2165257323e5f60dcc8013ecae42a6897076478d4a970d3c61b0b8c5be",
+    "llim-614-4150": "9a2d47a251d923a4fb2e3d322531e8fc1991faeb81648611dfc06682fe19091e",
+    "nfip-61-6": "da5ce1caff9b57d244483efa8f86aec8ae48b8f79cb581cd096b45fb66a20767",
+    "rate-spread-api": "3cbd50616e09ea2f36f80c948d48411b13011e8eef346170ef7b82ac0eefce17",
+    "reg-b-1002-14": "7484ac2c9f258695e3fc03767ef5d9a4409401d2fba8da0943350f614ea1d1e3",
+    "reg-b-1002-14-interpretations": "e996cfc51dbd0fe542c8c82127ceb0e28a3ca27a47460f8876d15b16052b74aa",
+    "trid-37-interpretations": "6a03b654e380409b49d848165dbe445194e06190bf4c797b73e9ac0e869c6136",
+    "trid-38-interpretations": "3a29460ce42eb5effb59abfe71f35e4ebcd3795325834ea462e24302b17b988d",
+    "trid-appendix-d": "8a9549edd1845f64eb0aa233effd3bd08f27dc88079e57242f73d0034cda83f6",
+    "trid-appendix-j": "c816d356b7f41e4abc966adf05c05635ef0f1464bf596878e4ee93fce6759529",
+    "ybs-bl-040": "9a68c1731d85c208bc9e2bec1f438e3e3336478285f442ec213f61d403a02ced",
+    "ybs-faq": "722c532a6f7a334b44c2f074afc7453548141782c4e29ecf697c0c4b9306cb1a"
+  },
+  "auxiliary": [
+    {
+      "path": "compliance_mcp/atr/pack/manifest.yaml",
+      "sha256": "7c279aa222b1427d39a54b9a3e8039c8e64e7f62ab77acfb2e2c91177c06b9db"
+    },
+    {
+      "path": "compliance_mcp/auditor/pack/manifest.yaml",
+      "sha256": "d16a4d93bc6665bbd052d08cbc702e4a800caf9331318cba7d34c3823574811d"
+    },
+    {
+      "path": "compliance_mcp/brr/pack/manifest.yaml",
+      "sha256": "c359cd1392220855afe82f23e2f8f26439e73f1652fa101d2793cbfdff6ff169"
+    },
+    {
+      "path": "compliance_mcp/cev/pack/manifest.yaml",
+      "sha256": "8e27cbb455779df18b877cc6216a398f177ba45a80153fcaa230dd6abe3e8e76"
+    },
+    {
+      "path": "compliance_mcp/ecoa/pack/manifest.yaml",
+      "sha256": "a609bfdd07ccde74af27e1a42ab285978cdb6e90f2f4192c39c6375eeaec753e"
+    },
+    {
+      "path": "compliance_mcp/elig/pack/manifest.yaml",
+      "sha256": "52452592d40ac28c26262e6f89162af726b927f65a0e37c5d27ddef84f8eacb8"
+    },
+    {
+      "path": "compliance_mcp/esign/pack/manifest.yaml",
+      "sha256": "29c15b356767f39e45a6f5e08e62100be24c6ce1036fe7ee72c8e4feee355871"
+    },
+    {
+      "path": "compliance_mcp/fcra/pack/manifest.yaml",
+      "sha256": "d4dc05d1b63b6eec489d06eed973e25bf8fb30038b0bccf5e13b62890a208b30"
+    },
+    {
+      "path": "compliance_mcp/fzd/pack/manifest.yaml",
+      "sha256": "fee3e82a202ebfa2e28f10069488bde12f6834a3c9fd1c094cdacdef4a037184"
+    },
+    {
+      "path": "compliance_mcp/hmda/pack/manifest.yaml",
+      "sha256": "dede97cc4025fe48f4e72bf7b94ba63ac11137322be299c75bd3bea29d944b69"
+    },
+    {
+      "path": "compliance_mcp/hpml/pack/manifest.yaml",
+      "sha256": "8f91b79430c47bac476d8ffda55be95e8f4fb87e42e00bc6f697c636d78775a8"
+    },
+    {
+      "path": "compliance_mcp/hvcre/pack/manifest.yaml",
+      "sha256": "e86bbfd20f6975cb2f5470e68456f2c52ad021f29d0dfd19c5757dd94c143e5c"
+    },
+    {
+      "path": "compliance_mcp/llim/pack/manifest.yaml",
+      "sha256": "78d7f1bb7da836e7dcb960a7531dbece7be1ae32e296bfc25aa8480d6055d3a2"
+    },
+    {
+      "path": "compliance_mcp/mla/pack/manifest.yaml",
+      "sha256": "da7b289d3a3ccef7aca960876e7a009f57a1b4895c69e267fd7aa9c62fe8bd00"
+    },
+    {
+      "path": "compliance_mcp/respa/pack/manifest.yaml",
+      "sha256": "3ff8088c640b63bcedccee9d06012f2fd056dc261b0f4b7e76ae8c6be190e5c0"
+    },
+    {
+      "path": "compliance_mcp/terr/pack/manifest.yaml",
+      "sha256": "ee6f48ba551b32227f65b602d24700fe66ad72aac5238dfa83d7ed978bd06ff5"
+    },
+    {
+      "path": "compliance_mcp/trid/pack/manifest.yaml",
+      "sha256": "701c10c99d337fc0ee437ae28188ab8d8542735f760e07d20454055afe793acf"
+    },
+    {
+      "path": "compliance_mcp/vmi/pack/manifest.yaml",
+      "sha256": "4985cc96a01ebc3b44e4cb42088593f3c2618895e2454ec4ff91aad8fe83ad3b"
+    },
+    {
+      "path": "compliance_mcp/ybs/pack/manifest.yaml",
+      "sha256": "c449f0e920ac95088bcbbf65c68381d75ae2a6c553e7c52b9b9bb88676daa423"
+    },
+    {
+      "path": "builders/sources.yaml",
+      "sha256": "111b4eff5709083927ff79f789480e964fa8102d392e1c27c83ba793213c756e"
+    },
+    {
+      "path": "builders/sources.lock.yaml",
+      "sha256": "54355a109fd7c1672a31bedfbb1412467fd4d16a33818e2ce03581c38cf8766b"
+    },
+    {
+      "path": "los/data/reference/annual_tables.csv",
+      "sha256": "bce70d09e3ccdad155f4397bc6d5562c0e8cb40dd23755acbbee40384b376962"
+    },
+    {
+      "path": "los/data/reference/parameters/a04-flood-escrow.csv",
+      "sha256": "cd6dacb8ac2938644e16cd51a2f977288ee2263111c0a9071bb06ec832f7be97"
+    },
+    {
+      "path": "los/data/reference/parameters/b10-ar10-eligibility-class.csv",
+      "sha256": "fde7c62968c81432df5ba49faebfd21f446728f220d7d410732296db85f6f685"
+    },
+    {
+      "path": "los/data/reference/parameters/base.csv",
+      "sha256": "cf268997ae804c32d0d98dbca95391e2d156632c63feea65cf779aac9164d00f"
+    },
+    {
+      "path": "los/data/reference/parameters/d01-bureau.csv",
+      "sha256": "317c6006d045d2086f669f4884430e02bfd759e0cbc07b1f39a96906e3c22ea4"
+    },
+    {
+      "path": "los/data/reference/parameters/d04-scorecard.csv",
+      "sha256": "b1c211dc31415cf369e24076a01bcaf3c63cc4f4903effe03e4e3570bfcc8015"
+    },
+    {
+      "path": "los/data/reference/parameters/f02-review-rules-fca.csv",
+      "sha256": "aa65070a7736ca350db3a31e13b508c9279be1c3bde192135d3044271924e9ed"
+    },
+    {
+      "path": "los/data/reference/parameters/s05-valuation.csv",
+      "sha256": "48f5a10c3347c327f596f3926fac4476dfe9a836429e4be735447b5393b77072"
+    },
+    {
+      "path": "los/data/reference/parameters/systest-s03-notice-address.csv",
+      "sha256": "809e645c74e304b2155d5521887be4bb502c8d407e32fd9250a8e6cd502778b0"
+    },
+    {
+      "path": "los/data/reference/parameters/t02-spec-atr.csv",
+      "sha256": "04fbebba4b21ec630e49b251417d56399d96b481e1413f10eeece699d8fb8e1d"
+    },
+    {
+      "path": "los/data/reference/parameters/t12-atr-qm.csv",
+      "sha256": "a49b6d615dfb8352183d0fcbd9428a3c334ed616361d419e0971479410c7c708"
+    }
+  ],
+  "records": [
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/atr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/atr/pack/thresholds.yaml",
+      "rights": "unknown",
+      "sha256": "78dd8aa61990d2ce7eb3ca345c4f5890d722c079e643ec3f239246b17a1c1094",
+      "source": {
+        "citation": "ATR pack agreement tolerances",
+        "id": "pack-atr-thresholds",
+        "local_path": "compliance_mcp/atr/pack/thresholds.yaml",
+        "sha256": "78dd8aa61990d2ce7eb3ca345c4f5890d722c079e643ec3f239246b17a1c1094",
+        "type": "institution_policy"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/atr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/atr/pack/annual_amounts.yaml",
+      "rights": "unknown",
+      "sha256": "8262bfc7046abb4cf4ef843d3d49a6d24c6cc8a8830aea2b836cc2925a636a84",
+      "source": {
+        "citation": "ATR annual dollar amounts of the qualified mortgage limits, 2024 to 2027 (91 FR 80837)",
+        "id": "pack-atr-annual-amounts",
+        "local_path": "compliance_mcp/atr/pack/annual_amounts.yaml",
+        "sha256": "8262bfc7046abb4cf4ef843d3d49a6d24c6cc8a8830aea2b836cc2925a636a84",
+        "type": "reference_data"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/atr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/atr/pack/sources/12-cfr-1026-3.xml",
+      "rights": "unknown",
+      "sha256": "0f84dc75bf434b13716984b51b2bc879d56d7f940f7db1a024d62f6089bb6c80",
+      "source": {
+        "citation": "12 CFR 1026.3",
+        "id": "ecfr-12-cfr-1026-3-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/atr/pack/sources/12-cfr-1026-3.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "0f84dc75bf434b13716984b51b2bc879d56d7f940f7db1a024d62f6089bb6c80",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=1026&section=1026.3"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/atr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/atr/pack/sources/12-cfr-1026-43.xml",
+      "rights": "unknown",
+      "sha256": "7b8401ab646f79d63be8387975d4964e5c6a5b4a1cb2150e5b2b20032614ffb0",
+      "source": {
+        "citation": "12 CFR 1026.43",
+        "id": "ecfr-12-cfr-1026-43-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/atr/pack/sources/12-cfr-1026-43.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "7b8401ab646f79d63be8387975d4964e5c6a5b4a1cb2150e5b2b20032614ffb0",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=1026&section=1026.43"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/atr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/atr/pack/sources/12-cfr-1026-supplement-i.xml",
+      "rights": "unknown",
+      "sha256": "1cb0c0e53e1d2d5b3a77f9b4f9c06e6a864ffbf1829b050e88f612148fa8d748",
+      "source": {
+        "citation": "Supplement I to 12 CFR part 1026",
+        "id": "ecfr-12-cfr-1026-supplement-i-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/atr/pack/sources/12-cfr-1026-supplement-i.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "1cb0c0e53e1d2d5b3a77f9b4f9c06e6a864ffbf1829b050e88f612148fa8d748",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1026&appendix=Supplement%20I%20to%20Part%201026"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/atr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/atr/pack/sources/fr-2026-25165.htm",
+      "rights": "unknown",
+      "sha256": "e2790a2e4a10fca4f6925dc6ced83f4d7937ddbd6339c98787ab244dd31a435a",
+      "source": {
+        "citation": "91 FR 80837",
+        "id": "fr-91-80837",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/atr/pack/sources/fr-2026-25165.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "e2790a2e4a10fca4f6925dc6ced83f4d7937ddbd6339c98787ab244dd31a435a",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-10/html/2026-25165.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/atr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/atr/pack/sources/12-cfr-1026-36.xml",
+      "rights": "unknown",
+      "sha256": "4aa8aa1fb7fbd5fe08c2e39a2014cd0dac0681ff49056d85f492d1642a107187",
+      "source": {
+        "citation": "12 CFR 1026.36",
+        "id": "ecfr-12-cfr-1026-36-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/atr/pack/sources/12-cfr-1026-36.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "4aa8aa1fb7fbd5fe08c2e39a2014cd0dac0681ff49056d85f492d1642a107187",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1026&section=1026.36"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/auditor/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/auditor/pack/thresholds.yaml",
+      "rights": "unknown",
+      "sha256": "35280c8d1d886e7731d65c91a43a41de192d4d9ca8b0c9777fe227953ccf080d",
+      "source": {
+        "citation": "Auditor pack: expected agents",
+        "id": "pack-auditor-thresholds",
+        "local_path": "compliance_mcp/auditor/pack/thresholds.yaml",
+        "sha256": "35280c8d1d886e7731d65c91a43a41de192d4d9ca8b0c9777fe227953ccf080d",
+        "type": "institution_policy"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/auditor/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/auditor/pack/audit-policy.yaml",
+      "rights": "unknown",
+      "sha256": "937132dd391617c55f5029fc90d4d7c120fcadd7c55894ddc236aa910aec26c2",
+      "source": {
+        "citation": "Institution audit policy",
+        "id": "pack-auditor-audit-policy",
+        "local_path": "compliance_mcp/auditor/pack/audit-policy.yaml",
+        "sha256": "937132dd391617c55f5029fc90d4d7c120fcadd7c55894ddc236aa910aec26c2",
+        "type": "institution_policy"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/brr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/brr/pack/sources/12-cfr-617-7000.xml",
+      "rights": "unknown",
+      "sha256": "51339af30a76ad4a4d42438b0052b8f1b96d74a724b6670565a20ac86197f986",
+      "source": {
+        "citation": "12 CFR 617.7000",
+        "id": "ecfr-12-cfr-617-7000-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/brr/pack/sources/12-cfr-617-7000.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "51339af30a76ad4a4d42438b0052b8f1b96d74a724b6670565a20ac86197f986",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7000"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/brr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/brr/pack/sources/12-cfr-617-7005.xml",
+      "rights": "unknown",
+      "sha256": "76c7614a91f8c44325b83671af2eb1fbd29fe792e7bd13652b671a4b76a2424e",
+      "source": {
+        "citation": "12 CFR 617.7005",
+        "id": "ecfr-12-cfr-617-7005-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/brr/pack/sources/12-cfr-617-7005.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "76c7614a91f8c44325b83671af2eb1fbd29fe792e7bd13652b671a4b76a2424e",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7005"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/brr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/brr/pack/sources/12-cfr-617-7010.xml",
+      "rights": "unknown",
+      "sha256": "9706f59d5b17cda0f1298651fecefdb8378207c3f80aaefb7162aaa3a4c0798e",
+      "source": {
+        "citation": "12 CFR 617.7010",
+        "id": "ecfr-12-cfr-617-7010-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/brr/pack/sources/12-cfr-617-7010.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "9706f59d5b17cda0f1298651fecefdb8378207c3f80aaefb7162aaa3a4c0798e",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7010"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/brr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/brr/pack/sources/12-cfr-617-7100.xml",
+      "rights": "unknown",
+      "sha256": "91ffd5b85022c0fed3234528ec6d164185ce0e199f1575be9a50aa7504172a57",
+      "source": {
+        "citation": "12 CFR 617.7100",
+        "id": "ecfr-12-cfr-617-7100-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/brr/pack/sources/12-cfr-617-7100.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "91ffd5b85022c0fed3234528ec6d164185ce0e199f1575be9a50aa7504172a57",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7100"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/brr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/brr/pack/sources/12-cfr-617-7105.xml",
+      "rights": "unknown",
+      "sha256": "69964e50d32a6115bac6f11b0a8b396c388cb67f3725509346f88be1c68de335",
+      "source": {
+        "citation": "12 CFR 617.7105",
+        "id": "ecfr-12-cfr-617-7105-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/brr/pack/sources/12-cfr-617-7105.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "69964e50d32a6115bac6f11b0a8b396c388cb67f3725509346f88be1c68de335",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7105"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/brr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/brr/pack/sources/12-cfr-617-7110.xml",
+      "rights": "unknown",
+      "sha256": "af9b1574343fc46c72ab79dd2184df6d29f9cb4142e5d9e6313fefce077b362c",
+      "source": {
+        "citation": "12 CFR 617.7110",
+        "id": "ecfr-12-cfr-617-7110-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/brr/pack/sources/12-cfr-617-7110.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "af9b1574343fc46c72ab79dd2184df6d29f9cb4142e5d9e6313fefce077b362c",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7110"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/brr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/brr/pack/sources/12-cfr-617-7115.xml",
+      "rights": "unknown",
+      "sha256": "3c6c05a8ce69dbd5c1e460399e4bdbb68852b425f5cfa679992704ff56c9068c",
+      "source": {
+        "citation": "12 CFR 617.7115",
+        "id": "ecfr-12-cfr-617-7115-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/brr/pack/sources/12-cfr-617-7115.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "3c6c05a8ce69dbd5c1e460399e4bdbb68852b425f5cfa679992704ff56c9068c",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7115"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/brr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/brr/pack/sources/12-cfr-617-7120.xml",
+      "rights": "unknown",
+      "sha256": "995b037d078a3dc8a686e4679ddef3360782e50d1c5c2247e9449176fe417545",
+      "source": {
+        "citation": "12 CFR 617.7120",
+        "id": "ecfr-12-cfr-617-7120-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/brr/pack/sources/12-cfr-617-7120.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "995b037d078a3dc8a686e4679ddef3360782e50d1c5c2247e9449176fe417545",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7120"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/brr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/brr/pack/sources/12-cfr-617-7125.xml",
+      "rights": "unknown",
+      "sha256": "9d5b96f33d3de15f9830e48b57f3f4a2543f7e5ebf49a4c51fda1dd2843b1d9e",
+      "source": {
+        "citation": "12 CFR 617.7125",
+        "id": "ecfr-12-cfr-617-7125-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/brr/pack/sources/12-cfr-617-7125.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "9d5b96f33d3de15f9830e48b57f3f4a2543f7e5ebf49a4c51fda1dd2843b1d9e",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7125"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/brr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/brr/pack/sources/12-cfr-617-7130.xml",
+      "rights": "unknown",
+      "sha256": "6def0837876b72498e9971ae44bba65b184bb9bc1b8ce4c63116676a0fb0731e",
+      "source": {
+        "citation": "12 CFR 617.7130",
+        "id": "ecfr-12-cfr-617-7130-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/brr/pack/sources/12-cfr-617-7130.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "6def0837876b72498e9971ae44bba65b184bb9bc1b8ce4c63116676a0fb0731e",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7130"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/brr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/brr/pack/sources/12-cfr-617-7200.xml",
+      "rights": "unknown",
+      "sha256": "86bc69139fe80eae3fe3f90ef90a0407ce593bdff1770b6da358bfb4d63494d5",
+      "source": {
+        "citation": "12 CFR 617.7200",
+        "id": "ecfr-12-cfr-617-7200-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/brr/pack/sources/12-cfr-617-7200.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "86bc69139fe80eae3fe3f90ef90a0407ce593bdff1770b6da358bfb4d63494d5",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7200"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/brr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/brr/pack/sources/12-cfr-617-7300.xml",
+      "rights": "unknown",
+      "sha256": "8ba24ed118a9f0e1a9f20777ec88915f527efd05ec61cffe779331c181a51ff3",
+      "source": {
+        "citation": "12 CFR 617.7300",
+        "id": "ecfr-12-cfr-617-7300-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/brr/pack/sources/12-cfr-617-7300.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "8ba24ed118a9f0e1a9f20777ec88915f527efd05ec61cffe779331c181a51ff3",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7300"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/brr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/brr/pack/sources/12-cfr-617-7305.xml",
+      "rights": "unknown",
+      "sha256": "3b8c8c0d52401f8ad01af167bfba3bbd01625c61fe3cd5c4b8fe38f882d8d33a",
+      "source": {
+        "citation": "12 CFR 617.7305",
+        "id": "ecfr-12-cfr-617-7305-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/brr/pack/sources/12-cfr-617-7305.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "3b8c8c0d52401f8ad01af167bfba3bbd01625c61fe3cd5c4b8fe38f882d8d33a",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7305"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/brr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/brr/pack/sources/12-cfr-617-7310.xml",
+      "rights": "unknown",
+      "sha256": "f82e0421cef05ac9505a28f4c12351c33418f277fdf877c6a7a9e9452ede7628",
+      "source": {
+        "citation": "12 CFR 617.7310",
+        "id": "ecfr-12-cfr-617-7310-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/brr/pack/sources/12-cfr-617-7310.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "f82e0421cef05ac9505a28f4c12351c33418f277fdf877c6a7a9e9452ede7628",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7310"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/brr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/brr/pack/sources/12-cfr-617-7315.xml",
+      "rights": "unknown",
+      "sha256": "76be61454087d05c629af15bf0cf28b0c4b0084095ce69f524973661501e7555",
+      "source": {
+        "citation": "12 CFR 617.7315",
+        "id": "ecfr-12-cfr-617-7315-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/brr/pack/sources/12-cfr-617-7315.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "76be61454087d05c629af15bf0cf28b0c4b0084095ce69f524973661501e7555",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7315"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/brr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/brr/pack/sources/12-cfr-617-7015.xml",
+      "rights": "unknown",
+      "sha256": "1befa7755216737fe7de40720409e561f3d99db6c8e827fd41900020f4c79569",
+      "source": {
+        "citation": "12 CFR 617.7015",
+        "id": "ecfr-12-cfr-617-7015-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/brr/pack/sources/12-cfr-617-7015.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "1befa7755216737fe7de40720409e561f3d99db6c8e827fd41900020f4c79569",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=617&section=617.7015"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/brr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/brr/pack/sources/12-cfr-617-7135.xml",
+      "rights": "unknown",
+      "sha256": "abc5901890c5d51be94de96c87793e65f2d5a060b36f141bd2a9db1919c5579f",
+      "source": {
+        "citation": "12 CFR 617.7135",
+        "id": "ecfr-12-cfr-617-7135-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/brr/pack/sources/12-cfr-617-7135.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "abc5901890c5d51be94de96c87793e65f2d5a060b36f141bd2a9db1919c5579f",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=617&section=617.7135"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/brr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/brr/pack/sources/12-usc-2199.htm",
+      "rights": "unknown",
+      "sha256": "11685c8883aacc8bd12692a5faa88c52df9044a1a0143c5c15a92593077db1b4",
+      "source": {
+        "citation": "12 U.S.C. 2199",
+        "id": "usc-12-2199",
+        "issue_date": "",
+        "local_path": "compliance_mcp/brr/pack/sources/12-usc-2199.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "11685c8883aacc8bd12692a5faa88c52df9044a1a0143c5c15a92593077db1b4",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title12/html/USCODE-2023-title12-chap23-subchapIV-partC-sec2199.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/brr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/brr/pack/sources/12-usc-2200.htm",
+      "rights": "unknown",
+      "sha256": "14aec95b64abd9d8aa68ceab2ab4af59ad2c9c71b8e04f2434bcf771c8d9a5fb",
+      "source": {
+        "citation": "12 U.S.C. 2200",
+        "id": "usc-12-2200",
+        "issue_date": "",
+        "local_path": "compliance_mcp/brr/pack/sources/12-usc-2200.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "14aec95b64abd9d8aa68ceab2ab4af59ad2c9c71b8e04f2434bcf771c8d9a5fb",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title12/html/USCODE-2023-title12-chap23-subchapIV-partC-sec2200.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/brr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/brr/pack/sources/12-usc-2202.htm",
+      "rights": "unknown",
+      "sha256": "179f0603399b3bbdfec3911baaf77a4fd0642bb20b39b0dcb2740f124e29d034",
+      "source": {
+        "citation": "12 U.S.C. 2202",
+        "id": "usc-12-2202",
+        "issue_date": "",
+        "local_path": "compliance_mcp/brr/pack/sources/12-usc-2202.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "179f0603399b3bbdfec3911baaf77a4fd0642bb20b39b0dcb2740f124e29d034",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title12/html/USCODE-2023-title12-chap23-subchapIV-partC-sec2202.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/brr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/brr/pack/sources/fr-69-16455.htm",
+      "rights": "unknown",
+      "sha256": "718dc311a5e3e8be2ac666b47adcbf0263ca336d1f33820d7c895a63e647ac25",
+      "source": {
+        "citation": "69 FR 16455 (Mar. 30, 2004), final rule on effective interest rate disclosure",
+        "id": "fr-69-16455",
+        "issue_date": "",
+        "local_path": "compliance_mcp/brr/pack/sources/fr-69-16455.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "718dc311a5e3e8be2ac666b47adcbf0263ca336d1f33820d7c895a63e647ac25",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2004-03-30/html/04-6968.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/cev/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/cev/pack/sources/12-cfr-614-4240.xml",
+      "rights": "unknown",
+      "sha256": "049a3ebc6024749474d041b14135434ccfc14b77426396ceb3e5b357fe1443cb",
+      "source": {
+        "citation": "12 CFR 614.4240",
+        "id": "ecfr-12-cfr-614-4240-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/cev/pack/sources/12-cfr-614-4240.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "049a3ebc6024749474d041b14135434ccfc14b77426396ceb3e5b357fe1443cb",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4240"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/cev/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/cev/pack/sources/12-cfr-614-4245.xml",
+      "rights": "unknown",
+      "sha256": "c677b31837f5511e8642dc393745e5386f32a21b43faaa5c961216e3b9da2c01",
+      "source": {
+        "citation": "12 CFR 614.4245",
+        "id": "ecfr-12-cfr-614-4245-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/cev/pack/sources/12-cfr-614-4245.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "c677b31837f5511e8642dc393745e5386f32a21b43faaa5c961216e3b9da2c01",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4245"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/cev/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/cev/pack/sources/12-cfr-614-4250.xml",
+      "rights": "unknown",
+      "sha256": "e7794a82330d808542983e432b883027ef244a1a5bb046b54cca6e655d0904e2",
+      "source": {
+        "citation": "12 CFR 614.4250",
+        "id": "ecfr-12-cfr-614-4250-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/cev/pack/sources/12-cfr-614-4250.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "e7794a82330d808542983e432b883027ef244a1a5bb046b54cca6e655d0904e2",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4250"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/cev/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/cev/pack/sources/12-cfr-614-4255.xml",
+      "rights": "unknown",
+      "sha256": "719386866fa69d21528f6ef998de30ce28c0e65fce6ca393f4196033446e55a2",
+      "source": {
+        "citation": "12 CFR 614.4255",
+        "id": "ecfr-12-cfr-614-4255-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/cev/pack/sources/12-cfr-614-4255.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "719386866fa69d21528f6ef998de30ce28c0e65fce6ca393f4196033446e55a2",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4255"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/cev/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/cev/pack/sources/12-cfr-614-4260.xml",
+      "rights": "unknown",
+      "sha256": "f1f253d18f2e08e2f1beb1376559c88c4e8d16040b5d83932f7734b33bdffc79",
+      "source": {
+        "citation": "12 CFR 614.4260",
+        "id": "ecfr-12-cfr-614-4260-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/cev/pack/sources/12-cfr-614-4260.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "f1f253d18f2e08e2f1beb1376559c88c4e8d16040b5d83932f7734b33bdffc79",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4260"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/cev/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/cev/pack/sources/12-cfr-614-4265.xml",
+      "rights": "unknown",
+      "sha256": "56063db9fc8dc0de7dbb13afa7a793180b2ddf9be8e1852fb58fbcb815259dca",
+      "source": {
+        "citation": "12 CFR 614.4265",
+        "id": "ecfr-12-cfr-614-4265-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/cev/pack/sources/12-cfr-614-4265.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "56063db9fc8dc0de7dbb13afa7a793180b2ddf9be8e1852fb58fbcb815259dca",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4265"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/cev/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/cev/pack/sources/12-cfr-614-4266.xml",
+      "rights": "unknown",
+      "sha256": "93120023bb27a7abe49c339d750ce592c28cd11253c6069bb8936f1e8ce9fca3",
+      "source": {
+        "citation": "12 CFR 614.4266",
+        "id": "ecfr-12-cfr-614-4266-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/cev/pack/sources/12-cfr-614-4266.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "93120023bb27a7abe49c339d750ce592c28cd11253c6069bb8936f1e8ce9fca3",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4266"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/cev/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/cev/pack/sources/12-cfr-614-4267.xml",
+      "rights": "unknown",
+      "sha256": "5c1c7a716c29bbde87e34fd1c5d58df818d24718a50fb1d0efb8affa8e4b7b91",
+      "source": {
+        "citation": "12 CFR 614.4267",
+        "id": "ecfr-12-cfr-614-4267-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/cev/pack/sources/12-cfr-614-4267.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "5c1c7a716c29bbde87e34fd1c5d58df818d24718a50fb1d0efb8affa8e4b7b91",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=614&section=614.4267"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/cev/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/cev/pack/sources/12-cfr-618-8430.xml",
+      "rights": "unknown",
+      "sha256": "e3d7cd236aa99b4dbeecea5eb9b227e25e59034226e1dd9aea0446660ec73016",
+      "source": {
+        "citation": "12 CFR 618.8430",
+        "id": "ecfr-12-cfr-618-8430-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/cev/pack/sources/12-cfr-618-8430.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "e3d7cd236aa99b4dbeecea5eb9b227e25e59034226e1dd9aea0446660ec73016",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=618&section=618.8430"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/cev/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/cev/pack/sources/fr-59-46725.htm",
+      "rights": "unknown",
+      "sha256": "2e05e8f20134931bc3ca33cc3f06a7fd4ae7b9afd5cd4cdc8597ec0c9b487383",
+      "source": {
+        "citation": "59 FR 46725 (Sept. 12, 1994)",
+        "id": "fr-59-46725",
+        "issue_date": "1994-09-12",
+        "local_path": "compliance_mcp/cev/pack/sources/fr-59-46725.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "2e05e8f20134931bc3ca33cc3f06a7fd4ae7b9afd5cd4cdc8597ec0c9b487383",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/FR-1994-09-12/html/94-22220.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/cev/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/cev/pack/sources/fr-60-2683.htm",
+      "rights": "unknown",
+      "sha256": "79d370a38e6988f3a9420c5ab4e4a280f02e0e9364cf77eaf94df7b8f6cc65c5",
+      "source": {
+        "citation": "60 FR 2683 (Jan. 11, 1995)",
+        "id": "fr-60-2683",
+        "issue_date": "1995-01-11",
+        "local_path": "compliance_mcp/cev/pack/sources/fr-60-2683.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "79d370a38e6988f3a9420c5ab4e4a280f02e0e9364cf77eaf94df7b8f6cc65c5",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/FR-1995-01-11/html/95-678.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/ecoa/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/ecoa/pack/sources/12-cfr-1002-2.xml",
+      "rights": "unknown",
+      "sha256": "199ede030254d4e57aadd78d83bad96c93eb5a6cf93025efd7a2806d3165fbbe",
+      "source": {
+        "citation": "12 CFR 1002.2",
+        "excerpt": {
+          "start": "Adverse action. (1)"
+        },
+        "id": "ecfr-12-cfr-1002-2-2026-10-07",
+        "issue_date": "2026-10-07",
+        "local_path": "compliance_mcp/ecoa/pack/sources/12-cfr-1002-2.xml",
+        "retrieved_date": "2026-10-09",
+        "sha256": "199ede030254d4e57aadd78d83bad96c93eb5a6cf93025efd7a2806d3165fbbe",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=1002&section=1002.2"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/ecoa/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/ecoa/pack/sources/12-cfr-1002-5.xml",
+      "rights": "unknown",
+      "sha256": "c80af78bb8cd0e4454cafc76a3e97d9808ed18006569a3bad34c4c001a7d6f9e",
+      "source": {
+        "citation": "12 CFR 1002.5",
+        "excerpt": {
+          "end": "(e) Permanent residency",
+          "start": "(d) Other limitations"
+        },
+        "id": "ecfr-12-cfr-1002-5-2026-10-07",
+        "issue_date": "2026-10-07",
+        "local_path": "compliance_mcp/ecoa/pack/sources/12-cfr-1002-5.xml",
+        "retrieved_date": "2026-10-09",
+        "sha256": "c80af78bb8cd0e4454cafc76a3e97d9808ed18006569a3bad34c4c001a7d6f9e",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=1002&section=1002.5"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/ecoa/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/ecoa/pack/sources/12-cfr-1002-6.xml",
+      "rights": "unknown",
+      "sha256": "039f0c2ff162389e3f329d58eb1de897859807e92ea03293102b1bf59d8da321",
+      "source": {
+        "citation": "12 CFR 1002.6",
+        "id": "ecfr-12-cfr-1002-6-2026-10-07",
+        "issue_date": "2026-10-07",
+        "local_path": "compliance_mcp/ecoa/pack/sources/12-cfr-1002-6.xml",
+        "retrieved_date": "2026-10-09",
+        "sha256": "039f0c2ff162389e3f329d58eb1de897859807e92ea03293102b1bf59d8da321",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=1002&section=1002.6"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/ecoa/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/ecoa/pack/sources/12-cfr-1002-7.xml",
+      "rights": "unknown",
+      "sha256": "dbadfd7a6a7202bb670be08a4ea04ace0acc649058eeb8743337ed2b9e200119",
+      "source": {
+        "citation": "12 CFR 1002.7",
+        "excerpt": {
+          "start": "(d) Signature of spouse"
+        },
+        "id": "ecfr-12-cfr-1002-7-2026-10-07",
+        "issue_date": "2026-10-07",
+        "local_path": "compliance_mcp/ecoa/pack/sources/12-cfr-1002-7.xml",
+        "retrieved_date": "2026-10-09",
+        "sha256": "dbadfd7a6a7202bb670be08a4ea04ace0acc649058eeb8743337ed2b9e200119",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=1002&section=1002.7"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/ecoa/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/ecoa/pack/sources/12-cfr-1002-9.xml",
+      "rights": "unknown",
+      "sha256": "34cbda7be6c3f3479a6b020be68b823f7a340fb47cc30be800ce78e96d40a5c0",
+      "source": {
+        "citation": "12 CFR 1002.9",
+        "id": "ecfr-12-cfr-1002-9-2026-10-07",
+        "issue_date": "2026-10-07",
+        "local_path": "compliance_mcp/ecoa/pack/sources/12-cfr-1002-9.xml",
+        "retrieved_date": "2026-10-09",
+        "sha256": "34cbda7be6c3f3479a6b020be68b823f7a340fb47cc30be800ce78e96d40a5c0",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=1002&section=1002.9"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/ecoa/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/ecoa/pack/thresholds.yaml",
+      "rights": "unknown",
+      "sha256": "01c942a868e4adc71d517d1dfabd404f8f83a3cf6568a9c2935434ee2b40eda7",
+      "source": {
+        "citation": "ECOA pack numbers of 12 CFR 1002.9(a)(1), (a)(2)(ii), (c)(1), (d) and (e)",
+        "id": "pack-ecoa-thresholds",
+        "local_path": "compliance_mcp/ecoa/pack/thresholds.yaml",
+        "sha256": "01c942a868e4adc71d517d1dfabd404f8f83a3cf6568a9c2935434ee2b40eda7",
+        "type": "reference_data"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/ecoa/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/ecoa/pack/sources/12-cfr-1002-supplement-i.xml",
+      "rights": "unknown",
+      "sha256": "dab059c075b7cd9bf42780b37e0d84c2ccd39d89b582a24cd0f704c92ebdb00d",
+      "source": {
+        "citation": "Supplement I to 12 CFR part 1002",
+        "excerpt": {
+          "end": "Furnishing of Credit Information",
+          "start": "1. Use of the term adverse action."
+        },
+        "id": "ecfr-12-cfr-1002-supplement-i-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/ecoa/pack/sources/12-cfr-1002-supplement-i.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "dab059c075b7cd9bf42780b37e0d84c2ccd39d89b582a24cd0f704c92ebdb00d",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1002&appendix=Supplement%20I%20to%20Part%201002"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/elig/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/elig/pack/sources/12-cfr-613-3000.xml",
+      "rights": "unknown",
+      "sha256": "528ae40c1abc4cd266ac605c464009777df3989ec2b70dec15c6b09450696bc5",
+      "source": {
+        "citation": "12 CFR 613.3000",
+        "id": "ecfr-12-cfr-613-3000-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/elig/pack/sources/12-cfr-613-3000.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "528ae40c1abc4cd266ac605c464009777df3989ec2b70dec15c6b09450696bc5",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=613&section=613.3000"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/elig/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/elig/pack/sources/12-cfr-613-3005.xml",
+      "rights": "unknown",
+      "sha256": "69fd1583bc4dfd7064d1c26bb1c9c349b7f8698a55371ea23e79a596ab956d82",
+      "source": {
+        "citation": "12 CFR 613.3005",
+        "id": "ecfr-12-cfr-613-3005-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/elig/pack/sources/12-cfr-613-3005.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "69fd1583bc4dfd7064d1c26bb1c9c349b7f8698a55371ea23e79a596ab956d82",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=613&section=613.3005"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/elig/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/elig/pack/sources/12-cfr-613-3010.xml",
+      "rights": "unknown",
+      "sha256": "25675f6f64f489d035902e31b94b9092b5ea3527d432968186c12bf7f51c0322",
+      "source": {
+        "citation": "12 CFR 613.3010",
+        "id": "ecfr-12-cfr-613-3010-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/elig/pack/sources/12-cfr-613-3010.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "25675f6f64f489d035902e31b94b9092b5ea3527d432968186c12bf7f51c0322",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=613&section=613.3010"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/elig/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/elig/pack/sources/12-cfr-613-3020.xml",
+      "rights": "unknown",
+      "sha256": "8b3a47f8cb4c5877ae01b24aec3a5a51ace19d8faa85f2ccffe137009061e389",
+      "source": {
+        "citation": "12 CFR 613.3020",
+        "id": "ecfr-12-cfr-613-3020-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/elig/pack/sources/12-cfr-613-3020.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "8b3a47f8cb4c5877ae01b24aec3a5a51ace19d8faa85f2ccffe137009061e389",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=613&section=613.3020"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/elig/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/elig/pack/sources/12-cfr-613-3030.xml",
+      "rights": "unknown",
+      "sha256": "0ac596fc25c1c44a3244cb15bfbfcdecffb4d093344d520d633118151ae69f0b",
+      "source": {
+        "citation": "12 CFR 613.3030",
+        "id": "ecfr-12-cfr-613-3030-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/elig/pack/sources/12-cfr-613-3030.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "0ac596fc25c1c44a3244cb15bfbfcdecffb4d093344d520d633118151ae69f0b",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=613&section=613.3030"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/elig/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/elig/pack/sources/12-cfr-619-9025.xml",
+      "rights": "unknown",
+      "sha256": "3c982c2ca7b06dd1e3805e267cca7f1b8022eae6c0786a2129fc7721b32015e5",
+      "source": {
+        "citation": "12 CFR 619.9025",
+        "id": "ecfr-12-cfr-619-9025-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/elig/pack/sources/12-cfr-619-9025.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "3c982c2ca7b06dd1e3805e267cca7f1b8022eae6c0786a2129fc7721b32015e5",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=619&section=619.9025"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/elig/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/elig/pack/sources/12-cfr-619-9050.xml",
+      "rights": "unknown",
+      "sha256": "118b1771f64f97b9bd1eaa3f370d26224f24107fc4144403ce36d405e9bb5c93",
+      "source": {
+        "citation": "12 CFR 619.9050",
+        "id": "ecfr-12-cfr-619-9050-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/elig/pack/sources/12-cfr-619-9050.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "118b1771f64f97b9bd1eaa3f370d26224f24107fc4144403ce36d405e9bb5c93",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=619&section=619.9050"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/elig/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/elig/pack/sources/12-cfr-619-9060.xml",
+      "rights": "unknown",
+      "sha256": "b2c776d17f6452e58b68c5dd397303cd591b09f7f19b8920084667a31cad379e",
+      "source": {
+        "citation": "12 CFR 619.9060",
+        "id": "ecfr-12-cfr-619-9060-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/elig/pack/sources/12-cfr-619-9060.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "b2c776d17f6452e58b68c5dd397303cd591b09f7f19b8920084667a31cad379e",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=619&section=619.9060"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/elig/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/elig/pack/sources/12-cfr-619-9140.xml",
+      "rights": "unknown",
+      "sha256": "fccd4dae1af859403592ab58ea761807b8173a78262f0f5326b6cf9b6e840fe4",
+      "source": {
+        "citation": "12 CFR 619.9140",
+        "id": "ecfr-12-cfr-619-9140-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/elig/pack/sources/12-cfr-619-9140.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "fccd4dae1af859403592ab58ea761807b8173a78262f0f5326b6cf9b6e840fe4",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=619&section=619.9140"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/elig/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/elig/pack/sources/12-cfr-619-9020.xml",
+      "rights": "unknown",
+      "sha256": "f56b30172210b88dc4a55d4dd282562a43878592adb615b13e392c21faaee98d",
+      "source": {
+        "citation": "12 CFR 619.9020",
+        "id": "ecfr-12-cfr-619-9020-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/elig/pack/sources/12-cfr-619-9020.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "f56b30172210b88dc4a55d4dd282562a43878592adb615b13e392c21faaee98d",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=619&section=619.9020"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/elig/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/elig/pack/sources/12-cfr-614-4050.xml",
+      "rights": "unknown",
+      "sha256": "519cc3878323176db479491520c49ee191ac2592179c1cbc24f831751ed3e661",
+      "source": {
+        "citation": "12 CFR 614.4050",
+        "id": "ecfr-12-cfr-614-4050-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/elig/pack/sources/12-cfr-614-4050.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "519cc3878323176db479491520c49ee191ac2592179c1cbc24f831751ed3e661",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=614&section=614.4050"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/elig/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/elig/pack/sources/62-fr-4429.htm",
+      "rights": "unknown",
+      "sha256": "cd410f52610ba37d683a4ac68f867a42549eb195ab9e2d7dff8b85163dba519f",
+      "source": {
+        "citation": "62 FR 4429 (Jan. 30, 1997)",
+        "id": "fr-62-4429",
+        "issue_date": "",
+        "local_path": "compliance_mcp/elig/pack/sources/62-fr-4429.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "cd410f52610ba37d683a4ac68f867a42549eb195ab9e2d7dff8b85163dba519f",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/FR-1997-01-30/html/97-2058.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/elig/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/elig/pack/sources/73-fr-30460.htm",
+      "rights": "unknown",
+      "sha256": "d219ba46d41803a4fb9fcfd0272e3864936922a9a79f21834b0792d2e649d62f",
+      "source": {
+        "citation": "73 FR 30460 (May 28, 2008)",
+        "id": "fr-73-30460",
+        "issue_date": "",
+        "local_path": "compliance_mcp/elig/pack/sources/73-fr-30460.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "d219ba46d41803a4fb9fcfd0272e3864936922a9a79f21834b0792d2e649d62f",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2008-05-28/html/E8-11742.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/elig/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/elig/pack/sources/66-fr-28641.htm",
+      "rights": "unknown",
+      "sha256": "b75f24f5b301ea9d786367d649fc90bf1252bb7defd42643da63e7fe796e141c",
+      "source": {
+        "citation": "66 FR 28641 (May 24, 2001)",
+        "id": "fr-66-28641",
+        "issue_date": "",
+        "local_path": "compliance_mcp/elig/pack/sources/66-fr-28641.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "b75f24f5b301ea9d786367d649fc90bf1252bb7defd42643da63e7fe796e141c",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2001-05-24/html/01-13132.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/elig/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/elig/pack/sources/12-usc-2019.htm",
+      "rights": "unknown",
+      "sha256": "d7e67a4e0371fb3069c3702c5f503d6f9b920a1a93c7ad88102a50d88ab3cb57",
+      "source": {
+        "citation": "12 U.S.C. 2019",
+        "id": "usc-12-2019",
+        "issue_date": "",
+        "local_path": "compliance_mcp/elig/pack/sources/12-usc-2019.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "d7e67a4e0371fb3069c3702c5f503d6f9b920a1a93c7ad88102a50d88ab3cb57",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title12/html/USCODE-2024-title12-chap23-subchapI-sec2019.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/esign/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/esign/pack/sources/15-usc-7001.htm",
+      "rights": "unknown",
+      "sha256": "f66b287d3f8b919a1b60083ec2aa76b593b51c0a4dbd3f1d30fd9d907e9754db",
+      "source": {
+        "citation": "15 U.S.C. 7001",
+        "id": "usc-15-7001-2024",
+        "issue_date": "2024 edition of the United States Code",
+        "local_path": "compliance_mcp/esign/pack/sources/15-usc-7001.htm",
+        "retrieved_date": "2026-12-09",
+        "sha256": "f66b287d3f8b919a1b60083ec2aa76b593b51c0a4dbd3f1d30fd9d907e9754db",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap96-subchapI-sec7001.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/esign/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/esign/pack/sources/15-usc-7006.htm",
+      "rights": "unknown",
+      "sha256": "b5a001f58747ff2488915834f23034361173173380190bd73d9cc175ed48bd1c",
+      "source": {
+        "citation": "15 U.S.C. 7006",
+        "id": "usc-15-7006",
+        "issue_date": "2024 edition of the United States Code",
+        "local_path": "compliance_mcp/esign/pack/sources/15-usc-7006.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "b5a001f58747ff2488915834f23034361173173380190bd73d9cc175ed48bd1c",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap96-subchapI-sec7006.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/esign/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/esign/pack/sources/12-cfr-1002-4.xml",
+      "rights": "unknown",
+      "sha256": "4b928a032518f5ff2953cccf3514cb19b1053b0142c8f639d9a99d02cc4ebecc",
+      "source": {
+        "citation": "12 CFR 1002.4",
+        "id": "ecfr-12-cfr-1002-4-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/esign/pack/sources/12-cfr-1002-4.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "4b928a032518f5ff2953cccf3514cb19b1053b0142c8f639d9a99d02cc4ebecc",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1002&section=1002.4"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/fcra/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/fcra/pack/sources/12-cfr-1022-70.xml",
+      "rights": "unknown",
+      "sha256": "de7d689c6a0e3ffb554959085a3e550e62a7129b5b888c4d7cf30bba91bda33f",
+      "source": {
+        "citation": "12 CFR 1022.70",
+        "id": "ecfr-12-cfr-1022-70-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/fcra/pack/sources/12-cfr-1022-70.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "de7d689c6a0e3ffb554959085a3e550e62a7129b5b888c4d7cf30bba91bda33f",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=1022&section=1022.70"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/fcra/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/fcra/pack/sources/12-cfr-1022-71.xml",
+      "rights": "unknown",
+      "sha256": "6ed8834a729599d4062519b3cad2208811e4fd711c933ef62d208658336180d6",
+      "source": {
+        "citation": "12 CFR 1022.71",
+        "id": "ecfr-12-cfr-1022-71-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/fcra/pack/sources/12-cfr-1022-71.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "6ed8834a729599d4062519b3cad2208811e4fd711c933ef62d208658336180d6",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=1022&section=1022.71"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/fcra/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/fcra/pack/sources/12-cfr-1022-72.xml",
+      "rights": "unknown",
+      "sha256": "0efb35258611d5d1d5976c29eaa0bac3bea40dad535f074752cc490a139f3231",
+      "source": {
+        "citation": "12 CFR 1022.72",
+        "id": "ecfr-12-cfr-1022-72-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/fcra/pack/sources/12-cfr-1022-72.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "0efb35258611d5d1d5976c29eaa0bac3bea40dad535f074752cc490a139f3231",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=1022&section=1022.72"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/fcra/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/fcra/pack/sources/12-cfr-1022-73.xml",
+      "rights": "unknown",
+      "sha256": "2fcc99bc3a3f5fdb66b452f6b27b7a9e93463fb521007342b7ad898fdd0233bd",
+      "source": {
+        "citation": "12 CFR 1022.73",
+        "id": "ecfr-12-cfr-1022-73-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/fcra/pack/sources/12-cfr-1022-73.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "2fcc99bc3a3f5fdb66b452f6b27b7a9e93463fb521007342b7ad898fdd0233bd",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=1022&section=1022.73"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/fcra/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/fcra/pack/sources/12-cfr-1022-74.xml",
+      "rights": "unknown",
+      "sha256": "61560bcd0bb5535728372638d269212409f74509164979e4bd4b56e761d5ef1f",
+      "source": {
+        "citation": "12 CFR 1022.74",
+        "id": "ecfr-12-cfr-1022-74-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/fcra/pack/sources/12-cfr-1022-74.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "61560bcd0bb5535728372638d269212409f74509164979e4bd4b56e761d5ef1f",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=1022&section=1022.74"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/fcra/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/fcra/pack/sources/12-cfr-1022-75.xml",
+      "rights": "unknown",
+      "sha256": "d66930813af47e38a1edae49bbf3d658a998c8e14601543f40fd17022709b2e3",
+      "source": {
+        "citation": "12 CFR 1022.75",
+        "id": "ecfr-12-cfr-1022-75-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/fcra/pack/sources/12-cfr-1022-75.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "d66930813af47e38a1edae49bbf3d658a998c8e14601543f40fd17022709b2e3",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=1022&section=1022.75"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/fcra/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/fcra/pack/sources/15-usc-1681m.htm",
+      "rights": "unknown",
+      "sha256": "b487fb94e56d7fd7fa7b8d59f456db913d58273cfb831fffe5f7c22d2c372acd",
+      "source": {
+        "citation": "15 U.S.C. 1681m",
+        "id": "usc-15-1681m-2024",
+        "issue_date": "2024 edition of the United States Code",
+        "local_path": "compliance_mcp/fcra/pack/sources/15-usc-1681m.htm",
+        "retrieved_date": "2026-12-09",
+        "sha256": "b487fb94e56d7fd7fa7b8d59f456db913d58273cfb831fffe5f7c22d2c372acd",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap41-subchapIII-sec1681m.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/fcra/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/fcra/pack/sources/15-usc-1681g.htm",
+      "rights": "unknown",
+      "sha256": "2b3326632d11aea904abb31c16ddb03b8f99066a5250660dcf0ee149b4504be4",
+      "source": {
+        "citation": "15 U.S.C. 1681g",
+        "id": "usc-15-1681g-2024",
+        "issue_date": "2024 edition of the United States Code",
+        "local_path": "compliance_mcp/fcra/pack/sources/15-usc-1681g.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "2b3326632d11aea904abb31c16ddb03b8f99066a5250660dcf0ee149b4504be4",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap41-subchapIII-sec1681g.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/fcra/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/fcra/pack/sources/15-usc-1681a.htm",
+      "rights": "unknown",
+      "sha256": "ea1d9a442a90b736184540cab3aa2e5a637e4767d7a3163f3366eb30ff589ade",
+      "source": {
+        "citation": "15 U.S.C. 1681a",
+        "id": "usc-15-1681a-2024",
+        "issue_date": "2024 edition of the United States Code",
+        "local_path": "compliance_mcp/fcra/pack/sources/15-usc-1681a.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "ea1d9a442a90b736184540cab3aa2e5a637e4767d7a3163f3366eb30ff589ade",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap41-subchapIII-sec1681a.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/fcra/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/fcra/pack/sources/15-usc-1691.htm",
+      "rights": "unknown",
+      "sha256": "2e29648cc33586a8ee7c84196f8e20772bc5a9f09e3422d3c42fab5342c13784",
+      "source": {
+        "citation": "15 U.S.C. 1691",
+        "id": "usc-15-1691-2024",
+        "issue_date": "2024 edition of the United States Code",
+        "local_path": "compliance_mcp/fcra/pack/sources/15-usc-1691.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "2e29648cc33586a8ee7c84196f8e20772bc5a9f09e3422d3c42fab5342c13784",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap41-subchapIV-sec1691.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/fcra/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/fcra/pack/sources/12-cfr-1002-2.xml",
+      "rights": "unknown",
+      "sha256": "199ede030254d4e57aadd78d83bad96c93eb5a6cf93025efd7a2806d3165fbbe",
+      "source": {
+        "citation": "12 CFR 1002.2",
+        "id": "ecfr-12-cfr-1002-2-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/fcra/pack/sources/12-cfr-1002-2.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "199ede030254d4e57aadd78d83bad96c93eb5a6cf93025efd7a2806d3165fbbe",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1002&section=1002.2"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/fcra/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/fcra/pack/sources/fr-75-2724.htm",
+      "rights": "unknown",
+      "sha256": "d99d8ac9439606eaa2a4bfd3e3068550e66f996662f11097734d8f6c033c50ad",
+      "source": {
+        "citation": "75 FR 2724",
+        "id": "fr-75-2724-2010-01-15",
+        "issue_date": "2010-01-15",
+        "local_path": "compliance_mcp/fcra/pack/sources/fr-75-2724.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "d99d8ac9439606eaa2a4bfd3e3068550e66f996662f11097734d8f6c033c50ad",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2010-01-15/html/E9-30678.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/fzd/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/fzd/pack/sources/12-cfr-614-4925.xml",
+      "rights": "unknown",
+      "sha256": "72c04883e3680c20fa04f378cee977d18a5b9a4aef640e8da3aabc88fa654b7c",
+      "source": {
+        "citation": "12 CFR 614.4925",
+        "id": "ecfr-12-cfr-614-4925-2026-10-07",
+        "issue_date": "2026-10-07",
+        "local_path": "compliance_mcp/fzd/pack/sources/12-cfr-614-4925.xml",
+        "retrieved_date": "2026-10-09",
+        "sha256": "72c04883e3680c20fa04f378cee977d18a5b9a4aef640e8da3aabc88fa654b7c",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=614&section=614.4925"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/fzd/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/fzd/pack/sources/12-cfr-614-4930.xml",
+      "rights": "unknown",
+      "sha256": "1e6a556b1694afd51fe8cf50d98d129a2bab9f74fec7a278f1b169a5e6553447",
+      "source": {
+        "citation": "12 CFR 614.4930",
+        "id": "ecfr-12-cfr-614-4930-2026-10-07",
+        "issue_date": "2026-10-07",
+        "local_path": "compliance_mcp/fzd/pack/sources/12-cfr-614-4930.xml",
+        "retrieved_date": "2026-10-09",
+        "sha256": "1e6a556b1694afd51fe8cf50d98d129a2bab9f74fec7a278f1b169a5e6553447",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=614&section=614.4930"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/fzd/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/fzd/pack/sources/12-cfr-614-4935.xml",
+      "rights": "unknown",
+      "sha256": "b4d5e7533545e86d9deada5c745ab2793fff4e70bfb74623ca33c80a3491d805",
+      "source": {
+        "citation": "12 CFR 614.4935",
+        "id": "ecfr-12-cfr-614-4935-2026-10-07",
+        "issue_date": "2026-10-07",
+        "local_path": "compliance_mcp/fzd/pack/sources/12-cfr-614-4935.xml",
+        "retrieved_date": "2026-10-09",
+        "sha256": "b4d5e7533545e86d9deada5c745ab2793fff4e70bfb74623ca33c80a3491d805",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=614&section=614.4935"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/fzd/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/fzd/pack/sources/12-cfr-614-4940.xml",
+      "rights": "unknown",
+      "sha256": "e8de86a1fdbe0eccc3a505e45b7f2b80c0aaeee4b735fece748070ab42b3d589",
+      "source": {
+        "citation": "12 CFR 614.4940",
+        "id": "ecfr-12-cfr-614-4940-2026-10-07",
+        "issue_date": "2026-10-07",
+        "local_path": "compliance_mcp/fzd/pack/sources/12-cfr-614-4940.xml",
+        "retrieved_date": "2026-10-09",
+        "sha256": "e8de86a1fdbe0eccc3a505e45b7f2b80c0aaeee4b735fece748070ab42b3d589",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=614&section=614.4940"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/fzd/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/fzd/pack/sources/12-cfr-614-4945.xml",
+      "rights": "unknown",
+      "sha256": "82f0644d2fea6ddb1e3f7fe566fdaa62703581c90dedbe5b81885b56da97e25b",
+      "source": {
+        "citation": "12 CFR 614.4945",
+        "id": "ecfr-12-cfr-614-4945-2026-10-07",
+        "issue_date": "2026-10-07",
+        "local_path": "compliance_mcp/fzd/pack/sources/12-cfr-614-4945.xml",
+        "retrieved_date": "2026-10-09",
+        "sha256": "82f0644d2fea6ddb1e3f7fe566fdaa62703581c90dedbe5b81885b56da97e25b",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=614&section=614.4945"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/fzd/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/fzd/pack/sources/12-cfr-614-4955.xml",
+      "rights": "unknown",
+      "sha256": "8b6ff14a0600ca39a5d8662976fe0e0ebf4dd4f27952e7c98135ae13ca151944",
+      "source": {
+        "citation": "12 CFR 614.4955",
+        "id": "ecfr-12-cfr-614-4955-2026-10-07",
+        "issue_date": "2026-10-07",
+        "local_path": "compliance_mcp/fzd/pack/sources/12-cfr-614-4955.xml",
+        "retrieved_date": "2026-10-09",
+        "sha256": "8b6ff14a0600ca39a5d8662976fe0e0ebf4dd4f27952e7c98135ae13ca151944",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=614&section=614.4955"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/fzd/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/fzd/pack/thresholds.yaml",
+      "rights": "unknown",
+      "sha256": "997eb761905e27330d13bc8fa42f38fcf513a04f74f6039bd98061a26dc35051",
+      "source": {
+        "citation": "FZD pack thresholds (12 CFR 614.4930-4955)",
+        "id": "pack-fzd-thresholds",
+        "local_path": "compliance_mcp/fzd/pack/thresholds.yaml",
+        "sha256": "997eb761905e27330d13bc8fa42f38fcf513a04f74f6039bd98061a26dc35051",
+        "type": "regulatory"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/fzd/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/fzd/pack/sources/12-cfr-614-4920.xml",
+      "rights": "unknown",
+      "sha256": "c33765a9a1893d4b701e883854d4b017fcc6a4567f1b1cbc5a28689d23d48356",
+      "source": {
+        "citation": "12 CFR 614.4920",
+        "id": "ecfr-12-cfr-614-4920-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/fzd/pack/sources/12-cfr-614-4920.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "c33765a9a1893d4b701e883854d4b017fcc6a4567f1b1cbc5a28689d23d48356",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=614&section=614.4920"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/fzd/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/fzd/pack/sources/12-cfr-614-4932.xml",
+      "rights": "unknown",
+      "sha256": "7fc5c73dd999b7dce7e67e489fc31fe57ad46aaba0094d75c742bef37279c7ee",
+      "source": {
+        "citation": "12 CFR 614.4932",
+        "id": "ecfr-12-cfr-614-4932-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/fzd/pack/sources/12-cfr-614-4932.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "7fc5c73dd999b7dce7e67e489fc31fe57ad46aaba0094d75c742bef37279c7ee",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=614&section=614.4932"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/fzd/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/fzd/pack/sources/12-cfr-614-4950.xml",
+      "rights": "unknown",
+      "sha256": "50a5cd18a5d44cf3a149140eac556c7fb8e850912978dddf06bf9f19ca7b5d7d",
+      "source": {
+        "citation": "12 CFR 614.4950",
+        "id": "ecfr-12-cfr-614-4950-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/fzd/pack/sources/12-cfr-614-4950.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "50a5cd18a5d44cf3a149140eac556c7fb8e850912978dddf06bf9f19ca7b5d7d",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=614&section=614.4950"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/fzd/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/fzd/pack/sources/12-cfr-614-4960.xml",
+      "rights": "unknown",
+      "sha256": "df623236cfd0d44ba2b78685546439aa253ebd2b5b42141730f33c162514b03b",
+      "source": {
+        "citation": "12 CFR 614.4960",
+        "id": "ecfr-12-cfr-614-4960-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/fzd/pack/sources/12-cfr-614-4960.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "df623236cfd0d44ba2b78685546439aa253ebd2b5b42141730f33c162514b03b",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=614&section=614.4960"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/hmda/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/hmda/pack/sources/12-cfr-1003-2.xml",
+      "rights": "unknown",
+      "sha256": "5a7075ee315c342fb397e5fd849515b8c2a2ec0def83d2d8fb44827b1dd18860",
+      "source": {
+        "citation": "12 CFR 1003.2",
+        "id": "ecfr-12-cfr-1003-2-2026-10-07",
+        "issue_date": "2026-10-07",
+        "local_path": "compliance_mcp/hmda/pack/sources/12-cfr-1003-2.xml",
+        "retrieved_date": "2026-10-09",
+        "sha256": "5a7075ee315c342fb397e5fd849515b8c2a2ec0def83d2d8fb44827b1dd18860",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=1003&section=1003.2"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/hmda/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/hmda/pack/sources/12-cfr-1003-3.xml",
+      "rights": "unknown",
+      "sha256": "4f94854550943cc61d3986c9632f9e9da745d3923d452f8da8af10a7ba6c4e75",
+      "source": {
+        "citation": "12 CFR 1003.3",
+        "id": "ecfr-12-cfr-1003-3-2026-10-07",
+        "issue_date": "2026-10-07",
+        "local_path": "compliance_mcp/hmda/pack/sources/12-cfr-1003-3.xml",
+        "retrieved_date": "2026-10-09",
+        "sha256": "4f94854550943cc61d3986c9632f9e9da745d3923d452f8da8af10a7ba6c4e75",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=1003&section=1003.3"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/hmda/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/hmda/pack/sources/12-cfr-1003-4.xml",
+      "rights": "unknown",
+      "sha256": "17af917158adb9327720cca949f8c040acfad73cf515977e23d6ab341a332f4d",
+      "source": {
+        "citation": "12 CFR 1003.4",
+        "id": "ecfr-12-cfr-1003-4-2026-10-07",
+        "issue_date": "2026-10-07",
+        "local_path": "compliance_mcp/hmda/pack/sources/12-cfr-1003-4.xml",
+        "retrieved_date": "2026-10-09",
+        "sha256": "17af917158adb9327720cca949f8c040acfad73cf515977e23d6ab341a332f4d",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=1003&section=1003.4"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/hmda/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/hmda/pack/sources/12-cfr-1003-appendix-b.xml",
+      "rights": "unknown",
+      "sha256": "12e867fc4317a3c871a3c5ed73b919551c326a5163eaf064009f2d6d3a619d4e",
+      "source": {
+        "citation": "12 CFR part 1003 Appendix B",
+        "id": "ecfr-12-cfr-1003-appendix-b-2026-10-07",
+        "issue_date": "2026-10-07",
+        "local_path": "compliance_mcp/hmda/pack/sources/12-cfr-1003-appendix-b.xml",
+        "retrieved_date": "2026-10-09",
+        "sha256": "12e867fc4317a3c871a3c5ed73b919551c326a5163eaf064009f2d6d3a619d4e",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=1003&appendix=Appendix%20B%20to%20Part%201003"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/hmda/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/hmda/pack/sources/12-cfr-1003-appendix-c.xml",
+      "rights": "unknown",
+      "sha256": "36b38d46071785c7e5f2e1de3ca5d669cd72c1179805c61f361bad942daaca22",
+      "source": {
+        "citation": "12 CFR part 1003 Appendix C",
+        "id": "ecfr-12-cfr-1003-appendix-c-2026-10-07",
+        "issue_date": "2026-10-07",
+        "local_path": "compliance_mcp/hmda/pack/sources/12-cfr-1003-appendix-c.xml",
+        "retrieved_date": "2026-10-09",
+        "sha256": "36b38d46071785c7e5f2e1de3ca5d669cd72c1179805c61f361bad942daaca22",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=1003&appendix=Appendix%20C%20to%20Part%201003"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/hmda/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/hmda/pack/thresholds.yaml",
+      "rights": "unknown",
+      "sha256": "28bc80459e8b5781241bb49d2b1b72de4ee3c4fc7e40bdeb4d612a90d8e47fac",
+      "source": {
+        "citation": "HMDA pack thresholds (12 CFR 1003.3(c), 1003.4(a))",
+        "id": "pack-hmda-thresholds",
+        "local_path": "compliance_mcp/hmda/pack/thresholds.yaml",
+        "sha256": "28bc80459e8b5781241bb49d2b1b72de4ee3c4fc7e40bdeb4d612a90d8e47fac",
+        "type": "regulatory"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/hmda/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/hmda/pack/lar_items.yaml",
+      "rights": "unknown",
+      "sha256": "2642e37f42c5d116ea95d27e4e49e3092d417eac7403034d570ddc23b5eb2f51",
+      "source": {
+        "citation": "HMDA pack LAR item table (12 CFR 1003.4(a))",
+        "id": "pack-hmda-lar-items",
+        "local_path": "compliance_mcp/hmda/pack/lar_items.yaml",
+        "sha256": "2642e37f42c5d116ea95d27e4e49e3092d417eac7403034d570ddc23b5eb2f51",
+        "type": "regulatory"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/hmda/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/hmda/pack/appendix_b.yaml",
+      "rights": "unknown",
+      "sha256": "7b496104709aafe6d9ff1dfe24fa939bb615f9d756fa09e5318f2b01bc6bf7f1",
+      "source": {
+        "citation": "HMDA pack Appendix B categories (12 CFR part 1003)",
+        "id": "pack-hmda-appendix-b",
+        "local_path": "compliance_mcp/hmda/pack/appendix_b.yaml",
+        "sha256": "7b496104709aafe6d9ff1dfe24fa939bb615f9d756fa09e5318f2b01bc6bf7f1",
+        "type": "regulatory"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/hmda/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/hmda/pack/sources/12-cfr-1003-supplement-i.xml",
+      "rights": "unknown",
+      "sha256": "c19f12c0a50155397529d08bf29185a7e49da018b2a0605d24e4a95510537c28",
+      "source": {
+        "citation": "Supplement I to 12 CFR part 1003",
+        "id": "ecfr-12-cfr-1003-supplement-i-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/hmda/pack/sources/12-cfr-1003-supplement-i.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "c19f12c0a50155397529d08bf29185a7e49da018b2a0605d24e4a95510537c28",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1003&appendix=Supplement%20I%20to%20Part%201003"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/hpml/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-07",
+      "path": "compliance_mcp/hpml/pack/sources/12-cfr-1026-35.xml",
+      "rights": "unknown",
+      "sha256": "aff13c044dacce6294921ab4c80d1383a3a7471ebde23d55086ce7856e88b0f2",
+      "source": {
+        "citation": "12 CFR 1026.35",
+        "id": "ecfr-12-cfr-1026-35-2026-10-07",
+        "issue_date": "2026-10-07",
+        "local_path": "compliance_mcp/hpml/pack/sources/12-cfr-1026-35.xml",
+        "retrieved_date": "2026-10-08",
+        "sha256": "aff13c044dacce6294921ab4c80d1383a3a7471ebde23d55086ce7856e88b0f2",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=1026&section=1026.35"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/hpml/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-07",
+      "path": "compliance_mcp/hpml/pack/sources/fhfa-2026-cll-release.html",
+      "rights": "unknown",
+      "sha256": "7114490b083c3f9609f24b37081bc55f8a1398c8dfb623fb8879f00c8a16af7f",
+      "source": {
+        "citation": "FHFA announces conforming loan limit values for 2026",
+        "id": "fhfa-2026-cll-release",
+        "issue_date": "2025-11-25",
+        "local_path": "compliance_mcp/hpml/pack/sources/fhfa-2026-cll-release.html",
+        "retrieved_date": "2026-10-08",
+        "sha256": "7114490b083c3f9609f24b37081bc55f8a1398c8dfb623fb8879f00c8a16af7f",
+        "type": "regulatory",
+        "url": "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-values-for-2026"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/hpml/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-07",
+      "path": "compliance_mcp/hpml/pack/thresholds.yaml",
+      "rights": "unknown",
+      "sha256": "47f3b4ef1171fd84b2391f7b6dacca3c9e2a8ad1f9c0c369b571b1020897c9b4",
+      "source": {
+        "citation": "HPML pack threshold window and spread schedule",
+        "id": "pack-hpml-thresholds",
+        "local_path": "compliance_mcp/hpml/pack/thresholds.yaml",
+        "sha256": "47f3b4ef1171fd84b2391f7b6dacca3c9e2a8ad1f9c0c369b571b1020897c9b4",
+        "type": "institution_policy"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/hpml/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-07",
+      "path": "compliance_mcp/hpml/pack/conforming_limits.yaml",
+      "rights": "unknown",
+      "sha256": "4eafdf563b38912ca8bf4d2356d63f25fcaf9d32ea7a7fe716da764fe635316e",
+      "source": {
+        "citation": "HPML pack conforming-limit baselines",
+        "id": "pack-hpml-conforming-limits",
+        "local_path": "compliance_mcp/hpml/pack/conforming_limits.yaml",
+        "sha256": "4eafdf563b38912ca8bf4d2356d63f25fcaf9d32ea7a7fe716da764fe635316e",
+        "type": "reference_data"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/hpml/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-07",
+      "path": "compliance_mcp/hpml/pack/appraisal_exemption_amounts.yaml",
+      "rights": "unknown",
+      "sha256": "ad2dff0ec6b16d06e22f9215b5b2f507b30e87624de5e6d4d4818a06ab6981af",
+      "source": {
+        "citation": "HPML pack small credit amount thresholds by year",
+        "id": "pack-hpml-appraisal-exemption-amounts",
+        "local_path": "compliance_mcp/hpml/pack/appraisal_exemption_amounts.yaml",
+        "sha256": "ad2dff0ec6b16d06e22f9215b5b2f507b30e87624de5e6d4d4818a06ab6981af",
+        "type": "reference_data"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/hpml/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-07",
+      "path": "compliance_mcp/hpml/pack/sources/12-cfr-1026-supplement-i.xml",
+      "rights": "unknown",
+      "sha256": "1cb0c0e53e1d2d5b3a77f9b4f9c06e6a864ffbf1829b050e88f612148fa8d748",
+      "source": {
+        "citation": "Supplement I to 12 CFR part 1026",
+        "id": "ecfr-12-cfr-1026-supplement-i-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/hpml/pack/sources/12-cfr-1026-supplement-i.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "1cb0c0e53e1d2d5b3a77f9b4f9c06e6a864ffbf1829b050e88f612148fa8d748",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1026&appendix=Supplement%20I%20to%20Part%201026"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/hpml/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-07",
+      "path": "compliance_mcp/hpml/pack/sources/12-cfr-1026-2.xml",
+      "rights": "unknown",
+      "sha256": "1c945d2eb7e2d7a9306a39a3aee99e639714d0be3ae91ac22090988ea0581b7e",
+      "source": {
+        "citation": "12 CFR 1026.2",
+        "id": "ecfr-12-cfr-1026-2-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/hpml/pack/sources/12-cfr-1026-2.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "1c945d2eb7e2d7a9306a39a3aee99e639714d0be3ae91ac22090988ea0581b7e",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1026&section=1026.2"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/hvcre/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/hvcre/pack/sources/12-cfr-628-2.xml",
+      "rights": "unknown",
+      "sha256": "1c4edaa62bdd73ced66c9ff7abe0cce55e396c6270cd76a0e91fceea7076c156",
+      "source": {
+        "citation": "12 CFR 628.2",
+        "excerpt": {
+          "end": "Home country means",
+          "start": "High volatility commercial real estate (HVCRE) exposure means"
+        },
+        "id": "ecfr-12-cfr-628-2-2026-10-07",
+        "issue_date": "2026-10-07",
+        "local_path": "compliance_mcp/hvcre/pack/sources/12-cfr-628-2.xml",
+        "retrieved_date": "2026-10-09",
+        "sha256": "1c4edaa62bdd73ced66c9ff7abe0cce55e396c6270cd76a0e91fceea7076c156",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=628&section=628.2"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/hvcre/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/hvcre/pack/thresholds.yaml",
+      "rights": "unknown",
+      "sha256": "1c3080159c34e67855173227e34fcfdedd0fca4de532b938dd13d17af4c36a65",
+      "source": {
+        "citation": "HVCRE pack numbers of 12 CFR 628.2 paragraphs (2)(i)(A), (2)(iv)(B), (2)(v) and (3), and Table A of Appendix A to part 628",
+        "id": "pack-hvcre-thresholds",
+        "local_path": "compliance_mcp/hvcre/pack/thresholds.yaml",
+        "sha256": "1c3080159c34e67855173227e34fcfdedd0fca4de532b938dd13d17af4c36a65",
+        "type": "reference_data"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/hvcre/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/hvcre/pack/policy.yaml",
+      "rights": "unknown",
+      "sha256": "4a87ff2eeb014567a8ec700774d8aeb87b0af493135ecd568aa8df9af0b8ea21",
+      "source": {
+        "citation": "HVCRE pack policy (FCA implementation date)",
+        "id": "pack-hvcre-policy",
+        "local_path": "compliance_mcp/hvcre/pack/policy.yaml",
+        "sha256": "4a87ff2eeb014567a8ec700774d8aeb87b0af493135ecd568aa8df9af0b8ea21",
+        "type": "institution_policy"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/hvcre/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/hvcre/pack/sources/12-cfr-628-appendix-a.xml",
+      "rights": "unknown",
+      "sha256": "ca69f650c850856ed87e0ea709f77b7adf133265186931491df56a221766d3cc",
+      "source": {
+        "citation": "Appendix A to 12 CFR part 628",
+        "id": "ecfr-12-cfr-628-appendix-a-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/hvcre/pack/sources/12-cfr-628-appendix-a.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "ca69f650c850856ed87e0ea709f77b7adf133265186931491df56a221766d3cc",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=628&appendix=Appendix%20A%20to%20Part%20628"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/hvcre/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/hvcre/pack/sources/12-cfr-619-9025.xml",
+      "rights": "unknown",
+      "sha256": "3c982c2ca7b06dd1e3805e267cca7f1b8022eae6c0786a2129fc7721b32015e5",
+      "source": {
+        "citation": "12 CFR 619.9025",
+        "id": "ecfr-12-cfr-619-9025-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/hvcre/pack/sources/12-cfr-619-9025.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "3c982c2ca7b06dd1e3805e267cca7f1b8022eae6c0786a2129fc7721b32015e5",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=619&section=619.9025"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/hvcre/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/hvcre/pack/sources/12-cfr-613-3000.xml",
+      "rights": "unknown",
+      "sha256": "528ae40c1abc4cd266ac605c464009777df3989ec2b70dec15c6b09450696bc5",
+      "source": {
+        "citation": "12 CFR 613.3000",
+        "id": "ecfr-12-cfr-613-3000-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/hvcre/pack/sources/12-cfr-613-3000.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "528ae40c1abc4cd266ac605c464009777df3989ec2b70dec15c6b09450696bc5",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=613&section=613.3000"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/hvcre/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/hvcre/pack/sources/12-cfr-614-4260.xml",
+      "rights": "unknown",
+      "sha256": "f1f253d18f2e08e2f1beb1376559c88c4e8d16040b5d83932f7734b33bdffc79",
+      "source": {
+        "citation": "12 CFR 614.4260",
+        "id": "ecfr-12-cfr-614-4260-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/hvcre/pack/sources/12-cfr-614-4260.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "f1f253d18f2e08e2f1beb1376559c88c4e8d16040b5d83932f7734b33bdffc79",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=614&section=614.4260"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/hvcre/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/hvcre/pack/sources/89-fr-25117.htm",
+      "rights": "unknown",
+      "sha256": "bde7d8dc505b8974b73327eccf92772fd1881073ec2a380fa7b2585f11463d61",
+      "source": {
+        "citation": "89 FR 25117",
+        "id": "fr-89-25117",
+        "issue_date": "2024-04-10",
+        "local_path": "compliance_mcp/hvcre/pack/sources/89-fr-25117.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "bde7d8dc505b8974b73327eccf92772fd1881073ec2a380fa7b2585f11463d61",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2024-04-10/html/2024-07060.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/hvcre/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/hvcre/pack/sources/fca-hvcre-faq.html",
+      "rights": "unknown",
+      "sha256": "10b6059111c7533d8d1a0258768783821e14b7c562503dc6a2c55dfcd5466de7",
+      "source": {
+        "citation": "FCA examination guidance, questions and answers on risk-weighting HVCRE exposures (page updated 2026-03-05)",
+        "id": "fca-hvcre-faq",
+        "issue_date": "2026-03-05",
+        "local_path": "compliance_mcp/hvcre/pack/sources/fca-hvcre-faq.html",
+        "retrieved_date": "2026-12-12",
+        "sha256": "10b6059111c7533d8d1a0258768783821e14b7c562503dc6a2c55dfcd5466de7",
+        "type": "institution_policy",
+        "url": "https://www.fca.gov/bank-oversight/guidance-faqs/risk-weighting-hvcre-exposures"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/llim/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/llim/pack/sources/12-cfr-614-4350.xml",
+      "rights": "unknown",
+      "sha256": "3f2422a3edc08e6c5b1e5222e504b1a859a95e9b841704499b231329b836fd6d",
+      "source": {
+        "citation": "12 CFR 614.4350",
+        "id": "ecfr-12-cfr-614-4350-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/llim/pack/sources/12-cfr-614-4350.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "3f2422a3edc08e6c5b1e5222e504b1a859a95e9b841704499b231329b836fd6d",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4350"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/llim/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/llim/pack/sources/12-cfr-614-4351.xml",
+      "rights": "unknown",
+      "sha256": "2f92bc7f1a510796f197bbb2053755eb37dc0102f787e23179ed4889f6b923e8",
+      "source": {
+        "citation": "12 CFR 614.4351",
+        "id": "ecfr-12-cfr-614-4351-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/llim/pack/sources/12-cfr-614-4351.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "2f92bc7f1a510796f197bbb2053755eb37dc0102f787e23179ed4889f6b923e8",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4351"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/llim/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/llim/pack/sources/12-cfr-614-4353.xml",
+      "rights": "unknown",
+      "sha256": "2173970b78d9d71848cd91caa12f106113d0de2d89af3012f2668078617ed4b6",
+      "source": {
+        "citation": "12 CFR 614.4353",
+        "id": "ecfr-12-cfr-614-4353-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/llim/pack/sources/12-cfr-614-4353.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "2173970b78d9d71848cd91caa12f106113d0de2d89af3012f2668078617ed4b6",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4353"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/llim/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/llim/pack/sources/12-cfr-614-4358.xml",
+      "rights": "unknown",
+      "sha256": "f41231797805aa0051b062c8c12c46626034e434a31be28c2486b75a4cb9baba",
+      "source": {
+        "citation": "12 CFR 614.4358",
+        "id": "ecfr-12-cfr-614-4358-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/llim/pack/sources/12-cfr-614-4358.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "f41231797805aa0051b062c8c12c46626034e434a31be28c2486b75a4cb9baba",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4358"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/llim/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/llim/pack/sources/12-cfr-614-4359.xml",
+      "rights": "unknown",
+      "sha256": "2be4c8aed10dfda5cf188cde086655ac14531d97c394ce217eb8273eb9da433d",
+      "source": {
+        "citation": "12 CFR 614.4359",
+        "id": "ecfr-12-cfr-614-4359-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/llim/pack/sources/12-cfr-614-4359.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "2be4c8aed10dfda5cf188cde086655ac14531d97c394ce217eb8273eb9da433d",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4359"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/llim/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/llim/pack/sources/12-cfr-614-4360.xml",
+      "rights": "unknown",
+      "sha256": "68bc158918e5f3c119808fab973c54eeb14c52fef35b25ff9fb61b0565619cc3",
+      "source": {
+        "citation": "12 CFR 614.4360",
+        "id": "ecfr-12-cfr-614-4360-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/llim/pack/sources/12-cfr-614-4360.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "68bc158918e5f3c119808fab973c54eeb14c52fef35b25ff9fb61b0565619cc3",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4360"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/llim/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/llim/pack/sources/12-cfr-614-4361.xml",
+      "rights": "unknown",
+      "sha256": "94cf898f982b9f29adf713a829268ced3e83c46c26b204d322901ee51647617c",
+      "source": {
+        "citation": "12 CFR 614.4361",
+        "id": "ecfr-12-cfr-614-4361-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/llim/pack/sources/12-cfr-614-4361.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "94cf898f982b9f29adf713a829268ced3e83c46c26b204d322901ee51647617c",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=614&section=614.4361"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/llim/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/llim/pack/sources/12-cfr-614-4362.xml",
+      "rights": "unknown",
+      "sha256": "ef373ecdd2d22954697847f471e488919017ca9cd5f8dcb8d7b7dd8d90096222",
+      "source": {
+        "citation": "12 CFR 614.4362",
+        "id": "ecfr-12-cfr-614-4362-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/llim/pack/sources/12-cfr-614-4362.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "ef373ecdd2d22954697847f471e488919017ca9cd5f8dcb8d7b7dd8d90096222",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=614&section=614.4362"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/llim/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/llim/pack/sources/12-cfr-614-4345.xml",
+      "rights": "unknown",
+      "sha256": "259ddca4245e786e8d5b0814c7588129e680aa3cec3eafe2daa55bc7e09a864e",
+      "source": {
+        "citation": "12 CFR 614.4345",
+        "id": "ecfr-12-cfr-614-4345-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/llim/pack/sources/12-cfr-614-4345.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "259ddca4245e786e8d5b0814c7588129e680aa3cec3eafe2daa55bc7e09a864e",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=614&section=614.4345"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/llim/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/llim/pack/sources/fr-2012-16318.htm",
+      "rights": "unknown",
+      "sha256": "5efd9dc40e59ec59c554bca17ea086b0d683a6a75a7c266e22cc25953ef03b09",
+      "source": {
+        "citation": "77 FR 39387 (2012-07-03), notice of the effective date of the final rule 76 FR 29992",
+        "id": "fr-77-39387",
+        "issue_date": "2012-07-03",
+        "local_path": "compliance_mcp/llim/pack/sources/fr-2012-16318.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "5efd9dc40e59ec59c554bca17ea086b0d683a6a75a7c266e22cc25953ef03b09",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2012-07-03/html/2012-16318.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/llim/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/llim/pack/sources/fr-2011-12771.htm",
+      "rights": "unknown",
+      "sha256": "a0b8359aeac45292ad498af1e9b8720aadb54062dc7bec9a0e779d60ac691a25",
+      "source": {
+        "citation": "76 FR 29992 (2011-05-24), final rule, lending and leasing limits and risk management",
+        "id": "fr-76-29992",
+        "issue_date": "2011-05-24",
+        "local_path": "compliance_mcp/llim/pack/sources/fr-2011-12771.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "a0b8359aeac45292ad498af1e9b8720aadb54062dc7bec9a0e779d60ac691a25",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2011-05-24/html/2011-12771.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/llim/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/llim/pack/sources/fr-2010-20367.htm",
+      "rights": "unknown",
+      "sha256": "ce3a85dce4f9fb546983f4b1c2100b2dd0465fc10bcbb215bd9a24136d8b85bb",
+      "source": {
+        "citation": "75 FR 50936 (2010-08-18), proposed rule, lending and leasing limits and risk management",
+        "id": "fr-75-50936",
+        "issue_date": "2010-08-18",
+        "local_path": "compliance_mcp/llim/pack/sources/fr-2010-20367.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "ce3a85dce4f9fb546983f4b1c2100b2dd0465fc10bcbb215bd9a24136d8b85bb",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2010-08-18/html/2010-20367.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/llim/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/llim/pack/thresholds.yaml",
+      "rights": "unknown",
+      "sha256": "1399aca0a68f9726af601cc96bf8a9d57369633500a0a2bfc8d2ad6c6cf069df",
+      "source": {
+        "citation": "LLIM pack percentages, periods and effective date (12 CFR 614.4353, 614.4359 and 614.4360, and 77 FR 39387)",
+        "id": "pack-llim-thresholds",
+        "local_path": "compliance_mcp/llim/pack/thresholds.yaml",
+        "sha256": "1399aca0a68f9726af601cc96bf8a9d57369633500a0a2bfc8d2ad6c6cf069df",
+        "type": "reference_data"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/mla/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/mla/pack/sources/32-cfr-232-1.xml",
+      "rights": "unknown",
+      "sha256": "9095fedf49d988a5bb62571e2a783da4381d36b2f5d26d7016ef42e84744d175",
+      "source": {
+        "citation": "32 CFR 232.1",
+        "id": "ecfr-32-cfr-232-1-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/mla/pack/sources/32-cfr-232-1.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "9095fedf49d988a5bb62571e2a783da4381d36b2f5d26d7016ef42e84744d175",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-32.xml?part=232&section=232.1"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/mla/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/mla/pack/sources/32-cfr-232-2.xml",
+      "rights": "unknown",
+      "sha256": "57a252f1b524d33ffbfbf94e038e6a16a1f2d9ef280d117eccfa57023ff45238",
+      "source": {
+        "citation": "32 CFR 232.2",
+        "id": "ecfr-32-cfr-232-2-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/mla/pack/sources/32-cfr-232-2.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "57a252f1b524d33ffbfbf94e038e6a16a1f2d9ef280d117eccfa57023ff45238",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-32.xml?part=232&section=232.2"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/mla/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/mla/pack/sources/32-cfr-232-3.xml",
+      "rights": "unknown",
+      "sha256": "697f6cf8aad8a4d44c0f84793458a6f24f1c7c11ce06f970f8fc1715f3ce71d5",
+      "source": {
+        "citation": "32 CFR 232.3",
+        "id": "ecfr-32-cfr-232-3-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/mla/pack/sources/32-cfr-232-3.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "697f6cf8aad8a4d44c0f84793458a6f24f1c7c11ce06f970f8fc1715f3ce71d5",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-32.xml?part=232&section=232.3"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/mla/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/mla/pack/sources/32-cfr-232-4.xml",
+      "rights": "unknown",
+      "sha256": "ee979d32d3b4c05587bf0f792e8bb106266d24fdeea4a6e7067297267b612696",
+      "source": {
+        "citation": "32 CFR 232.4",
+        "id": "ecfr-32-cfr-232-4-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/mla/pack/sources/32-cfr-232-4.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "ee979d32d3b4c05587bf0f792e8bb106266d24fdeea4a6e7067297267b612696",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-32.xml?part=232&section=232.4"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/mla/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/mla/pack/sources/32-cfr-232-5.xml",
+      "rights": "unknown",
+      "sha256": "face90c2c5ecb5b464e59c4730f90b5fa9ee7e2583ddb41729253f55c2c3341f",
+      "source": {
+        "citation": "32 CFR 232.5",
+        "id": "ecfr-32-cfr-232-5-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/mla/pack/sources/32-cfr-232-5.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "face90c2c5ecb5b464e59c4730f90b5fa9ee7e2583ddb41729253f55c2c3341f",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-32.xml?part=232&section=232.5"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/mla/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/mla/pack/sources/32-cfr-232-6.xml",
+      "rights": "unknown",
+      "sha256": "981af9d36a747b62b33090f0376a087e32ebba95a434414a2e40d99ec54ba2c1",
+      "source": {
+        "citation": "32 CFR 232.6",
+        "id": "ecfr-32-cfr-232-6-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/mla/pack/sources/32-cfr-232-6.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "981af9d36a747b62b33090f0376a087e32ebba95a434414a2e40d99ec54ba2c1",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-32.xml?part=232&section=232.6"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/mla/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/mla/pack/sources/32-cfr-232-7.xml",
+      "rights": "unknown",
+      "sha256": "e88c2050ffb22f9d85945874c0c899d5a52c2bc44abbd742038e12f328daa16e",
+      "source": {
+        "citation": "32 CFR 232.7",
+        "id": "ecfr-32-cfr-232-7-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/mla/pack/sources/32-cfr-232-7.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "e88c2050ffb22f9d85945874c0c899d5a52c2bc44abbd742038e12f328daa16e",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-32.xml?part=232&section=232.7"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/mla/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/mla/pack/sources/32-cfr-232-8.xml",
+      "rights": "unknown",
+      "sha256": "5da1e6b0132c0ac7bb2236a065e3aad64a52a79375c66465999804dc296331b6",
+      "source": {
+        "citation": "32 CFR 232.8",
+        "id": "ecfr-32-cfr-232-8-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/mla/pack/sources/32-cfr-232-8.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "5da1e6b0132c0ac7bb2236a065e3aad64a52a79375c66465999804dc296331b6",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-32.xml?part=232&section=232.8"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/mla/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/mla/pack/sources/10-usc-987.htm",
+      "rights": "unknown",
+      "sha256": "3002a24732c9549782462aceccd9a2631a7d99c591d5592bce9c106751d8720d",
+      "source": {
+        "citation": "10 U.S.C. 987",
+        "id": "usc-10-987-2024",
+        "issue_date": "2024 edition of the United States Code",
+        "local_path": "compliance_mcp/mla/pack/sources/10-usc-987.htm",
+        "retrieved_date": "2026-12-09",
+        "sha256": "3002a24732c9549782462aceccd9a2631a7d99c591d5592bce9c106751d8720d",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title10/html/USCODE-2024-title10-subtitleA-partII-chap49-sec987.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/mla/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/mla/pack/sources/32-cfr-232-12.xml",
+      "rights": "unknown",
+      "sha256": "54fbd04454b83c551d1b8bff6af5b1e76d5a827f035804b30c4f30d6a2ea6263",
+      "source": {
+        "citation": "32 CFR 232.12",
+        "id": "ecfr-32-cfr-232-12-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/mla/pack/sources/32-cfr-232-12.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "54fbd04454b83c551d1b8bff6af5b1e76d5a827f035804b30c4f30d6a2ea6263",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-32.xml?part=232&section=232.12"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/mla/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/mla/pack/sources/32-cfr-232-13.xml",
+      "rights": "unknown",
+      "sha256": "ceec1b75165e7500639cd927794e7e4ccf7dc9a9a878be22febf199cdc2219f4",
+      "source": {
+        "citation": "32 CFR 232.13",
+        "id": "ecfr-32-cfr-232-13-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/mla/pack/sources/32-cfr-232-13.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "ceec1b75165e7500639cd927794e7e4ccf7dc9a9a878be22febf199cdc2219f4",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-32.xml?part=232&section=232.13"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/mla/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/mla/pack/sources/81-fr-58840.htm",
+      "rights": "unknown",
+      "sha256": "da2a6e323a79eb5c791656068bbca67a35175f40eef35d858447857f7d0fa492",
+      "source": {
+        "citation": "81 FR 58840",
+        "id": "fr-81-58840",
+        "issue_date": "2016-08-26",
+        "local_path": "compliance_mcp/mla/pack/sources/81-fr-58840.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "da2a6e323a79eb5c791656068bbca67a35175f40eef35d858447857f7d0fa492",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2016-08-26/html/2016-20486.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/mla/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/mla/pack/sources/82-fr-58739.htm",
+      "rights": "unknown",
+      "sha256": "c1d8a02351eeca137f1dadae30f5c9ba55745adc988c754e0a8903ca937b7dc7",
+      "source": {
+        "citation": "82 FR 58739",
+        "id": "fr-82-58739",
+        "issue_date": "2017-12-14",
+        "local_path": "compliance_mcp/mla/pack/sources/82-fr-58739.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "c1d8a02351eeca137f1dadae30f5c9ba55745adc988c754e0a8903ca937b7dc7",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2017-12-14/html/2017-26974.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/mla/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/mla/pack/sources/85-fr-11842.htm",
+      "rights": "unknown",
+      "sha256": "c6b96bc7de1b341c4da1d5528bf55bf9446f1e163ad5b7824ef70bec255ac11e",
+      "source": {
+        "citation": "85 FR 11842",
+        "id": "fr-85-11842",
+        "issue_date": "2020-02-28",
+        "local_path": "compliance_mcp/mla/pack/sources/85-fr-11842.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "c6b96bc7de1b341c4da1d5528bf55bf9446f1e163ad5b7824ef70bec255ac11e",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2020-02-28/html/2020-04041.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/respa/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/respa/pack/sources/12-cfr-1024-2.xml",
+      "rights": "unknown",
+      "sha256": "9c41c1d1f4a22afef7e3ec33486fa1b53eeb09240f07ef6490311feb68469a82",
+      "source": {
+        "citation": "12 CFR 1024.2",
+        "id": "ecfr-12-cfr-1024-2-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/respa/pack/sources/12-cfr-1024-2.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "9c41c1d1f4a22afef7e3ec33486fa1b53eeb09240f07ef6490311feb68469a82",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=1024&section=1024.2"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/respa/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/respa/pack/sources/12-cfr-1024-5.xml",
+      "rights": "unknown",
+      "sha256": "b8df0d70d48bbdf8c9f5fb93fe5fc8dfe6ae60b193c75746def220a9edc76776",
+      "source": {
+        "citation": "12 CFR 1024.5",
+        "id": "ecfr-12-cfr-1024-5-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/respa/pack/sources/12-cfr-1024-5.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "b8df0d70d48bbdf8c9f5fb93fe5fc8dfe6ae60b193c75746def220a9edc76776",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=1024&section=1024.5"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/respa/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/respa/pack/sources/12-cfr-1024-14.xml",
+      "rights": "unknown",
+      "sha256": "e7eea597f15b1b36d85aea0db1e10dfa252fa9c990ba13f61f3b0b29684add62",
+      "source": {
+        "citation": "12 CFR 1024.14",
+        "id": "ecfr-12-cfr-1024-14-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/respa/pack/sources/12-cfr-1024-14.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "e7eea597f15b1b36d85aea0db1e10dfa252fa9c990ba13f61f3b0b29684add62",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=1024&section=1024.14"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/respa/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/respa/pack/sources/12-cfr-1024-15.xml",
+      "rights": "unknown",
+      "sha256": "992ccfa3639e0c5d049bb71291ae67ae21a4ab9a7e0255e0a4678c3f0c365d99",
+      "source": {
+        "citation": "12 CFR 1024.15",
+        "id": "ecfr-12-cfr-1024-15-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/respa/pack/sources/12-cfr-1024-15.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "992ccfa3639e0c5d049bb71291ae67ae21a4ab9a7e0255e0a4678c3f0c365d99",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=1024&section=1024.15"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/respa/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/respa/pack/sources/12-cfr-1024-17.xml",
+      "rights": "unknown",
+      "sha256": "dea6c301a9f59bd86319decad1998036d7622450ed87372aee4695790f86ecc3",
+      "source": {
+        "citation": "12 CFR 1024.17",
+        "id": "ecfr-12-cfr-1024-17-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/respa/pack/sources/12-cfr-1024-17.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "dea6c301a9f59bd86319decad1998036d7622450ed87372aee4695790f86ecc3",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=1024&section=1024.17"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/respa/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/respa/pack/sources/12-cfr-1024-20.xml",
+      "rights": "unknown",
+      "sha256": "4bebf4364b8ada2a3f7e5ce9f9a500cc4b7937adabcd719fbcac33cd6edaf299",
+      "source": {
+        "citation": "12 CFR 1024.20",
+        "id": "ecfr-12-cfr-1024-20-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/respa/pack/sources/12-cfr-1024-20.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "4bebf4364b8ada2a3f7e5ce9f9a500cc4b7937adabcd719fbcac33cd6edaf299",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=1024&section=1024.20"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/respa/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/respa/pack/sources/12-cfr-1024-3.xml",
+      "rights": "unknown",
+      "sha256": "6f52b1f94feb0cc41622937b93424b46bb1f2d727350a4271c9ffda4e740f6b5",
+      "source": {
+        "citation": "12 CFR 1024.3",
+        "id": "ecfr-12-cfr-1024-3-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/respa/pack/sources/12-cfr-1024-3.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "6f52b1f94feb0cc41622937b93424b46bb1f2d727350a4271c9ffda4e740f6b5",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1024&section=1024.3"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/respa/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/respa/pack/sources/12-cfr-1026-3.xml",
+      "rights": "unknown",
+      "sha256": "0f84dc75bf434b13716984b51b2bc879d56d7f940f7db1a024d62f6089bb6c80",
+      "source": {
+        "citation": "12 CFR 1026.3",
+        "id": "ecfr-12-cfr-1026-3-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/respa/pack/sources/12-cfr-1026-3.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "0f84dc75bf434b13716984b51b2bc879d56d7f940f7db1a024d62f6089bb6c80",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1026&section=1026.3"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/respa/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/respa/pack/sources/12-cfr-1026-40.xml",
+      "rights": "unknown",
+      "sha256": "bf10a8d537fb6f2f288bc51c6e1ebe35b1db6720bcc547034e35d236bd8c6a43",
+      "source": {
+        "citation": "12 CFR 1026.40",
+        "id": "ecfr-12-cfr-1026-40-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/respa/pack/sources/12-cfr-1026-40.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "bf10a8d537fb6f2f288bc51c6e1ebe35b1db6720bcc547034e35d236bd8c6a43",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1026&section=1026.40"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/respa/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/respa/pack/sources/12-cfr-1026-2.xml",
+      "rights": "unknown",
+      "sha256": "1c945d2eb7e2d7a9306a39a3aee99e639714d0be3ae91ac22090988ea0581b7e",
+      "source": {
+        "citation": "12 CFR 1026.2",
+        "id": "ecfr-12-cfr-1026-2-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/respa/pack/sources/12-cfr-1026-2.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "1c945d2eb7e2d7a9306a39a3aee99e639714d0be3ae91ac22090988ea0581b7e",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1026&section=1026.2"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/respa/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/respa/pack/sources/12-cfr-1026-20.xml",
+      "rights": "unknown",
+      "sha256": "eb0fc8999fd482c552560cd3bc9719066e4d23460d80560c94f0953f2327e3a8",
+      "source": {
+        "citation": "12 CFR 1026.20",
+        "id": "ecfr-12-cfr-1026-20-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/respa/pack/sources/12-cfr-1026-20.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "eb0fc8999fd482c552560cd3bc9719066e4d23460d80560c94f0953f2327e3a8",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1026&section=1026.20"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/respa/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/respa/pack/sources/12-usc-2607.htm",
+      "rights": "unknown",
+      "sha256": "117c1b494eaa6d440bc001b5de797dc52e742ffd805207ffbc89f1c73260fd39",
+      "source": {
+        "citation": "12 U.S.C. 2607",
+        "id": "usc-12-2607",
+        "issue_date": "",
+        "local_path": "compliance_mcp/respa/pack/sources/12-usc-2607.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "117c1b494eaa6d440bc001b5de797dc52e742ffd805207ffbc89f1c73260fd39",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title12/html/USCODE-2024-title12-chap27-sec2607.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/respa/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/respa/pack/sources/12-usc-2604.htm",
+      "rights": "unknown",
+      "sha256": "4b48d888cb586566c4bd9d50e7fadc80895e8ac6bf8703b0fa053c8914eaba36",
+      "source": {
+        "citation": "12 U.S.C. 2604",
+        "id": "usc-12-2604",
+        "issue_date": "",
+        "local_path": "compliance_mcp/respa/pack/sources/12-usc-2604.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "4b48d888cb586566c4bd9d50e7fadc80895e8ac6bf8703b0fa053c8914eaba36",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title12/html/USCODE-2024-title12-chap27-sec2604.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/respa/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/respa/pack/sources/12-usc-2609.htm",
+      "rights": "unknown",
+      "sha256": "37345ad558e60d315f661ab7d7cf3b0050e143400a465a1df8b3e9922f9446b0",
+      "source": {
+        "citation": "12 U.S.C. 2609",
+        "id": "usc-12-2609",
+        "issue_date": "",
+        "local_path": "compliance_mcp/respa/pack/sources/12-usc-2609.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "37345ad558e60d315f661ab7d7cf3b0050e143400a465a1df8b3e9922f9446b0",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title12/html/USCODE-2024-title12-chap27-sec2609.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/respa/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/respa/pack/sources/fr-2013-28210.htm",
+      "rights": "unknown",
+      "sha256": "39313405a998c02f9a279ad07e48e4c332e008c16a9af786e46d442bbd7fd1d2",
+      "source": {
+        "citation": "78 FR 79730 (2013-12-31), final rule, integrated mortgage disclosures",
+        "id": "fr-78-79730",
+        "issue_date": "2013-12-31",
+        "local_path": "compliance_mcp/respa/pack/sources/fr-2013-28210.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "39313405a998c02f9a279ad07e48e4c332e008c16a9af786e46d442bbd7fd1d2",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2013-12-31/html/2013-28210.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/respa/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/respa/pack/sources/fr-94-3035.htm",
+      "rights": "unknown",
+      "sha256": "bc90e3a8eaac1e3e8a32b27c1f4447807f5f3c6e60969e51f3941cbf9a122aa0",
+      "source": {
+        "citation": "59 FR 6506 (1994-02-10), final rule, Regulation X, refinancings and subordinate liens",
+        "id": "fr-59-6506",
+        "issue_date": "1994-02-10",
+        "local_path": "compliance_mcp/respa/pack/sources/fr-94-3035.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "bc90e3a8eaac1e3e8a32b27c1f4447807f5f3c6e60969e51f3941cbf9a122aa0",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/FR-1994-02-10/html/94-3035.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/terr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/terr/pack/sources/12-cfr-614-4070.xml",
+      "rights": "unknown",
+      "sha256": "18de26a52638015223ac8a49bfd613dc4fccc36532f8214a5930195dcae8292e",
+      "source": {
+        "citation": "12 CFR 614.4070",
+        "id": "ecfr-12-cfr-614-4070-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/terr/pack/sources/12-cfr-614-4070.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "18de26a52638015223ac8a49bfd613dc4fccc36532f8214a5930195dcae8292e",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4070"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/terr/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-09",
+      "path": "compliance_mcp/terr/pack/sources/12-cfr-616-6200.xml",
+      "rights": "unknown",
+      "sha256": "1d3c6bbd6a5d9fdbbaff190cc2ae4ff81521ae9a529f9fcf5aed659c67940680",
+      "source": {
+        "citation": "12 CFR 616.6200",
+        "id": "ecfr-12-cfr-616-6200-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/terr/pack/sources/12-cfr-616-6200.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "1d3c6bbd6a5d9fdbbaff190cc2ae4ff81521ae9a529f9fcf5aed659c67940680",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=616&section=616.6200"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/trid/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-07",
+      "path": "compliance_mcp/trid/pack/sources/12-cfr-1026-19.xml",
+      "rights": "unknown",
+      "sha256": "1ea2722bfcf9006857f8e7ae37121b1f8215064cc634f8be37f9b500b1dcf081",
+      "source": {
+        "citation": "12 CFR 1026.19",
+        "excerpt": {
+          "end": "(g) Special information booklet",
+          "start": "(e) Mortgage loans"
+        },
+        "id": "ecfr-12-cfr-1026-19-2026-10-07",
+        "issue_date": "2026-10-07",
+        "local_path": "compliance_mcp/trid/pack/sources/12-cfr-1026-19.xml",
+        "retrieved_date": "2026-10-08",
+        "sha256": "1ea2722bfcf9006857f8e7ae37121b1f8215064cc634f8be37f9b500b1dcf081",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=1026&section=1026.19"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/trid/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-07",
+      "path": "compliance_mcp/trid/pack/sources/12-cfr-1026-2.xml",
+      "rights": "unknown",
+      "sha256": "1c945d2eb7e2d7a9306a39a3aee99e639714d0be3ae91ac22090988ea0581b7e",
+      "source": {
+        "citation": "12 CFR 1026.2",
+        "excerpt": {
+          "end": "(7) Card issuer",
+          "start": "(6) Business day means"
+        },
+        "id": "ecfr-12-cfr-1026-2-2026-10-07",
+        "issue_date": "2026-10-07",
+        "local_path": "compliance_mcp/trid/pack/sources/12-cfr-1026-2.xml",
+        "retrieved_date": "2026-10-08",
+        "sha256": "1c945d2eb7e2d7a9306a39a3aee99e639714d0be3ae91ac22090988ea0581b7e",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=1026&section=1026.2"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/trid/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-07",
+      "path": "compliance_mcp/trid/pack/thresholds.yaml",
+      "rights": "unknown",
+      "sha256": "463da2bb5859d4055c3b1a7fee4be2374d6d9730756e843427af30af1dbf25f3",
+      "source": {
+        "citation": "TRID pack timing and tolerance schedule (defaults for creditor open days)",
+        "id": "pack-trid-thresholds",
+        "local_path": "compliance_mcp/trid/pack/thresholds.yaml",
+        "sha256": "463da2bb5859d4055c3b1a7fee4be2374d6d9730756e843427af30af1dbf25f3",
+        "type": "institution_policy"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/trid/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-07",
+      "path": "compliance_mcp/trid/pack/calendar.yaml",
+      "rights": "unknown",
+      "sha256": "c6815f5b33e31c727215a6bdae6346b4cf05c7d1e7bbedba188b60420b3f0c1c",
+      "source": {
+        "citation": "TRID pack federal holiday calendar rules (interpretation flagged for review)",
+        "id": "pack-trid-calendar",
+        "local_path": "compliance_mcp/trid/pack/calendar.yaml",
+        "sha256": "c6815f5b33e31c727215a6bdae6346b4cf05c7d1e7bbedba188b60420b3f0c1c",
+        "type": "institution_policy"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/trid/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-07",
+      "path": "compliance_mcp/trid/pack/sources/12-cfr-1026-3.xml",
+      "rights": "unknown",
+      "sha256": "0f84dc75bf434b13716984b51b2bc879d56d7f940f7db1a024d62f6089bb6c80",
+      "source": {
+        "citation": "12 CFR 1026.3",
+        "id": "ecfr-12-cfr-1026-3-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/trid/pack/sources/12-cfr-1026-3.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "0f84dc75bf434b13716984b51b2bc879d56d7f940f7db1a024d62f6089bb6c80",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1026&section=1026.3"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/trid/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-07",
+      "path": "compliance_mcp/trid/pack/sources/12-cfr-1026-supplement-i.xml",
+      "rights": "unknown",
+      "sha256": "1cb0c0e53e1d2d5b3a77f9b4f9c06e6a864ffbf1829b050e88f612148fa8d748",
+      "source": {
+        "citation": "Supplement I to 12 CFR part 1026",
+        "id": "ecfr-12-cfr-1026-supplement-i-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/trid/pack/sources/12-cfr-1026-supplement-i.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "1cb0c0e53e1d2d5b3a77f9b4f9c06e6a864ffbf1829b050e88f612148fa8d748",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1026&appendix=Supplement%20I%20to%20Part%201026"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/trid/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-07",
+      "path": "compliance_mcp/trid/pack/sources/fr-2017-15764.htm",
+      "rights": "unknown",
+      "sha256": "49e131ca7f16b2c0b85e9220ab0d06b9a5f5058584371085c80e42b701b514a3",
+      "source": {
+        "citation": "82 FR 37656 (2017-08-11), final rule, amendments to the integrated mortgage disclosures",
+        "id": "fr-82-37656",
+        "issue_date": "",
+        "local_path": "compliance_mcp/trid/pack/sources/fr-2017-15764.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "49e131ca7f16b2c0b85e9220ab0d06b9a5f5058584371085c80e42b701b514a3",
+        "type": "regulatory",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2017-08-11/html/2017-15764.htm"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/vmi/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/vmi/pack/sources/12-cfr-1002-13.xml",
+      "rights": "unknown",
+      "sha256": "fea2de33dd19128644db7c22cf168a826e51abfadbad5733b49d641aeb85c80b",
+      "source": {
+        "citation": "12 CFR 1002.13",
+        "id": "ecfr-12-cfr-1002-13-2026-10-07",
+        "issue_date": "2026-10-07",
+        "local_path": "compliance_mcp/vmi/pack/sources/12-cfr-1002-13.xml",
+        "retrieved_date": "2026-10-09",
+        "sha256": "fea2de33dd19128644db7c22cf168a826e51abfadbad5733b49d641aeb85c80b",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=1002&section=1002.13"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/vmi/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/vmi/pack/sources/12-cfr-1002-5.xml",
+      "rights": "unknown",
+      "sha256": "c80af78bb8cd0e4454cafc76a3e97d9808ed18006569a3bad34c4c001a7d6f9e",
+      "source": {
+        "citation": "12 CFR 1002.5",
+        "id": "ecfr-12-cfr-1002-5-2026-10-07",
+        "issue_date": "2026-10-07",
+        "local_path": "compliance_mcp/vmi/pack/sources/12-cfr-1002-5.xml",
+        "retrieved_date": "2026-10-09",
+        "sha256": "c80af78bb8cd0e4454cafc76a3e97d9808ed18006569a3bad34c4c001a7d6f9e",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=1002&section=1002.5"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/vmi/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/vmi/pack/thresholds.yaml",
+      "rights": "unknown",
+      "sha256": "4b13bf034ab14ccfbcc52e28964aeab01a0431ea6210fb6ca725f0c304b62d4d",
+      "source": {
+        "citation": "VMI pack thresholds (12 CFR 1002.13)",
+        "id": "pack-vmi-thresholds",
+        "local_path": "compliance_mcp/vmi/pack/thresholds.yaml",
+        "sha256": "4b13bf034ab14ccfbcc52e28964aeab01a0431ea6210fb6ca725f0c304b62d4d",
+        "type": "institution_policy"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/vmi/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/vmi/pack/sources/12-cfr-1002-supplement-i.xml",
+      "rights": "unknown",
+      "sha256": "dab059c075b7cd9bf42780b37e0d84c2ccd39d89b582a24cd0f704c92ebdb00d",
+      "source": {
+        "citation": "Supplement I to 12 CFR part 1002",
+        "id": "ecfr-12-cfr-1002-supplement-i-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/vmi/pack/sources/12-cfr-1002-supplement-i.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "dab059c075b7cd9bf42780b37e0d84c2ccd39d89b582a24cd0f704c92ebdb00d",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1002&appendix=Supplement%20I%20to%20Part%201002"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/vmi/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/vmi/pack/sources/12-cfr-1002-4.xml",
+      "rights": "unknown",
+      "sha256": "4b928a032518f5ff2953cccf3514cb19b1053b0142c8f639d9a99d02cc4ebecc",
+      "source": {
+        "citation": "12 CFR 1002.4",
+        "id": "ecfr-12-cfr-1002-4-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/vmi/pack/sources/12-cfr-1002-4.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "4b928a032518f5ff2953cccf3514cb19b1053b0142c8f639d9a99d02cc4ebecc",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1002&section=1002.4"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/vmi/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/vmi/pack/sources/12-cfr-1002-15.xml",
+      "rights": "unknown",
+      "sha256": "117c35e16fb0df150cb5bdc07f75af5522a88858a07ad5464f4bf8c030d46483",
+      "source": {
+        "citation": "12 CFR 1002.15",
+        "id": "ecfr-12-cfr-1002-15-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/vmi/pack/sources/12-cfr-1002-15.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "117c35e16fb0df150cb5bdc07f75af5522a88858a07ad5464f4bf8c030d46483",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1002&section=1002.15"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/vmi/pack/manifest.yaml",
+      "pack_effective_date": "2026-10-09",
+      "path": "compliance_mcp/vmi/pack/sources/12-cfr-1002-2.xml",
+      "rights": "unknown",
+      "sha256": "199ede030254d4e57aadd78d83bad96c93eb5a6cf93025efd7a2806d3165fbbe",
+      "source": {
+        "citation": "12 CFR 1002.2",
+        "id": "ecfr-12-cfr-1002-2-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/vmi/pack/sources/12-cfr-1002-2.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "199ede030254d4e57aadd78d83bad96c93eb5a6cf93025efd7a2806d3165fbbe",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1002&section=1002.2"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/ybs/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-07",
+      "path": "compliance_mcp/ybs/pack/sources/12-cfr-614-4165.xml",
+      "rights": "unknown",
+      "sha256": "53113094b7679091d737c22290abb3fcf84ee5523f11ed6ee5525cd4187a0c28",
+      "source": {
+        "citation": "12 CFR 614.4165",
+        "id": "ecfr-12-cfr-614-4165-2026-12-07",
+        "issue_date": "2026-12-07",
+        "local_path": "compliance_mcp/ybs/pack/sources/12-cfr-614-4165.xml",
+        "retrieved_date": "2026-12-09",
+        "sha256": "53113094b7679091d737c22290abb3fcf84ee5523f11ed6ee5525cd4187a0c28",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4165"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/ybs/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-07",
+      "path": "compliance_mcp/ybs/pack/entity_policy.yaml",
+      "rights": "unknown",
+      "sha256": "42223518eb1f7824c7d9c9c6ddf293e6bb681480a5d963d81498dca53badaf18",
+      "source": {
+        "citation": "YBS pilot entity attribution and threshold policy v0.1",
+        "id": "institution-ybs-pilot-policy",
+        "local_path": "compliance_mcp/ybs/pack/entity_policy.yaml",
+        "sha256": "42223518eb1f7824c7d9c9c6ddf293e6bb681480a5d963d81498dca53badaf18",
+        "type": "institution_policy"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/ybs/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-07",
+      "path": "compliance_mcp/ybs/pack/thresholds.yaml",
+      "rights": "unknown",
+      "sha256": "11bf0522cebb5431ad1318f5fb58f979c73359ca363fb321a1559bd71c2d22c3",
+      "source": {
+        "citation": "YBS pilot threshold schedule v0.1",
+        "id": "institution-ybs-pilot-thresholds",
+        "local_path": "compliance_mcp/ybs/pack/thresholds.yaml",
+        "sha256": "11bf0522cebb5431ad1318f5fb58f979c73359ca363fb321a1559bd71c2d22c3",
+        "type": "institution_policy"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/ybs/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-07",
+      "path": "compliance_mcp/ybs/pack/sources/fca-ybs-faq.htm",
+      "rights": "unknown",
+      "sha256": "1d0243ad6b12b9254561a2e1e45314bfe04087092aba759607bd654fb2cd5e87",
+      "source": {
+        "citation": "FCA Frequently Asked Questions, Young, beginning, and small farmers and ranchers (PDF dated 2025-08-21)",
+        "id": "fca-ybs-faq",
+        "issue_date": "2026-03-22",
+        "local_path": "compliance_mcp/ybs/pack/sources/fca-ybs-faq.htm",
+        "retrieved_date": "2026-12-12",
+        "sha256": "1d0243ad6b12b9254561a2e1e45314bfe04087092aba759607bd654fb2cd5e87",
+        "type": "institution_policy",
+        "url": "https://www.fca.gov/bank-oversight/guidance-faqs/young-beginning-and-small-farmers-and-ranchers"
+      }
+    },
+    {
+      "issuer": "unknown",
+      "legal_effective_date": "unknown",
+      "manifest": "compliance_mcp/ybs/pack/manifest.yaml",
+      "pack_effective_date": "2026-12-07",
+      "path": "compliance_mcp/ybs/pack/sources/12-cfr-613-3000.xml",
+      "rights": "unknown",
+      "sha256": "528ae40c1abc4cd266ac605c464009777df3989ec2b70dec15c6b09450696bc5",
+      "source": {
+        "citation": "12 CFR 613.3000",
+        "id": "ecfr-12-cfr-613-3000-2026-12-10",
+        "issue_date": "2026-12-10",
+        "local_path": "compliance_mcp/ybs/pack/sources/12-cfr-613-3000.xml",
+        "retrieved_date": "2026-12-12",
+        "sha256": "528ae40c1abc4cd266ac605c464009777df3989ec2b70dec15c6b09450696bc5",
+        "type": "regulatory",
+        "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=613&section=613.3000"
+      }
+    }
+  ],
+  "requests": [
+    {
+      "aliases": [
+        "ecfr-12-cfr-1002-14-2026-12-10"
+      ],
+      "citation": "12 CFR 1002.14",
+      "format": "xml",
+      "issue_date": "unknown",
+      "issuer": "Consumer Financial Protection Bureau",
+      "legal_effective_date": "unknown",
+      "path": "ecfr-1002-14-2026-12-10.xml",
+      "request_id": "reg-b-1002-14",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and third-party and agency-mark rights.",
+      "sha256": "7484ac2c9f258695e3fc03767ef5d9a4409401d2fba8da0943350f614ea1d1e3",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?section=1002.14"
+    },
+    {
+      "aliases": [],
+      "citation": "Official interpretations of 12 CFR 1002.14",
+      "format": "html",
+      "issue_date": "unknown",
+      "issuer": "Consumer Financial Protection Bureau",
+      "legal_effective_date": "unknown",
+      "path": "reg-b-valuation-copies-2026-07-21.html",
+      "request_id": "reg-b-1002-14-interpretations",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and third-party and agency-mark rights.",
+      "sha256": "e996cfc51dbd0fe542c8c82127ceb0e28a3ca27a47460f8876d15b16052b74aa",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1002/2026-07-21/14/"
+    },
+    {
+      "aliases": [],
+      "citation": "12 CFR 617.7100 and 617.7200",
+      "format": "html",
+      "issue_date": "unknown",
+      "issuer": "Farm Credit Administration",
+      "legal_effective_date": "unknown",
+      "path": "govinfo-part-617-2025.html",
+      "request_id": "brr-617-7100-7200",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and third-party and agency-mark rights.",
+      "sha256": "ebe20142d40e7548fcbf328e37f374661cd5976c7fd4fbf4c0aff7229e93fd12",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title12-vol7/xhtml/CFR-2025-title12-vol7-part617.html"
+    },
+    {
+      "aliases": [
+        "ecfr-12-cfr-614-4150-2026-12-10"
+      ],
+      "citation": "12 CFR 614.4150",
+      "format": "xml",
+      "issue_date": "unknown",
+      "issuer": "Farm Credit Administration",
+      "legal_effective_date": "unknown",
+      "path": "ecfr-614-4150-2026-12-10.xml",
+      "request_id": "llim-614-4150",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and third-party and agency-mark rights.",
+      "sha256": "9a2d47a251d923a4fb2e3d322531e8fc1991faeb81648611dfc06682fe19091e",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?section=614.4150"
+    },
+    {
+      "aliases": [
+        "fca-hvcre-implementation-memo-2024-10-16"
+      ],
+      "applicability_note": "Implementation extended to 2026-01-01. Note 1 treats material changes as new exposure. Keep the rule's separate 2025 exclusion date.",
+      "citation": "Extending implementation date of the final rule on high-volatility commercial real estate (HVCRE) exposures",
+      "format": "pdf",
+      "issue_date": "2024-10-16",
+      "issuer": "Farm Credit Administration",
+      "legal_effective_date": "unknown",
+      "path": "fca-hvcre-memorandum-wayback.pdf",
+      "request_id": "hvcre-memo",
+      "retrieval_date": "2026-12-13",
+      "retrieval_url": "https://web.archive.org/web/20260715155925id_/https://ww3.fca.gov/readingrm/infomemo/Lists/InformationMemorandums/Attachments/303/ImplementationDateHVCREFinalRuleInfoMemo.pdf",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and agency-mark rights.",
+      "sha256": "ca038b2165257323e5f60dcc8013ecae42a6897076478d4a970d3c61b0b8c5be",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://ww3.fca.gov/readingrm/infomemo/Lists/InformationMemorandums/Attachments/303/ImplementationDateHVCREFinalRuleInfoMemo.pdf",
+      "verification": "Public archive PDF from the exact FCA URL. Verified the title, date, two pages and operative text. No preexisting direct-download digest was available."
+    },
+    {
+      "aliases": [],
+      "citation": "FCA HVCRE FAQ",
+      "format": "html",
+      "issue_date": "unknown",
+      "issuer": "Farm Credit Administration",
+      "legal_effective_date": "unknown",
+      "path": "fca-hvcre-faq.html",
+      "request_id": "hvcre-faq",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and third-party and agency-mark rights.",
+      "sha256": "48d590710765a54df25c48a582fbcc032b8e950a0d872cdab266972b88a0c4d0",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://www.fca.gov/bank-oversight/guidance-faqs/risk-weighting-hvcre-exposures"
+    },
+    {
+      "aliases": [
+        "fca-bl-040-revision-2023-12-29"
+      ],
+      "applicability_note": "Small-farmer threshold shifts on 2024-01-01. Preserve historical income measure and effective period separately.",
+      "citation": "FCA Bookletter BL-040 revised 2023-12-29",
+      "format": "pdf",
+      "issue_date": "2023-12-29",
+      "issuer": "Farm Credit Administration",
+      "legal_effective_date": "unknown",
+      "path": "fca-ybs-bookletter-wayback.pdf",
+      "request_id": "ybs-bl-040",
+      "retrieval_date": "2026-12-13",
+      "retrieval_url": "https://web.archive.org/web/20250529140755id_/https://ww3.fca.gov/readingrm/Handbook/FCA%20Bookletters/BL-040%20REVISED.pdf",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and agency-mark rights.",
+      "sha256": "9a68c1731d85c208bc9e2bec1f438e3e3336478285f442ec213f61d403a02ced",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://ww3.fca.gov/readingrm/Handbook/FCA%20Bookletters/BL-040%20REVISED.pdf",
+      "verification": "Public archive PDF from the exact FCA URL. SHA-256 matches the prior Compliance audit byte for byte."
+    },
+    {
+      "aliases": [],
+      "citation": "FCA YBS FAQ",
+      "format": "html",
+      "issue_date": "unknown",
+      "issuer": "Farm Credit Administration",
+      "legal_effective_date": "unknown",
+      "path": "fca-ybs-faq.html",
+      "request_id": "ybs-faq",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and third-party and agency-mark rights.",
+      "sha256": "722c532a6f7a334b44c2f074afc7453548141782c4e29ecf697c0c4b9306cb1a",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://www.fca.gov/bank-oversight/guidance-faqs/young-beginning-and-small-farmers-and-ranchers"
+    },
+    {
+      "aliases": [
+        "fr-91-76955"
+      ],
+      "citation": "2027 HPML appraisal exemption annual rule",
+      "format": "html",
+      "issue_date": "2026-11-30",
+      "issuer": "Office of the Comptroller of the Currency, Federal Reserve Board, and CFPB",
+      "legal_effective_date": "2027-01-01",
+      "path": "hpml-appraisal-2027.htm",
+      "request_id": "hpml-2027",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and third-party and agency-mark rights.",
+      "sha256": "073bbe0fdc1e305252910ed16eb1c23d1ec514dc62071f524e00883254272c93",
+      "status": "acquired",
+      "supersedes": [
+        "hpml-2026"
+      ],
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-30/html/2026-24344.htm"
+    },
+    {
+      "aliases": [],
+      "citation": "2027 ATR QM annual rule",
+      "format": "html",
+      "issue_date": "2026-12-10",
+      "issuer": "Consumer Financial Protection Bureau",
+      "legal_effective_date": "2027-01-01",
+      "path": "atr-thresholds-2027.htm",
+      "request_id": "atr-qm-2027",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and third-party and agency-mark rights.",
+      "sha256": "480dc991f67cd99e39da3c2ae3dcfdb60fe3d3b2c29cc4000fa0e441c1720cb7",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-10/html/2026-25165.htm"
+    },
+    {
+      "aliases": [],
+      "citation": "FHFA 2027 national limit release",
+      "format": "html",
+      "issue_date": "2026-11-24",
+      "issuer": "Federal Housing Finance Agency",
+      "legal_effective_date": "2027-01-01",
+      "path": "fhfa-conforming-limits-2027.html",
+      "request_id": "fhfa-national-2027",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and third-party and agency-mark rights.",
+      "sha256": "b1ed18db9f307419cb168ab48a14dced9d07a1d001ad131e922396c5c75ba05e",
+      "status": "acquired",
+      "supersedes": [
+        "fhfa-national-2026"
+      ],
+      "url": "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-for-2027"
+    },
+    {
+      "aliases": [],
+      "citation": "FHFA 2027 county limits",
+      "format": "xlsx",
+      "issue_date": "unknown",
+      "issuer": "Federal Housing Finance Agency",
+      "legal_effective_date": "2027-01-01",
+      "path": "fhfa-county-limits-2027.xlsx",
+      "request_id": "fhfa-county-2027",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and third-party and agency-mark rights.",
+      "sha256": "e51647a55f183588a8c6848daf6e25affb0b36f9d9695ebe9efad51573e5398c",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://www.fhfa.gov/document/d/cll/fullcountyloanlimitlist2027_hera-based_final_flat.xlsx"
+    },
+    {
+      "aliases": [],
+      "citation": "2026 HMDA filing instructions",
+      "format": "html",
+      "issue_date": "unknown",
+      "issuer": "Federal Financial Institutions Examination Council / CFPB",
+      "legal_effective_date": "unknown",
+      "path": "hmda-fig-2026.html",
+      "request_id": "hmda-fig-2026",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and third-party and agency-mark rights.",
+      "sha256": "397fedbe73d637d91339dd69788ebed3808188086cb4d1da0bec7a1c0f9e8c4a",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://ffiec.cfpb.gov/documentation/fig/2026/overview"
+    },
+    {
+      "aliases": [],
+      "citation": "2027 HMDA filing instructions",
+      "format": "html",
+      "issue_date": "unknown",
+      "issuer": "Federal Financial Institutions Examination Council / CFPB",
+      "legal_effective_date": "unknown",
+      "path": "hmda-fig-2027.html",
+      "request_id": "hmda-fig-2027",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and third-party and agency-mark rights.",
+      "sha256": "d18af8e56d9e56ccc6f68f009a9189d2d534bff5713e98579214d5eedb6a06f8",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://ffiec.cfpb.gov/documentation/fig/2027/overview"
+    },
+    {
+      "aliases": [
+        "ecfr-44-cfr-61-6-2026-12-10"
+      ],
+      "citation": "44 CFR 61.6",
+      "format": "xml",
+      "issue_date": "unknown",
+      "issuer": "Federal Emergency Management Agency",
+      "legal_effective_date": "unknown",
+      "path": "ecfr-61-6-2026-12-10.xml",
+      "request_id": "nfip-61-6",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and third-party and agency-mark rights.",
+      "sha256": "da5ce1caff9b57d244483efa8f86aec8ae48b8f79cb581cd096b45fb66a20767",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-44.xml?section=61.6"
+    },
+    {
+      "follow_up": "Acquire the published observation and review its permitted reuse after publication.",
+      "reason": "The requested February 2027 observation window is after the acquisition date. The methodology cannot supply a dated observation.",
+      "request_id": "apor-2027-02",
+      "status": "unsupported"
+    },
+    {
+      "aliases": [],
+      "citation": "CFPB APOR methodology April 2023",
+      "format": "pdf",
+      "issue_date": "unknown",
+      "issuer": "Consumer Financial Protection Bureau",
+      "legal_effective_date": "unknown",
+      "path": "apor-methodology-2023-04.pdf",
+      "request_id": "apor-methodology",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and third-party and agency-mark rights.",
+      "sha256": "25c12a318cd3c2e140a9352a6eded828f070c8beac312acad799bb1c45b76bb3",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_methodology-for-determining-average-prime-offer-rates_2023-04.pdf"
+    },
+    {
+      "follow_up": "Review exact historical table version, effective dates and permitted use before adding an approved copy.",
+      "reason": "The registered legacy observations have no established redistribution decision and do not cover the 2027 observation window.",
+      "request_id": "apor-legacy",
+      "status": "unsupported"
+    },
+    {
+      "aliases": [],
+      "citation": "CFPB FFIEC rate spread API",
+      "format": "html",
+      "issue_date": "unknown",
+      "issuer": "Federal Financial Institutions Examination Council / CFPB",
+      "legal_effective_date": "unknown",
+      "path": "rate-spread-api.html",
+      "request_id": "rate-spread-api",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and third-party and agency-mark rights.",
+      "sha256": "3cbd50616e09ea2f36f80c948d48411b13011e8eef346170ef7b82ac0eefce17",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://ffiec.cfpb.gov/documentation/api/rate-spread/"
+    },
+    {
+      "aliases": [],
+      "citation": "FHFA 2026 national limit release",
+      "format": "html",
+      "issue_date": "2025-11-25",
+      "issuer": "Federal Housing Finance Agency",
+      "legal_effective_date": "2026-01-01",
+      "path": "fhfa-conforming-limits-2026.html",
+      "request_id": "fhfa-national-2026",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and third-party and agency-mark rights.",
+      "sha256": "e39383030554f2a2f593dd6e0c5ef1afef8d8b6e632bbc83aa4ba89e4574a4dd",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-values-for-2026"
+    },
+    {
+      "aliases": [
+        "fr-90-58141"
+      ],
+      "citation": "2026 HPML appraisal exemption annual rule",
+      "format": "html",
+      "issue_date": "2025-12-16",
+      "issuer": "Office of the Comptroller of the Currency, Federal Reserve Board, and CFPB",
+      "legal_effective_date": "2026-01-01",
+      "path": "hpml-appraisal-2026.htm",
+      "request_id": "hpml-2026",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and third-party and agency-mark rights.",
+      "sha256": "ccd480378bfa861522310aa0ffc584418121453945f1021778dfdcee919b7782",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://www.govinfo.gov/content/pkg/FR-2025-12-16/html/2025-22875.htm"
+    },
+    {
+      "follow_up": "Use the official edition for the regulatory reading. Review additional rights only if the historical copy is needed.",
+      "reason": "The historical LOS citation points to a third-party copy with no reuse decision. The same provision is separately archived from the official eCFR source.",
+      "request_id": "nfip-lii-example",
+      "status": "unsupported"
+    },
+    {
+      "aliases": [],
+      "citation": "12 CFR part 1026 Appendix O",
+      "format": "html",
+      "issue_date": "unknown",
+      "issuer": "Consumer Financial Protection Bureau",
+      "legal_effective_date": "unknown",
+      "path": "hpml-appendix-o.html",
+      "request_id": "hpml-appendix-o",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and third-party and agency-mark rights.",
+      "sha256": "36c57f2360d1641a3be19962ade420bd2ebf96373b468f47839b5cb2074d15cf",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1026/o/"
+    },
+    {
+      "aliases": [],
+      "citation": "87 FR 32826 flood questions and answers",
+      "format": "html",
+      "issue_date": "2022-05-31",
+      "issuer": "OCC, Federal Reserve Board, FDIC, FCA, and NCUA",
+      "legal_effective_date": "unknown",
+      "path": "flood-qa-2022.htm",
+      "request_id": "flood-qa-2022",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and third-party and agency-mark rights.",
+      "sha256": "7b207eaa671d80a51efc8b17f672c3100aa0e4e210d40b9e4d04a9012e4258c0",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://www.govinfo.gov/content/pkg/FR-2022-05-31/html/2022-10414.htm"
+    },
+    {
+      "aliases": [],
+      "citation": "12 CFR part 1026 Appendix D",
+      "format": "html",
+      "issue_date": "unknown",
+      "issuer": "Consumer Financial Protection Bureau",
+      "legal_effective_date": "unknown",
+      "path": "trid-appendix-d.html",
+      "request_id": "trid-appendix-d",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and third-party and agency-mark rights.",
+      "sha256": "8a9549edd1845f64eb0aa233effd3bd08f27dc88079e57242f73d0034cda83f6",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1026/d/"
+    },
+    {
+      "aliases": [],
+      "citation": "12 CFR part 1026 Appendix J",
+      "format": "html",
+      "issue_date": "unknown",
+      "issuer": "Consumer Financial Protection Bureau",
+      "legal_effective_date": "unknown",
+      "path": "trid-appendix-j.html",
+      "request_id": "trid-appendix-j",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and third-party and agency-mark rights.",
+      "sha256": "c816d356b7f41e4abc966adf05c05635ef0f1464bf596878e4ee93fce6759529",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1026/j/"
+    },
+    {
+      "aliases": [],
+      "citation": "Official interpretations of 12 CFR 1026.37",
+      "format": "html",
+      "issue_date": "unknown",
+      "issuer": "Consumer Financial Protection Bureau",
+      "legal_effective_date": "unknown",
+      "path": "trid-37-interpretations.html",
+      "request_id": "trid-37-interpretations",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and third-party and agency-mark rights.",
+      "sha256": "6a03b654e380409b49d848165dbe445194e06190bf4c797b73e9ac0e869c6136",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1026/interp-37/"
+    },
+    {
+      "aliases": [],
+      "citation": "Official interpretations of 12 CFR 1026.38",
+      "format": "html",
+      "issue_date": "unknown",
+      "issuer": "Consumer Financial Protection Bureau",
+      "legal_effective_date": "unknown",
+      "path": "trid-38-interpretations.html",
+      "request_id": "trid-38-interpretations",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and third-party and agency-mark rights.",
+      "sha256": "3a29460ce42eb5effb59abfe71f35e4ebcd3795325834ea462e24302b17b988d",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1026/interp-38/"
+    },
+    {
+      "aliases": [],
+      "citation": "Equal Credit Opportunity Act section 701",
+      "format": "html",
+      "issue_date": "unknown",
+      "issuer": "United States Government Publishing Office",
+      "legal_effective_date": "unknown",
+      "path": "ecoa-statute-701.htm",
+      "request_id": "ecoa-statute-701",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and third-party and agency-mark rights.",
+      "sha256": "2e29648cc33586a8ee7c84196f8e20772bc5a9f09e3422d3c42fab5342c13784",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap41-subchapIV-sec1691.htm"
+    },
+    {
+      "aliases": [],
+      "citation": "FHFA 2026 county and unit conforming loan limits",
+      "format": "xlsx",
+      "issue_date": "unknown",
+      "issuer": "Federal Housing Finance Agency",
+      "legal_effective_date": "2026-01-01",
+      "path": "fhfa-county-limits-2026.xlsx",
+      "request_id": "fhfa-county-2026",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and agency-mark rights.",
+      "sha256": "37bcc60143ee4f58ea2be1f6467122a99df7ba4ef71a11ff3c1cfe1fa81f2fd6",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://www.fhfa.gov/document/d/cll/fullcountyloanlimitlist2026_hera-based_final_flat.xlsx"
+    },
+    {
+      "aliases": [],
+      "citation": "12 CFR 1003.5",
+      "format": "xml",
+      "issue_date": "unknown",
+      "issuer": "Consumer Financial Protection Bureau",
+      "legal_effective_date": "unknown",
+      "path": "ecfr-1003-5-2026-12-10.xml",
+      "request_id": "hmda-1003-5",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and agency-mark rights.",
+      "sha256": "1e276acca90f0ea656bb209ba2433ac922f3f38aa6a44c7c779e66252b306237",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?section=1003.5"
+    },
+    {
+      "aliases": [],
+      "citation": "Official interpretations of 12 CFR 1003.5",
+      "format": "html",
+      "issue_date": "unknown",
+      "issuer": "Consumer Financial Protection Bureau",
+      "legal_effective_date": "unknown",
+      "path": "cfpb-reg-c-1003-5.html",
+      "request_id": "hmda-1003-5-interpretations",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and agency-mark rights.",
+      "sha256": "20c8fb10c0e3f324a6820181d0f9c6d8a4c8892769c8b22cf16ba402b6c34efd",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1003/5/"
+    },
+    {
+      "aliases": [],
+      "citation": "5 U.S.C. 6103, 2024 edition",
+      "format": "html",
+      "issue_date": "unknown",
+      "issuer": "United States Government Publishing Office",
+      "legal_effective_date": "unknown",
+      "path": "uscode-5-6103-2024.htm",
+      "request_id": "federal-holidays-6103",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and agency-mark rights.",
+      "sha256": "6909183aef19c2e16b1540ff3058f3a1bbb2c5ca13f249dee494f059604ea28f",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title5/html/USCODE-2024-title5-partIII-subpartE-chap61-subchapI-sec6103.htm"
+    },
+    {
+      "aliases": [],
+      "citation": "91 FR 3027, FCA technical amendments",
+      "format": "html",
+      "issue_date": "2026-01-26",
+      "issuer": "Farm Credit Administration",
+      "legal_effective_date": "2026-02-25",
+      "path": "hvcre-table-technical-2026.htm",
+      "request_id": "hvcre-ltv-correction-2026",
+      "retrieval_date": "2026-12-13",
+      "rights": "Local archive and verification only for this release. Retain federal attribution and agency-mark rights.",
+      "sha256": "ba388621b6bc1cd29387c2c516a7d9c0c19073c22f7fe1ae5f001f8a85a85ad9",
+      "status": "acquired",
+      "supersedes": [],
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-26/html/2026-01368.htm"
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,5 @@
+parameter,scope,value,type,unit,effective_from,effective_to,mark,source,decision
+scorecard_enabled,institution,true,Bool,,2025-01-01,,P,invented for the demonstration,P-15
+scorecard_max_amount,institution,250000.00,Money,USD,2025-01-01,,P,invented for the demonstration,P-15
+scorecard_approve_min_score,institution,720,Int,points,2025-01-01,,P,invented for the demonstration,P-15
+scorecard_refer_min_score,institution,660,Int,points,2025-01-01,,P,invented for the demonstration,P-15

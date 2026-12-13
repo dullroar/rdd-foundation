@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Canonical ESIGN input",
+  "description": "One loan file at origination. Omit a fact that the file does not record. Times of one case are in one time zone.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["review_date"],
+  "if": {"required": ["consumers"]},
+  "then": {
+    "not": {"anyOf": [
+      {"required": ["consent"]},
+      {"required": ["statement"]},
+      {"required": ["hardware_statement"]},
+      {"required": ["withdrawal"]},
+      {"required": ["change"]}
+    ]}
+  },
+  "properties": {
+    "case_id": {"type": "string"},
+    "review_date": {"type": "string", "format": "date", "description": "As-of date of the review of the file"},
+    "recipient_is_individual": {"type": "boolean", "description": "true: the recipient is an individual or the legal representative of an individual (15 U.S.C. 7006(1)). false: no recipient is"},
+    "primary_purpose": {"type": "string", "enum": ["personal_family_household", "agricultural", "business"], "description": "The primary purpose of the products or services that the individual obtains through the transaction. A consumer obtains them primarily for personal, family or household purposes (15 U.S.C. 7006(1))"},
+    "writing_required": {"type": "boolean", "description": "A law requires information about the transaction to be given to a consumer in writing"},
+    "electronic_record_used": {"type": "boolean", "description": "The lender used an electronic record to give a required record"},
+    "electronic_recipient_count": {"type": "integer", "minimum": 0, "description": "The number of consumers to whom the lender gave a required record only in electronic form. Omit the count when it is not recorded"},
+    "in_interstate_commerce": {"type": "boolean", "description": "false: the transaction is not in or affecting interstate or foreign commerce"},
+    "prior_consent": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "An earlier consent to receive these records in electronic form",
+      "properties": {
+        "date": {"type": "string", "format": "date"},
+        "permitted_by_law": {"type": "boolean"}
+      }
+    },
+    "electronic_records": {
+      "type": "array",
+      "description": "Each electronic record of the loan. An empty list is unrecorded when electronic_record_used is true",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string"},
+          "recipients": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}, "description": "The IDs of the consumers who received this record. Omit the list when the record counts for every consumer"},
+          "date": {"type": "string", "format": "date"},
+          "time": {"type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$", "description": "The time of the record. It records the order of events within one day"},
+          "required_record": {"type": "boolean", "description": "A law requires this information in writing"},
+          "electronic_only": {"type": "boolean", "description": "false: the information was also given on paper"},
+          "consent_exemption_cite": {"type": "string", "enum": ["12 CFR 1002.4(d)(2)"], "description": "Record this citation for a disclosure listed in that paragraph and provided on or with an application that the applicant accessed electronically. Omit it when no exemption is recorded"},
+          "required_by_prior_law": {"type": "boolean", "description": "true: a law enacted before June 30, 2000 expressly requires this record to be provided or made available by a specified method that requires verification or acknowledgment of receipt (15 U.S.C. 7001(c)(2)(B))"},
+          "method_provided_it": {"type": "boolean", "description": "Whether the electronic method gave the verification or acknowledgment of receipt that the law requires for this record"},
+          "form": {"enum": ["document", "oral_communication", "oral_recording"]},
+          "oral_permitted_by_other_law": {"type": "boolean"},
+          "electronic_form": {"type": "string", "description": "The electronic form of the record, for example a file format or a portal"},
+          "retainable": {"type": "boolean", "description": "Each entitled party could keep and accurately reproduce the record"}
+        }
+      }
+    },
+    "consumers": {
+      "type": "array",
+      "description": "One entry with a distinct ID for each consumer to whom the lender gave a required record only in electronic form. Use this list or the single consumer objects",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1, "description": "The ID used in the recipients of an electronic record"},
+          "consent": {"$ref": "#/$defs/consent"},
+          "statement": {"$ref": "#/$defs/statement"},
+          "hardware_statement": {"$ref": "#/$defs/hardware_statement"},
+          "withdrawal": {"$ref": "#/$defs/withdrawal"},
+          "change": {"$ref": "#/$defs/change"}
+        }
+      }
+    },
+    "consent": {"$ref": "#/$defs/consent"},
+    "withdrawal": {"$ref": "#/$defs/withdrawal"},
+    "withdrawal_terms": {
+      "type": "array",
+      "description": "Each fee, condition and consequence of a withdrawal. An empty list: there is none.",
+      "items": {"$ref": "#/$defs/term"}
+    },
+    "statement": {"$ref": "#/$defs/statement"},
+    "hardware_statement": {"$ref": "#/$defs/hardware_statement"},
+    "change": {"$ref": "#/$defs/change"},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "type"],
+        "properties": {"id": {"type": "string"}, "type": {"type": "string"}}
+      }
+    }
+  },
+  "$defs": {
+    "consent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "given": {"type": "boolean", "description": "true: the consumer consented to the use of the record in electronic form. The reviewer checks whether the record is within the scope of the consent. false: the consumer gave no consent for this use"},
+        "affirmative": {"type": "boolean", "description": "false: for example a consent from silence or from a preset choice"},
+        "date": {"type": "string", "format": "date"},
+        "time": {"type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"},
+        "given_before_record": {"type": "boolean", "description": "Order flag. true: the consent came before the first required record that the lender gave only electronically. false: after it"},
+        "manner": {"enum": ["electronic", "paper", "oral"]},
+        "electronic_confirmation": {"type": "boolean", "description": "The consumer confirmed a paper or oral consent electronically"},
+        "confirmation_date": {"type": "string", "format": "date"},
+        "confirmation_time": {"type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"},
+        "confirmation_before_record": {"type": "boolean", "description": "Order flag. true: the confirmation came before the first required record that the lender gave only electronically. false: after it"},
+        "form_used": {"type": "string", "description": "The electronic form that the consumer used to consent or to confirm"},
+        "shows_access": {"type": "boolean", "description": "The reviewer's recorded judgment of whether the electronic consent or confirmation reasonably showed that the consumer could access the information in the form used for delivery"}
+      }
+    },
+    "withdrawal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "withdrew": {"type": "boolean"},
+        "received_date": {"type": "string", "format": "date"},
+        "effective_date": {"type": "string", "format": "date"},
+        "elected_after_change_failure": {"type": "boolean", "description": "The consumer treats a failure under the change rules as a withdrawal"}
+      }
+    },
+    "statement": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The statement before consent (15 U.S.C. 7001(c)(1)(B))",
+      "properties": {
+        "provided": {"type": "boolean", "description": "false: no statement was given"},
+        "date": {"type": "string", "format": "date"},
+        "time": {"type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"},
+        "given_before_consent": {"type": "boolean"},
+        "clear_and_conspicuous": {"type": "boolean"},
+        "states_paper_option": {"type": "boolean", "description": "true: the consent statement tells the consumer about each right or option to get the record on paper or in nonelectronic form. If no such right or option exists, record true only when the statement says so"},
+        "states_withdrawal_right": {"type": "boolean"},
+        "withdrawal_terms_stated": {"type": "array", "items": {"type": "string"}, "description": "The ids of the withdrawal terms that the statement gives"},
+        "consent_scope": {"enum": ["one_transaction", "identified_categories", "not_stated"]},
+        "categories_identified": {"type": "boolean"},
+        "describes_withdrawal_procedure": {"type": "boolean"},
+        "describes_contact_update": {"type": "boolean"},
+        "states_paper_copy_method": {"type": "boolean"},
+        "states_paper_copy_fee": {"type": "boolean", "description": "The statement says whether a fee applies"}
+      }
+    },
+    "hardware_statement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provided": {"type": "boolean"},
+        "date": {"type": "string", "format": "date"},
+        "time": {"type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"},
+        "given_before_consent": {"type": "boolean"},
+        "states_access_requirements": {"type": "boolean"},
+        "states_retention_requirements": {"type": "boolean"}
+      }
+    },
+    "change": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "occurred": {"type": "boolean", "description": "A change with a material risk, after the consent and before the loan closed"},
+        "date": {"type": "string", "format": "date"},
+        "time": {"type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"},
+        "revised_statement": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "provided": {"type": "boolean"},
+            "date": {"type": "string", "format": "date"},
+            "time": {"type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"},
+            "given_before_next_record": {"type": "boolean", "description": "Order flag. true: the revised statement came before the next electronic record. false: after it"},
+            "states_access_requirements": {"type": "boolean"},
+            "states_retention_requirements": {"type": "boolean"},
+            "states_withdrawal_right": {"type": "boolean", "description": "The right to withdraw with no fee and no new condition or consequence"}
+          }
+        },
+        "applied_withdrawal_terms": {
+          "type": "array",
+          "description": "Each fee, condition and consequence that the lender applies to a withdrawal after the change",
+          "items": {"$ref": "#/$defs/term"}
+        },
+        "new_confirmation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "given_electronically": {"type": "boolean"},
+            "date": {"type": "string", "format": "date"},
+            "time": {"type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"},
+            "after_change": {"type": "boolean", "description": "Order flag. true: the confirmation came after the change. false: before it"},
+            "after_revised_statement": {"type": "boolean", "description": "Order flag. true: the confirmation came after the revised statement. false: before it"},
+            "before_next_record": {"type": "boolean", "description": "Order flag. true: the confirmation came before the next electronic record. false: after it"},
+            "shows_access": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "term": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind"],
+      "properties": {"id": {"type": "string"}, "kind": {"enum": ["fee", "condition", "consequence"]}}
+    }
+  }
+}

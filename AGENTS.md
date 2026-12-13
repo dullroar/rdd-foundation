@@ -1,6 +1,13 @@
 # Agent contract
 
-This repository is `rdd-foundation`. It will supply the versioned regulatory sources and demonstration lender decisions used by the Farm Credit RDD suite.
+This repository is `rdd-foundation`. It supplies versioned regulatory sources and demonstration lender decisions for the Farm Credit RDD suite.
+
+For source provenance, dated settings, review holds and release promotion,
+read [the foundation memory](memory/foundation-release.md). For the reader
+directory and its limits, read [coverage](docs/coverage.md). The
+[release guide](docs/release.md) owns build and rollback instructions. Keep
+the auditor separate from regulatory authority. Do not treat a planned issue
+route or a native trace link as proof of closure or duty equivalence.
 
 ## Standing rules
 

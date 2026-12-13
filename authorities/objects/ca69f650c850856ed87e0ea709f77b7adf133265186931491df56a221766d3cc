@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<DIV9 N="Appendix A to Part 628" TYPE="APPENDIX" hierarchy_metadata="{&quot;path&quot;:&quot;/on/_SUBSTITUTE_DATE_/title-12/part-628/appendix-Appendix A to Part 628&quot;,&quot;citation&quot;:&quot;Appendix A to Part 628, Title 12&quot;}">
+<HEAD>Appendix A to Part 628—Loan-to-Value Limits for High Volatility Commercial Real Estate Exposures
+</HEAD>
+<P>Table A sets forth the loan-to-value limits specified in paragraph (2)(iv)(A) of the definition of high volatility commercial real estate exposure in § 628.2.</P>
+<DIV width="100%"><DIV class="gpotbl_div">
+<TABLE border="1" cellpadding="1" cellspacing="1" class="gpo_table" frame="void" width="100%" data-point-width="225">
+<CAPTION><P class="title">Table A: Loan-to-Value Limits for High Volatility Commercial Real Estate Exposures</P></CAPTION>
+<THEAD>
+<TR>
+<TH class="center border-top-single border-bottom-single border-right-single">Loan category</TH>
+<TH class="center border-top-single border-bottom-single">Loan-to-value
+<br></br>limit
+<br></br>(percent)</TH>
+</TR>
+</THEAD>
+<TBODY>
+<TR>
+<TD class="left border-right-single">Raw Land</TD>
+<TD class="right">65</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">Land development</TD>
+<TD class="right">75</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">Construction:</TD>
+<TD class="right"></TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">Commercial, multifamily,<sup>1</sup> and other non-residential</TD>
+<TD class="right">80</TD>
+</TR>
+<TR>
+<TD class="left border-right-single primary-indent-hanging-2">1- to 4-family residential</TD>
+<TD class="right">85</TD>
+</TR>
+<TR>
+<TD class="left border-right-single">Improved property</TD>
+<TD class="right">85</TD>
+</TR>
+<TR>
+<TD class="left border-bottom-single border-right-single">Owner-occupied 1- to 4-family and home equity</TD>
+<TD class="right border-bottom-single"><sup>2</sup> 85
+</TD>
+</TR>
+</TBODY>
+<TFOOT><TR><TD colspan="2"><sup>1</sup> Multifamily construction includes condominiums and cooperatives.
+</TD></TR><TR><TD colspan="2"><sup>2</sup> If a loan is covered by private mortgage insurance, the loan-to-value (LTV) may exceed 85 percent to the extent that the loan amount in excess of 85 percent is covered by the insurance. If a loan is guaranteed by Federal, State, or other governmental agencies, the LTV limit is 97 percent.</TD></TR></TFOOT></TABLE>
+</DIV></DIV>
+<CITA TYPE="N">[91 FR 3029, Jan. 26, 2026]
+</CITA>
+<P>The loan-to-value limits should be applied to the underlying property that collateralizes the loan. For loans that fund multiple phases of the same real estate project (<I>e.g.,</I> a loan for both land development and construction of an office building), the appropriate loan-to-value limit is the limit applicable to the final phase of the project funded by the loan; however, loan disbursements should not exceed actual development or construction outlays. In situations where a loan is fully cross-collateralized by two or more properties or is secured by a collateral pool of two or more properties, the appropriate maximum loan amount under loan-to-value limits is the sum of the value of each property, less senior liens, multiplied by the appropriate loan-to-value limit for each property. To ensure that collateral margins remain within the limits, System institutions should redetermine conformity whenever collateral substitutions are made to the collateral pool.</P>
+<CITA TYPE="N">[89 FR 25130, Apr. 10, 2024, as amended at 91 FR 3029, Jan. 26, 2026]
+</CITA>
+</DIV9>

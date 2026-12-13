@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object", "additionalProperties": false,
+  "required": ["version", "settings"],
+  "properties": {
+    "version": {"const": "1"},
+    "settings": {"type": "array", "items": {"$ref": "#/$defs/setting"}}
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "refs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}},
+    "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "row": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "start", "end", "status", "rationale", "review", "predecessor"],
+      "properties": {
+        "id": {"$ref": "#/$defs/text"},
+        "start": {"$ref": "#/$defs/date"}, "end": {"oneOf": [{"$ref": "#/$defs/date"}, {"const": "ongoing"}]},
+        "reference": {"$ref": "#/$defs/text"},
+        "status": {"enum": ["known", "unknown"]}, "value": {},
+        "rationale": {"$ref": "#/$defs/text"}, "review": {"$ref": "#/$defs/text"},
+        "predecessor": {"type": "string"},
+        "owner": {"type": "string", "pattern": "\\S"},
+        "decisions": {"type": "array", "minItems": 1, "uniqueItems": true,
+                      "items": {"type": "string", "pattern": "^D(0[1-9]|1[0-9]|2[0-5])$"}}
+      },
+      "dependentRequired": {"decisions": ["owner"]},
+      "allOf": [
+        {"if": {"properties": {"status": {"const": "known"}}}, "then": {"required": ["value"]}, "else": {"not": {"required": ["value"]}}}
+      ]
+    },
+    "setting": {
+      "type": "object", "additionalProperties": false,
+      "required": ["key", "kind", "type", "unit", "selector", "scope", "reference", "consumers", "tests", "rows"],
+      "properties": {
+        "key": {"$ref": "#/$defs/text"},
+        "kind": {"enum": ["law", "interpretation", "guidance", "reference_data", "adoption", "policy", "synthetic", "unresolved"]},
+        "type": {"enum": ["decimal", "integer", "boolean", "text", "choice", "calendar", "table", "object"]},
+        "unit": {"enum": ["none", "USD", "percent", "percentage_point", "basis_point", "ratio", "count", "day", "business_day", "month", "year"]},
+        "selector": {"enum": ["recorded_date", "effective_date", "event_date", "review_date", "application_date", "receipt_date", "decision_date", "rate_set_date", "consummation_date", "origination_date", "settlement_date", "booking_date"]},
+        "scope": {"$ref": "#/$defs/text"}, "reference": {"$ref": "#/$defs/text"},
+        "consumers": {"$ref": "#/$defs/refs"}, "tests": {"$ref": "#/$defs/refs"},
+        "operator": {"enum": ["lt", "le", "eq", "ge", "gt"]},
+        "minimum": {"type": "string"}, "maximum": {"type": "string"},
+        "choices": {"$ref": "#/$defs/refs"},
+        "floor": {"$ref": "#/$defs/text"}, "restriction": {"enum": ["minimum", "maximum", "required"]},
+        "rows": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/row"}}
+      },
+      "dependentRequired": {"floor": ["restriction"], "restriction": ["floor"]}
+    }
+  }
+}

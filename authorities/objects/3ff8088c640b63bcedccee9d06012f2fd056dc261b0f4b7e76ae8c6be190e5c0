@@ -1,0 +1,139 @@
+id: respa
+version: 0.10.0
+status: draft_engineering_review
+git_revision: uncommitted
+effective_date: '2026-12-09'
+files:
+  authorities: authorities.yaml
+  thresholds: thresholds.yaml
+  input_schema: input.schema.json
+  decision_record_schema: decision-record.schema.json
+sources:
+- id: ecfr-12-cfr-1024-2-2026-12-07
+  type: regulatory
+  citation: 12 CFR 1024.2
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=1024&section=1024.2
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/respa/pack/sources/12-cfr-1024-2.xml
+  sha256: 9c41c1d1f4a22afef7e3ec33486fa1b53eeb09240f07ef6490311feb68469a82
+- id: ecfr-12-cfr-1024-5-2026-12-07
+  type: regulatory
+  citation: 12 CFR 1024.5
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=1024&section=1024.5
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/respa/pack/sources/12-cfr-1024-5.xml
+  sha256: b8df0d70d48bbdf8c9f5fb93fe5fc8dfe6ae60b193c75746def220a9edc76776
+- id: ecfr-12-cfr-1024-14-2026-12-07
+  type: regulatory
+  citation: 12 CFR 1024.14
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=1024&section=1024.14
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/respa/pack/sources/12-cfr-1024-14.xml
+  sha256: e7eea597f15b1b36d85aea0db1e10dfa252fa9c990ba13f61f3b0b29684add62
+- id: ecfr-12-cfr-1024-15-2026-12-07
+  type: regulatory
+  citation: 12 CFR 1024.15
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=1024&section=1024.15
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/respa/pack/sources/12-cfr-1024-15.xml
+  sha256: 992ccfa3639e0c5d049bb71291ae67ae21a4ab9a7e0255e0a4678c3f0c365d99
+- id: ecfr-12-cfr-1024-17-2026-12-07
+  type: regulatory
+  citation: 12 CFR 1024.17
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=1024&section=1024.17
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/respa/pack/sources/12-cfr-1024-17.xml
+  sha256: dea6c301a9f59bd86319decad1998036d7622450ed87372aee4695790f86ecc3
+- id: ecfr-12-cfr-1024-20-2026-12-07
+  type: regulatory
+  citation: 12 CFR 1024.20
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=1024&section=1024.20
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/respa/pack/sources/12-cfr-1024-20.xml
+  sha256: 4bebf4364b8ada2a3f7e5ce9f9a500cc4b7937adabcd719fbcac33cd6edaf299
+- id: ecfr-12-cfr-1024-3-2026-12-10
+  type: regulatory
+  citation: 12 CFR 1024.3
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1024&section=1024.3
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/respa/pack/sources/12-cfr-1024-3.xml
+  sha256: 6f52b1f94feb0cc41622937b93424b46bb1f2d727350a4271c9ffda4e740f6b5
+- id: ecfr-12-cfr-1026-3-2026-12-10
+  type: regulatory
+  citation: 12 CFR 1026.3
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1026&section=1026.3
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/respa/pack/sources/12-cfr-1026-3.xml
+  sha256: 0f84dc75bf434b13716984b51b2bc879d56d7f940f7db1a024d62f6089bb6c80
+- id: ecfr-12-cfr-1026-40-2026-12-10
+  type: regulatory
+  citation: 12 CFR 1026.40
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1026&section=1026.40
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/respa/pack/sources/12-cfr-1026-40.xml
+  sha256: bf10a8d537fb6f2f288bc51c6e1ebe35b1db6720bcc547034e35d236bd8c6a43
+- id: ecfr-12-cfr-1026-2-2026-12-10
+  type: regulatory
+  citation: 12 CFR 1026.2
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1026&section=1026.2
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/respa/pack/sources/12-cfr-1026-2.xml
+  sha256: 1c945d2eb7e2d7a9306a39a3aee99e639714d0be3ae91ac22090988ea0581b7e
+- id: ecfr-12-cfr-1026-20-2026-12-10
+  type: regulatory
+  citation: 12 CFR 1026.20
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1026&section=1026.20
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/respa/pack/sources/12-cfr-1026-20.xml
+  sha256: eb0fc8999fd482c552560cd3bc9719066e4d23460d80560c94f0953f2327e3a8
+- id: usc-12-2607
+  type: regulatory
+  citation: 12 U.S.C. 2607
+  url: https://www.govinfo.gov/content/pkg/USCODE-2024-title12/html/USCODE-2024-title12-chap27-sec2607.htm
+  retrieved_date: '2026-12-12'
+  issue_date: ''
+  local_path: compliance_mcp/respa/pack/sources/12-usc-2607.htm
+  sha256: 117c1b494eaa6d440bc001b5de797dc52e742ffd805207ffbc89f1c73260fd39
+- id: usc-12-2604
+  type: regulatory
+  citation: 12 U.S.C. 2604
+  url: https://www.govinfo.gov/content/pkg/USCODE-2024-title12/html/USCODE-2024-title12-chap27-sec2604.htm
+  retrieved_date: '2026-12-12'
+  issue_date: ''
+  local_path: compliance_mcp/respa/pack/sources/12-usc-2604.htm
+  sha256: 4b48d888cb586566c4bd9d50e7fadc80895e8ac6bf8703b0fa053c8914eaba36
+- id: usc-12-2609
+  type: regulatory
+  citation: 12 U.S.C. 2609
+  url: https://www.govinfo.gov/content/pkg/USCODE-2024-title12/html/USCODE-2024-title12-chap27-sec2609.htm
+  retrieved_date: '2026-12-12'
+  issue_date: ''
+  local_path: compliance_mcp/respa/pack/sources/12-usc-2609.htm
+  sha256: 37345ad558e60d315f661ab7d7cf3b0050e143400a465a1df8b3e9922f9446b0
+- id: fr-78-79730
+  type: regulatory
+  citation: 78 FR 79730 (2013-12-31), final rule, integrated mortgage disclosures
+  url: https://www.govinfo.gov/content/pkg/FR-2013-12-31/html/2013-28210.htm
+  retrieved_date: '2026-12-12'
+  issue_date: '2013-12-31'
+  local_path: compliance_mcp/respa/pack/sources/fr-2013-28210.htm
+  sha256: 39313405a998c02f9a279ad07e48e4c332e008c16a9af786e46d442bbd7fd1d2
+- id: fr-59-6506
+  type: regulatory
+  citation: 59 FR 6506 (1994-02-10), final rule, Regulation X, refinancings and subordinate liens
+  url: https://www.govinfo.gov/content/pkg/FR-1994-02-10/html/94-3035.htm
+  retrieved_date: '2026-12-12'
+  issue_date: '1994-02-10'
+  local_path: compliance_mcp/respa/pack/sources/fr-94-3035.htm
+  sha256: bc90e3a8eaac1e3e8a32b27c1f4447807f5f3c6e60969e51f3941cbf9a122aa0

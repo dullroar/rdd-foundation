@@ -1,0 +1,363 @@
+id: auditor-audit-policy
+version: 7
+source_type: institution_policy
+citation: Institution audit policy
+status: made_up_for_the_demonstration
+note: This file is policy that was made up for the demonstration. It is not the policy of a real institution. It cites no regulation. The question what the real policy of the institution is stays open in specs/regimes/issues/auditor.md.
+rounding:
+  rate_spread: The rate spread values are rounded to three decimal places, and a value at x.xxx5 is rounded up, away from zero (round half up on the decimal value as it is given).
+checks:
+  AUD-AGENTS: Each expected agent must give a result. A call that failed or a result that cannot be read is a missing result. A failed agent that the pack does not list is also a missing result.
+  AUD-RATE-SPREAD: The rate spread that the HMDA case reports must be equal to the HPML spread, after the rounding rule of the rate spread. The severity is High.
+  AUD-PRICING: The HPML case, the HMDA case and the ATR case must give the same APR and APOR. The HPML case and the HMDA case must give the same APOR table date and APOR product. The table of shared facts names each field. The severity is High.
+  AUD-AMOUNT: The loan amount must be the same in each case that gives it, and the table of shared facts names each field. The severity is Moderate.
+  AUD-DATES: The application date, the consummation date and the decision date must each be the same in each case that gives them, and the table of shared facts names each field. The severity is Moderate.
+  AUD-HPML-FLAG: The ATR flag for a higher-priced mortgage loan must agree with the HPML classification when the classification is HPML or Not HPML. The severity is High.
+  AUD-PURPOSE: The purpose of the credit must be the same in each case that gives it, and the table of shared facts and the table of values that agree name each field and each value. The severity is High.
+  AUD-LIEN: The lien position must be the same in each case that gives it, and the table of shared facts and the table of values that agree name each field and each value. The severity is High.
+  AUD-DWELLING: The fact that the credit is secured by a dwelling, and the number of dwelling units, must be the same in each case that gives them, and the table of shared facts and the table of values that agree name each field and each value. The severity is High.
+  AUD-CREDIT-TYPE: The fact that the credit is closed-end must be the same in each case that gives it, and the table of shared facts and the table of values that agree name each field and each value. The severity is High.
+  AUD-TERM: The loan term in months must be the same in each case that gives it, and the table of shared facts names each field. The severity is Moderate.
+  AUD-BORROWERS: The number of borrowers, one or two or more, must be the same in each case that gives it, and the table of shared facts and the table of values that agree name each field and each value. The severity is Moderate.
+  AUD-DECISION: The credit decision must be the same in each case that gives it, and the table of shared facts and the table of values that agree name each field and each value. The severity is High.
+  AUD-COVERAGE-FLAGS: The coverage flags of the HMDA case must agree with the TRID result and the ATR result, and the table of shared facts names each field. The severity is High.
+  AUD-CASE-ID: One loan must have one case ID in each case that gives it, and in the loan file. The severity is Low.
+  AUD-DEMOGRAPHICS: Monitoring data that the VMI case records as provided or declined must also be in the HMDA register. The severity is High.
+  AUD-OCCUPANCY: The principal residence fact must be the same in the VMI, HPML and HMDA cases. The severity is Moderate.
+  AUD-SCOPE: The VMI flag for a loan that HMDA reports must agree with the HMDA coverage result. The severity is Moderate.
+  AUD-SHARED-GAP: A fact that is missing in two or more agent results is one shared gap. Two missing facts are one fact when the table of shared facts gives both field paths to one shared fact. The severity is Moderate.
+  AUD-AUTHORITY: Each domain record must stay inside its authorities. A record also stays inside its authorities when each authority ID of the record is in the authority table of its pack. The severity is High.
+  AUD-FARMER-HVCRE: The farmer status that the ELIG case records must be the same as the bona fide farmer fact of the HVCRE case, and the table of related facts names each field. A check on related facts reads recorded facts only. The severity is Moderate.
+  AUD-FARMER-YBS: When the ELIG borrower is an individual, the farmer status that the ELIG case records must be the same as the producer fact of each primary obligor of the YBS case, and the table of related facts names each field. A check on related facts reads recorded facts only. The severity is Moderate.
+  AUD-REGZ-COVERAGE: The statements of the cases about Regulation Z must agree, and the table of related facts names each field and each classification. A check on related facts reads recorded facts only. The severity is High.
+  AUD-ESIGN-TRID: When the TRID case records a Loan Estimate or a Closing Disclosure with the delivery method electronic, the E-Sign case must record an electronic record and a consent that is dated on or before the first electronic delivery date and was not withdrawn before it, and the table of related facts names each field. A check on related facts reads recorded facts only. The severity is High.
+  AUD-ESIGN-RESPA: When the RESPA case records a disclosure as electronic, the E-Sign case must record an electronic record, and the consent facts of the RESPA case and of the E-Sign case must agree, and the table of related facts names each field. A check on related facts reads recorded facts only. The severity is Moderate.
+  AUD-MARITAL: The community property state and the fact of individual unsecured credit must be the same in the ECOA case and in the VMI case, and the table of related facts names each field and each value. A check on related facts reads recorded facts only. The severity is Moderate.
+  AUD-ESCROW: The escrow account of the RESPA case must agree with the escrow facts of the FZD case and of the HPML case, and the table of related facts names each field. A check on related facts reads recorded facts only. The severity is Moderate.
+  AUD-NATURAL-PERSON: The natural-person facts of the ATR case, the MLA case and the TRID case must be the same, and the table of related facts names each field. A check on related facts reads recorded facts only. The severity is Moderate.
+  AUD-OPEN-DAYS: The days on which the creditor is open, and the dates on which it was closed, must be the same in the TRID case and in the HPML case, and the table of related facts names each field. A check on related facts reads recorded facts only. The severity is Low.
+  AUD-LENDER-KIND: The lender values of the BRR, ELIG, LLIM, TERR and CEV cases must have one lender class in common, and the table of lender classes names each value. A check on related facts reads recorded facts only. The severity is Moderate.
+shared_facts:
+  note: Each fact lists the full field path of each case that gives it. A check compares the values of these paths and no others. A path that has a condition gives its value only when the condition is true.
+  loan_amount:
+    check: AUD-AMOUNT
+    fields:
+      - hpml_case.principal_obligation
+      - hmda_case.amount
+      - fzd_case.loan_balance
+      - hvcre_case.credit_facility_amount
+      - atr_case.loan_amount
+      - brr_case.requested_amount
+      - brr_case.approved_amount
+      - cev_case.transaction_value
+      - llim_case.new_amount
+    conditions:
+      brr_case.approved_amount: The value counts only when brr_case.decision is approved.
+      llim_case.new_amount: The value counts only when it is more than zero, because it is zero when the transaction adds no amount.
+    excluded: The field atr_case.total_loan_amount is a different amount and is not compared.
+  apr:
+    check: AUD-PRICING
+    fields:
+      - hpml_case.apr
+      - hmda_case.apr
+      - atr_case.apr
+  apor:
+    check: AUD-PRICING
+    fields:
+      - hpml_case.apor
+      - hmda_case.apor
+      - atr_case.apor
+  apor_reference:
+    check: AUD-PRICING
+    fields:
+      - hpml_case.apor_reference.table_date
+      - hmda_case.apor_reference.table_date
+      - hpml_case.apor_reference.product
+      - hmda_case.apor_reference.product
+  application_date:
+    check: AUD-DATES
+    fields:
+      - hmda_case.application_date
+      - trid_case.application_received_date
+      - ecoa_case.application_received_date
+      - respa_case.application_date
+      - brr_case.application_date
+      - hpml_case.application_date
+      - mla_case.application_date
+  consummation_date:
+    check: AUD-DATES
+    fields:
+      - trid_case.consummation_date
+      - fzd_case.transaction_date
+      - hvcre_case.loan_date
+      - hmda_case.action_taken_date
+      - atr_case.consummation_date
+      - fcra_case.consummation_date
+      - respa_case.settlement_date
+      - mla_case.obligation_date
+      - brr_case.closing_date
+      - terr_case.loan_date
+      - llim_case.loan_date
+      - hpml_case.consummation_date
+      - elig_case.closing_date
+    conditions:
+      hmda_case.action_taken_date: The value counts only when hmda_case.action_taken is originated.
+  decision_date:
+    check: AUD-DATES
+    fields:
+      - ecoa_case.decision_date
+      - fcra_case.decision_date
+      - brr_case.decision_date
+      - cev_case.transaction_date
+      - elig_case.transaction_date
+  higher_priced_mortgage_loan:
+    check: AUD-HPML-FLAG
+    fields:
+      - atr_case.higher_priced_mortgage_loan
+      - hpml_result.classification
+    conditions:
+      hpml_result.classification: The value counts only when it is HPML (statement true) or Not HPML (statement false).
+  purpose:
+    check: AUD-PURPOSE
+    fields:
+      - hpml_case.consumer_purpose
+      - trid_case.consumer_purpose
+      - atr_case.primary_purpose
+      - respa_case.primary_purpose
+      - mla_case.primary_purpose
+      - fcra_case.primary_purpose
+      - fzd_case.credit_purpose
+      - hmda_case.business_commercial_purpose
+      - esign_case.primary_purpose
+    excluded: The field cev_case.business_loan names the kind of borrower and not the purpose of the credit. It is not compared.
+  lien_position:
+    check: AUD-LIEN
+    fields:
+      - hpml_case.lien_position
+      - fzd_case.lien_position
+      - atr_case.lien_position
+      - respa_case.security.lien_position
+      - hmda_case.lar.lien_status
+  secured_by_dwelling:
+    check: AUD-DWELLING
+    fields:
+      - hmda_case.secured_by_dwelling
+      - vmi_case.secured_by_dwelling
+      - atr_case.secured_by_dwelling
+      - mla_case.secured_by_dwelling
+      - hpml_case.secured_by_principal_dwelling
+    conditions:
+      hpml_case.secured_by_principal_dwelling: The value counts only when it is true. A value of false gives no statement.
+  dwelling_units:
+    check: AUD-DWELLING
+    fields:
+      - hpml_case.units
+      - vmi_case.dwelling_units
+      - hmda_case.lar.total_units
+  closed_end:
+    check: AUD-CREDIT-TYPE
+    fields:
+      - hpml_case.closed_end
+      - trid_case.closed_end
+      - hmda_case.credit_structure
+      - fcra_case.credit_type
+      - mla_case.credit_type
+  loan_term_months:
+    check: AUD-TERM
+    fields:
+      - hmda_case.lar.loan_term_months
+      - fzd_case.term_months
+      - atr_case.loan_term_months
+    excluded: The field mla_case.installments is a number of installments and not a number of months. It is not compared.
+  borrower_count:
+    check: AUD-BORROWERS
+    fields:
+      - ecoa_case.joint_application
+      - hmda_case.lar_context.co_applicant_present
+      - brr_case.borrower_count
+      - fcra_case.consumers
+  credit_decision:
+    check: AUD-DECISION
+    fields:
+      - ecoa_case.decision_type
+      - brr_case.decision
+      - fcra_case.action
+      - hmda_case.action_taken
+  coverage_flags:
+    check: AUD-COVERAGE-FLAGS
+    fields:
+      - hmda_case.lar_context.subject_to_1026_19f
+      - trid_result.classification
+      - hmda_case.lar_context.subject_to_1026_43c
+      - atr_result.classification
+    conditions:
+      trid_result.classification: The value counts only when it is Covered (statement true) or Not Covered (statement false). It is compared with subject_to_1026_19f only.
+      atr_result.classification: The value counts only when it is Covered (statement true) or Not Covered (statement false). It is compared with subject_to_1026_43c only.
+related_facts:
+  note: A related fact is a status that two cases record with different fields. The table of shared facts does not hold it, so AUD-SHARED-GAP and AUD-DATES do not read this table. A check on related facts reads recorded facts only. When a fact that the check needs is not recorded, the check gives no rule result, never satisfied and never not_satisfied. The record lists the check as a check that did not run, with that fact. This table is policy that was made up for the demonstration.
+  farmer_status:
+    checks: AUD-FARMER-HVCRE and AUD-FARMER-YBS
+    elig_yes: The ELIG farmer status is yes when elig_case.owns_agricultural_land or elig_case.produces_agricultural_products is true, or when elig_case.produces_or_harvests_aquatic_products, elig_case.aquatic_for_economic_gain and elig_case.aquatic_in_open_waters_uncontrolled are all true.
+    elig_no: The ELIG farmer status is no when elig_case.owns_agricultural_land and elig_case.produces_agricultural_products are both false and one of the three aquatic facts is false.
+    elig_not_recorded: In each other case the ELIG farmer status is not recorded.
+    hvcre_field: hvcre_case.property.bona_fide_farmer. The value true is yes and the value false is no. A null value is not recorded.
+    ybs_fields: The field is_agricultural_producer of each subject of ybs_case.subjects whose id is in ybs_case.primary_obligor_ids. The YBS status is yes when one of these persons is true. It is no when each of them is false. If not, it is not recorded.
+    ybs_condition: AUD-FARMER-YBS runs only when elig_case.borrower_type is individual.
+    outcome: Equal statuses give satisfied. Different statuses give not_satisfied. A difference does not say which status is correct.
+  regulation_z_coverage:
+    check: AUD-REGZ-COVERAGE
+    subject_statements: A statement says subject when mla_case.regulation_z_exempt_or_not_subject is false, when hmda_case.subject_to_reg_z is true, or when the classification of trid_result, atr_result or hpml_result is in the list of covered classifications.
+    not_subject_statements: A statement says not subject when mla_case.regulation_z_exempt_or_not_subject is true or when hmda_case.subject_to_reg_z is false.
+    covered_classifications: [TRID Covered, Covered, Exempt From Repayment Ability, HPML, Not HPML]
+    no_statement: Each other classification, a null value and a missing field give no statement.
+    case_facts: mla_case.regulation_z_exempt_or_not_subject and hmda_case.subject_to_reg_z.
+    outcome: One statement of subject and one statement of not subject give not_satisfied. A case fact and one more statement that agree give satisfied. Two classifications alone give no rule result. A check with fewer than two statements gives no rule result. A difference does not say which statement is correct.
+  electronic_delivery_trid:
+    check: AUD-ESIGN-TRID
+    run_condition: The check runs when trid_case.loan_estimate, trid_case.closing_disclosure, an entry of trid_case.corrected_closing_disclosures or trid_case.revised_closing_disclosure has the delivery_method electronic. A check whose run condition is false gives no rule result and is not listed as a check that did not run.
+    first_electronic_delivery_date: The earliest delivery_date of these disclosures that have the delivery_method electronic.
+    esign_fields: esign_case.electronic_record_used and, for each consumer of esign_case.consumers (the single objects esign_case.consent and esign_case.withdrawal count as one consumer), consent.given, consent.date, withdrawal.withdrew, withdrawal.effective_date and withdrawal.received_date.
+    consent_on_time: A consent counts when consent.given is true, consent.date is on or before the first electronic delivery date, and the consumer did not withdraw before that date. A withdrawal is before that date when withdrawal.withdrew is true and withdrawal.effective_date, or withdrawal.received_date when there is no effective date, is before that date.
+    not_satisfied: electronic_record_used is false, or each consumer has consent.given false, or each consent is dated after the first electronic delivery date or was withdrawn before it.
+    satisfied: electronic_record_used is true and one consumer has a consent that counts.
+    not_recorded: When a fact that the outcome needs is not recorded, the check gives no rule result and is listed as a check that did not run, with that fact. The audit states the difference. It does not decide whether the disclosure rule of Regulation Z failed.
+  electronic_delivery_respa:
+    check: AUD-ESIGN-RESPA
+    run_condition: The check runs when respa_case.affiliated_business.disclosure.electronic is true or respa_case.counseling_list.delivery_method is electronic. A check whose run condition is false gives no rule result and is not listed as a check that did not run.
+    respa_consent_fields: respa_case.affiliated_business.disclosure.electronic_consent_recorded and respa_case.counseling_list.electronic_consent_recorded. The RESPA consent fact is true when each of the recorded fields that belongs to an electronic disclosure is true. It is false when one of them is false.
+    esign_consent_fact: The E-Sign consent fact is true when one consumer of esign_case.consumers has consent.given true. It is false when each consumer has consent.given false.
+    not_satisfied: electronic_record_used is false, or the RESPA consent fact is true and each consumer has consent.given false, or the reverse.
+    satisfied: electronic_record_used is true and the consent facts agree.
+    not_recorded: When a fact that the outcome needs is not recorded, the check gives no rule result and is listed as a check that did not run, with that fact. The audit states the difference. It does not decide whether the disclosure rule of RESPA failed.
+  community_property_and_credit_type:
+    check: AUD-MARITAL
+    pairs: ecoa_case.marital_status_inquiry.community_property with vmi_case.community_property, and ecoa_case.marital_status_inquiry.credit_type with vmi_case.individual_unsecured.
+    credit_type_values: The ECOA value individual_unsecured agrees with true. The ECOA value other agrees with false. A null value gives no statement.
+    outcome: A pair with a value that is not recorded is not compared. One pair that differs gives not_satisfied. Each recorded pair equal gives satisfied. A check with no recorded pair gives no rule result and is listed as a check that did not run. A difference does not say which value is correct.
+  escrow_account:
+    check: AUD-ESCROW
+    fields: respa_case.escrow.account_established, fzd_case.escrow.escrowed and hpml_case.escrow_established_before_consummation.
+    not_satisfied: The RESPA fact is false and the FZD fact or the HPML fact is true.
+    satisfied: The RESPA fact is true and the FZD fact or the HPML fact is true.
+    no_result: Each other combination, and a null value or a missing field, gives no rule result. The record lists the check as a check that did not run, with the facts that are not recorded.
+  natural_person:
+    check: AUD-NATURAL-PERSON
+    fields: atr_case.borrower_is_natural_person, mla_case.borrower_is_natural_person and trid_case.consumer_natural_person.
+    outcome: A fact that is not recorded is not compared. Recorded facts that are not all equal give not_satisfied. Two or more recorded facts that are equal give satisfied. Fewer than two recorded facts give no rule result, and the record lists the check as a check that did not run. A difference does not say which value is correct.
+  creditor_open_days:
+    check: AUD-OPEN-DAYS
+    fields: trid_case.creditor_open_days with hpml_case.creditor_open_days, as sets of days. trid_case.creditor_closed_dates with hpml_case.creditor_closed_dates, as sets of dates, when both cases record it.
+    outcome: A pair with a value that is not recorded is not compared. Equal sets give satisfied. Different sets give not_satisfied. A check with no compared pair gives no rule result and is listed as a check that did not run. A difference does not say which value is correct.
+  lender_kind:
+    check: AUD-LENDER-KIND
+    note: The table of lender classes was made up for the demonstration, and the institution confirms it. A value that is not recorded, or that is in no row, gives no statement. Two values are compatible when they have one lender class in common.
+    classes: [association, farm_credit_bank, agricultural_credit_bank, bank_for_cooperatives, other_financing_institution, not_a_system_lender]
+    brr_case.lender_kind:
+      system_institution: [association, farm_credit_bank, agricultural_credit_bank]
+      bank_for_cooperatives: [bank_for_cooperatives]
+      other_financing_institution: [other_financing_institution]
+      not_qualified_lender: [not_a_system_lender]
+    elig_case.lender_kind:
+      association: [association]
+      farm_credit_bank: [farm_credit_bank]
+      agricultural_credit_bank: [agricultural_credit_bank]
+      bank_for_cooperatives: [bank_for_cooperatives]
+      other_financing_institution: [other_financing_institution]
+      not_farm_credit: [not_a_system_lender]
+    llim_case.lender_kind:
+      direct_lender_association: [association]
+      farm_credit_bank: [farm_credit_bank]
+      agricultural_credit_bank: [agricultural_credit_bank]
+      bank_for_cooperatives: [bank_for_cooperatives]
+      other: [other_financing_institution, not_a_system_lender]
+    terr_case.lender_kind:
+      farm_credit_bank: [farm_credit_bank]
+      agricultural_credit_bank: [agricultural_credit_bank]
+      federal_land_bank_association: [association]
+      federal_land_credit_association: [association]
+      production_credit_association: [association]
+      agricultural_credit_association: [association]
+      other: [bank_for_cooperatives, other_financing_institution, not_a_system_lender]
+    cev_case.lender_is_system_institution:
+      "true": [association, farm_credit_bank, agricultural_credit_bank, bank_for_cooperatives, other_financing_institution]
+      "false": [not_a_system_lender]
+    outcome: Two recorded values with no common class give not_satisfied. A common class for each two values gives satisfied. Fewer than two statements give no rule result, and the record lists the check as a check that did not run. A difference does not say which value is correct.
+values_that_agree:
+  note: Two fields that use different lists of values agree when their values are in the same row of a table. A value that is in no row gives no statement for the check. A null value gives no statement. This table is policy that was made up for the demonstration.
+  purpose:
+    consumer:
+      hpml_case.consumer_purpose: true
+      trid_case.consumer_purpose: true
+      primary_purpose: consumer
+      esign_case.primary_purpose: personal_family_household
+      fzd_case.credit_purpose: consumer
+      hmda_case.business_commercial_purpose: not_primarily
+    not_consumer:
+      hpml_case.consumer_purpose: false
+      trid_case.consumer_purpose: false
+      primary_purpose: business, commercial or agricultural
+      esign_case.primary_purpose: business or agricultural
+      fzd_case.credit_purpose: business, commercial or agricultural
+      hmda_case.business_commercial_purpose: primarily
+    no_statement: The HMDA value undetermined and the MLA value other give no statement. The field primary_purpose is the field of the ATR, RESPA, MLA and FCRA cases.
+  lien_position:
+    first: The value first, and the HMDA value first_lien.
+    subordinate: The value subordinate, and the HMDA value subordinate_lien.
+    no_statement: The RESPA value none and any other HMDA value give no statement.
+  secured_by_dwelling:
+    secured: The value true in a case that holds a boolean, and the value true of hpml_case.secured_by_principal_dwelling.
+    not_secured: The value false in a case that holds a boolean, other than hpml_case.secured_by_principal_dwelling.
+  closed_end:
+    closed_end: The value true in a case that holds a boolean, and the value closed_end in the cases that hold a list of values.
+    not_closed_end: The value false in a case that holds a boolean, and the value open_end in the cases that hold a list of values.
+  borrower_count:
+    one: ecoa_case.joint_application false, hmda_case.lar_context.co_applicant_present false, brr_case.borrower_count 1, and one entry in fcra_case.consumers.
+    two_or_more: ecoa_case.joint_application true, hmda_case.lar_context.co_applicant_present true, brr_case.borrower_count 2 or more, and two or more entries in fcra_case.consumers.
+  credit_decision:
+    approved: ecoa_case.decision_type approved_as_requested, brr_case.decision approved, fcra_case.action approved, and hmda_case.action_taken originated or approved_not_accepted.
+    denied: ecoa_case.decision_type denied, brr_case.decision denied, fcra_case.action denied, and hmda_case.action_taken denied.
+    not_decided: ecoa_case.decision_type withdrawn_by_applicant or closed_incomplete, brr_case.decision withdrawn_before_decision, and hmda_case.action_taken withdrawn or closed_incomplete.
+    no_statement: Any other value gives no statement. Examples are a counteroffer and an adverse action on an existing account.
+event_dates:
+  terms: The application date is the date that a case gives for the application. The consummation date is the date that a case gives for the time that the borrower became obligated on the loan. The decision date is the date that a case gives for the credit decision.
+  reading: The institution uses one application date, one consummation date and one decision date for all regimes. This is a more restrictive reading of the institution than the separate definitions in Regulations B, C and Z. A difference is a finding that names the dates and does not say which date is correct.
+rule_ids:
+  note: A check that makes more than one comparison gives each comparison its own rule ID. The ID is the ID of the check, a hyphen and the name of the comparison.
+  AUD-PRICING: AUD-PRICING-APR, AUD-PRICING-APOR, AUD-PRICING-TABLE-DATE and AUD-PRICING-PRODUCT.
+  AUD-DATES: AUD-DATES-APPLICATION, AUD-DATES-CONSUMMATION and AUD-DATES-DECISION.
+  AUD-DWELLING: AUD-DWELLING-SECURED and AUD-DWELLING-UNITS.
+  AUD-COVERAGE-FLAGS: AUD-COVERAGE-FLAGS-TRID and AUD-COVERAGE-FLAGS-ATR.
+  AUD-SHARED-GAP: One rule ID for each shared gap. The ID is AUD-SHARED-GAP, a hyphen and the name of the shared fact in the table of shared facts, in capital letters, with a hyphen for each underscore.
+shared_gap:
+  note: A missing fact of an agent result is the field that the result names, with the prefix of the case of that agent (for example the missing fact apor of the HPML result is hpml_case.apor). A missing fact that names more than one field, such as apr/apor, gives each field. Two missing facts are one fact when the table of shared facts lists both full field paths under one shared fact. A missing fact with no row in the table is not shared with another agent result.
+evaluation_date:
+  field: The evaluation date of the audit is case_information.review_date of the loan file. The evaluator reads it as review_date.
+  bad_value: A review_date that is absent, or is not a calendar date in the form YYYY-MM-DD, is not used. The record names the value and gives no evaluation date. The evaluator never takes a date of a case in its place, never gives 1970-01-01 and never raises an error for it.
+case_id:
+  fields: The case ID of the loan file is case_information.case_id. It is compared with case_id of each case.
+severities:
+  High: A difference that changes a regulatory result or a regulatory report.
+  Moderate: A difference in a fact that the regimes share.
+  Low: A difference in an identifier.
+conclusion:
+  no_agent_result: With no agent result, the classification, the determination status and the compliance result are Unable To Determine.
+  multiple: With two or more cross-regime findings, the classification is Multiple Cross-Regime Deficiencies.
+  single: With one cross-regime finding, the classification is Cross-Regime Deficiency.
+  isolated: With no cross-regime finding and one or more isolated findings, the classification is Isolated Findings.
+  pass: With no finding and all expected agents reported, the classification is Pass.
+  missing_agent: With no finding and an expected agent missing, the classification is Unable To Determine.
+  compliance_result: The compliance result is Non-Compliant when a domain agent result is Non-Compliant. If not, it is Potential Issue when there is a finding or a missing agent. If not, it is Compliant.
+isolated_finding:
+  rule_result: A domain agent that has a rule result with the outcome not_satisfied, unable_to_determine, review_required or not_eligible is an isolated finding.
+  domain_result: A domain agent whose compliance result is not Compliant and not Not Applicable is also an isolated finding when no rule result of that agent is a finding. A null or unknown compliance result counts the same.
+  pass_condition: Pass needs each domain result to be Compliant or Not Applicable.
+determination_status:
+  no_agent_result: The determination status is Unable To Determine when there is no agent result.
+  findings: The determination status is Determined when there are findings, also when an expected agent is missing.
+  missing_agent: The determination status is Unable To Determine when there is no finding and an expected agent is missing.
+  pass: The determination status is Determined when the classification is Pass.
+remediation_priorities:
+  order: The remediation priorities list the cross-regime findings first, by severity from High to Low, and then the isolated findings.
+checks_not_run:
+  record: The record lists each check that did not run, with the values that it lacked, and the narrative states the count of these checks.
+  minimum: The policy sets no minimum number of checks that ran. The institution decides if Pass needs one.

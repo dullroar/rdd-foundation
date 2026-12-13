@@ -1,0 +1,2 @@
+parameter,scope,value,type,unit,effective_from,effective_to,mark,source,decision
+hvcre_dwelling_share_min_pct,regulatory,50,Decimal,percent,2025-01-01,,V,12 CFR 628.2,

@@ -1,0 +1,9 @@
+authority_note: Each value is a number that 12 CFR 1002.9 prints; eCFR snapshot issued 2026-10-07. Day counts - 1002.9(a)(1)(i)
+  to (iv), (c)(1) and (e). Small-volume creditor limit - 1002.9(d). Reasons request - 1002.9(a)(2)(ii).
+citation: ECOA pack numbers of 12 CFR 1002.9(a)(1), (a)(2)(ii), (c)(1), (d) and (e)
+source_type: reference_data
+notification_days: 30
+counteroffer_notice_days: 90
+small_volume_creditor_max_applications: 150
+reasons_request_days: 60
+status_inquiry_days: 30

@@ -1,0 +1,336 @@
+# Canonical source registry for the builder agents.
+#
+# For each compliance domain: where the rule text and reference data live (Federal sources),
+# and where the builders go for specs (how to build the MCP server, how to explain it as an
+# agent). Builders fetch these at BUILD time only; nothing fetches at loan-evaluation time.
+# Re-running `python -m builders.build run` after a rule change notices which source text
+# changed (normalized-text hash vs builders/sources.lock.yaml) and rebuilds ONLY the affected
+# domain, bumping only that domain's component versions.
+#
+# source.kind:
+#   ecfr_section  {title, part, section}   eCFR versioner API, text as of "up to date" date
+#   url           {url, select_regex?}     any page; select_regex narrows to the stable fragment
+#   manual        {url}                    not fetchable by a script (bot-blocked / no stable API);
+#                                          the builder reports it and a human refreshes the snapshot
+# source.snapshot: where the build stores the fetched text (inside the domain's pack).
+# Only URLs that were verified reachable when this file was written are listed.
+
+common:
+  mcp_spec: {url: "https://modelcontextprotocol.io/specification/latest", note: "How MCP servers/tools are specified"}
+  a2a_spec: {url: "https://a2a-protocol.org/latest/specification/", note: "How agents are exposed and discovered"}
+
+domains:
+  ybs:
+    agent_key: ybs
+    agent_name: "YBS Classification Compliance Agent"
+    agent_track: "FCA Young, Beginning, and Small Farmer (YBS) Classification"
+    authority: Farm Credit Administration (12 CFR 614)
+    sources:
+      - {id: ecfr-12-cfr-614-4165, type: regulatory, citation: "12 CFR 614.4165", kind: ecfr_section, title: 12, part: 614, section: "614.4165", snapshot: compliance_mcp/ybs/pack/sources/12-cfr-614-4165.xml}
+      - {id: fca-ybs-faq, type: institution_policy, citation: "FCA Frequently Asked Questions, Young, beginning, and small farmers and ranchers (PDF dated 2025-08-21)", kind: url, url: "https://www.fca.gov/bank-oversight/guidance-faqs/young-beginning-and-small-farmers-and-ranchers", snapshot: compliance_mcp/ybs/pack/sources/fca-ybs-faq.htm}
+      - {id: ecfr-12-cfr-613-3000, type: regulatory, citation: "12 CFR 613.3000", kind: ecfr_section, title: 12, part: 613, section: "613.3000", snapshot: compliance_mcp/ybs/pack/sources/12-cfr-613-3000.xml}
+    spec_sites:
+      mcp: []
+      agent: []
+    notes: >-
+      The numeric thresholds and entity-attribution method are institution policy in the pack
+      (thresholds.yaml, entity_policy.yaml), not derived from the regulation text. Builders must
+      never overwrite policy files from regulatory sources.
+
+  hpml:
+    agent_key: hpml
+    agent_name: "HPML Compliance Agent"
+    agent_track: "Higher-Priced Mortgage Loan (HPML)"
+    authority: Consumer Financial Protection Bureau (Regulation Z)
+    sources:
+      - {id: ecfr-12-cfr-1026-35, type: regulatory, citation: "12 CFR 1026.35", kind: ecfr_section, title: 12, part: 1026, section: "1026.35", snapshot: compliance_mcp/hpml/pack/sources/12-cfr-1026-35.xml}
+      - {id: fhfa-conforming-limit-2026, type: reference_data, citation: "FHFA 2026 conforming loan limit (one-unit baseline)", kind: url, url: "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-values-for-2026", select_regex: "2026 CLL value for one-unit properties will be \\$[0-9,]+", snapshot: compliance_mcp/hpml/pack/sources/fhfa-2026-cll-release.html}
+      - {id: ffiec-apor-legacy-csv, type: reference_data, citation: "FFIEC APOR tables (legacy CSVs, 2000-01-03 to 2017-12-25)", kind: manual, url: "https://www.ffiec.gov/ratespread/aportables.htm", note: "Bot-checked from scripts; person-downloaded to compliance_mcp/hpml/sources/apor/. Frozen at 2017-12-25. See compliance_mcp/hpml/pack/APOR.md"}
+      - {id: cfpb-ffiec-rate-spread-api, type: reference_data, citation: "CFPB/FFIEC HMDA Platform Rate Spread API (current APOR, 2017-01-02 onward; APOR = apr - rateSpread)", kind: manual, url: "https://ffiec.cfpb.gov/documentation/api/rate-spread/", note: "Scriptable, no key, but not yet integrated; needs a decision (compliance_mcp/hpml/pack/APOR.md)"}
+      - {id: ecfr-12-cfr-1026-supplement-i, type: regulatory, citation: "Supplement I to 12 CFR part 1026", kind: ecfr_appendix, title: 12, part: 1026, appendix: "Supplement I to Part 1026", snapshot: compliance_mcp/hpml/pack/sources/12-cfr-1026-supplement-i.xml}
+      - {id: ecfr-12-cfr-1026-2, type: regulatory, citation: "12 CFR 1026.2", kind: ecfr_section, title: 12, part: 1026, section: "1026.2", snapshot: compliance_mcp/hpml/pack/sources/12-cfr-1026-2.xml}
+    spec_sites: {mcp: [], agent: []}
+
+  trid:
+    agent_key: trid
+    agent_name: "TRID Compliance Agent"
+    agent_track: "TILA-RESPA Integrated Disclosure (TRID)"
+    authority: Consumer Financial Protection Bureau (Regulation Z)
+    sources:
+      - {id: ecfr-12-cfr-1026-19, type: regulatory, citation: "12 CFR 1026.19", kind: ecfr_section, title: 12, part: 1026, section: "1026.19", snapshot: compliance_mcp/trid/pack/sources/12-cfr-1026-19.xml}
+      - {id: ecfr-12-cfr-1026-2, type: regulatory, citation: "12 CFR 1026.2", kind: ecfr_section, title: 12, part: 1026, section: "1026.2", snapshot: compliance_mcp/trid/pack/sources/12-cfr-1026-2.xml}
+      - {id: ecfr-12-cfr-1026-3, type: regulatory, citation: "12 CFR 1026.3", kind: ecfr_section, title: 12, part: 1026, section: "1026.3", snapshot: compliance_mcp/trid/pack/sources/12-cfr-1026-3.xml}
+      - {id: ecfr-12-cfr-1026-supplement-i, type: regulatory, citation: "Supplement I to 12 CFR part 1026", kind: ecfr_appendix, title: 12, part: 1026, appendix: "Supplement I to Part 1026", snapshot: compliance_mcp/trid/pack/sources/12-cfr-1026-supplement-i.xml}
+      - {id: fr-82-37656, type: regulatory, citation: "82 FR 37656 (2017-08-11), final rule, amendments to the integrated mortgage disclosures", kind: url, url: "https://www.govinfo.gov/content/pkg/FR-2017-08-11/html/2017-15764.htm", snapshot: compliance_mcp/trid/pack/sources/fr-2017-15764.htm}
+    spec_sites:
+      mcp: [{url: "https://www.consumerfinance.gov/compliance/compliance-resources/mortgage-resources/tila-respa-integrated-disclosures/", note: "CFPB TRID compliance resources"}]
+      agent: [{url: "https://www.consumerfinance.gov/compliance/compliance-resources/mortgage-resources/tila-respa-integrated-disclosures/", note: "CFPB TRID compliance resources"}]
+
+  hmda:
+    agent_key: hmda
+    agent_name: "HMDA Compliance Agent"
+    agent_track: "Home Mortgage Disclosure Act (HMDA)"
+    authority: Consumer Financial Protection Bureau (Regulation C)
+    sources:
+      - {id: ecfr-12-cfr-1003-2, type: regulatory, citation: "12 CFR 1003.2", kind: ecfr_section, title: 12, part: 1003, section: "1003.2", snapshot: compliance_mcp/hmda/pack/sources/12-cfr-1003-2.xml}
+      - {id: ecfr-12-cfr-1003-3, type: regulatory, citation: "12 CFR 1003.3", kind: ecfr_section, title: 12, part: 1003, section: "1003.3", snapshot: compliance_mcp/hmda/pack/sources/12-cfr-1003-3.xml}
+      - {id: ecfr-12-cfr-1003-4, type: regulatory, citation: "12 CFR 1003.4", kind: ecfr_section, title: 12, part: 1003, section: "1003.4", snapshot: compliance_mcp/hmda/pack/sources/12-cfr-1003-4.xml}
+      - {id: ecfr-12-cfr-1003-appendix-b, type: regulatory, citation: "12 CFR part 1003 Appendix B (ethnicity, race and sex collection)", kind: ecfr_appendix, title: 12, part: 1003, appendix: "Appendix B to Part 1003", snapshot: compliance_mcp/hmda/pack/sources/12-cfr-1003-appendix-b.xml}
+      - {id: ecfr-12-cfr-1003-appendix-c, type: regulatory, citation: "12 CFR part 1003 Appendix C (ULI check digit)", kind: ecfr_appendix, title: 12, part: 1003, appendix: "Appendix C to Part 1003", snapshot: compliance_mcp/hmda/pack/sources/12-cfr-1003-appendix-c.xml}
+      - {id: ffiec-hmda-filing-instructions-guide, type: reference_data, citation: "FFIEC HMDA Filing Instructions Guide (code lists and file format)", kind: manual, url: "https://ffiec.cfpb.gov/documentation/", note: "Not scriptable (the PDF link returns 403/404). This pack encodes value domains from the regulation and Appendices B and C only; FIG code lists are NOT pinned."}
+      - {id: ecfr-12-cfr-1003-supplement-i, type: regulatory, citation: "Supplement I to 12 CFR part 1003", kind: ecfr_appendix, title: 12, part: 1003, appendix: "Supplement I to Part 1003", snapshot: compliance_mcp/hmda/pack/sources/12-cfr-1003-supplement-i.xml}
+    spec_sites:
+      mcp: [{url: "https://ffiec.cfpb.gov/documentation/", note: "HMDA Platform documentation (filing specs)"}]
+      agent: [{url: "https://www.consumerfinance.gov/data-research/hmda/", note: "CFPB HMDA overview"}]
+
+  ecoa:
+    agent_key: ecoa
+    agent_name: "ECOA Compliance Agent"
+    agent_track: "Equal Credit Opportunity Act (ECOA)"
+    authority: Consumer Financial Protection Bureau (Regulation B)
+    sources:
+      - {id: ecfr-12-cfr-1002-2, type: regulatory, citation: "12 CFR 1002.2", kind: ecfr_section, title: 12, part: 1002, section: "1002.2", snapshot: compliance_mcp/ecoa/pack/sources/12-cfr-1002-2.xml}
+      - {id: ecfr-12-cfr-1002-5, type: regulatory, citation: "12 CFR 1002.5", kind: ecfr_section, title: 12, part: 1002, section: "1002.5", snapshot: compliance_mcp/ecoa/pack/sources/12-cfr-1002-5.xml}
+      - {id: ecfr-12-cfr-1002-6, type: regulatory, citation: "12 CFR 1002.6", kind: ecfr_section, title: 12, part: 1002, section: "1002.6", snapshot: compliance_mcp/ecoa/pack/sources/12-cfr-1002-6.xml}
+      - {id: ecfr-12-cfr-1002-7, type: regulatory, citation: "12 CFR 1002.7", kind: ecfr_section, title: 12, part: 1002, section: "1002.7", snapshot: compliance_mcp/ecoa/pack/sources/12-cfr-1002-7.xml}
+      - {id: ecfr-12-cfr-1002-9, type: regulatory, citation: "12 CFR 1002.9", kind: ecfr_section, title: 12, part: 1002, section: "1002.9", snapshot: compliance_mcp/ecoa/pack/sources/12-cfr-1002-9.xml}
+      - {id: ecfr-12-cfr-1002-supplement-i, type: regulatory, citation: "Supplement I to 12 CFR part 1002", kind: ecfr_appendix, title: 12, part: 1002, appendix: "Supplement I to Part 1002", snapshot: compliance_mcp/ecoa/pack/sources/12-cfr-1002-supplement-i.xml}
+    spec_sites: {mcp: [], agent: []}
+
+  vmi:
+    agent_key: vmi
+    agent_name: "VMI Compliance Agent"
+    agent_track: "Voluntary Monitoring Information (VMI)"
+    authority: Consumer Financial Protection Bureau (Regulation B, monitoring information)
+    sources:
+      - {id: ecfr-12-cfr-1002-13, type: regulatory, citation: "12 CFR 1002.13", kind: ecfr_section, title: 12, part: 1002, section: "1002.13", snapshot: compliance_mcp/vmi/pack/sources/12-cfr-1002-13.xml}
+      - {id: ecfr-12-cfr-1002-5, type: regulatory, citation: "12 CFR 1002.5", kind: ecfr_section, title: 12, part: 1002, section: "1002.5", snapshot: compliance_mcp/vmi/pack/sources/12-cfr-1002-5.xml}
+      - {id: ecfr-12-cfr-1002-supplement-i, type: regulatory, citation: "Supplement I to 12 CFR part 1002", kind: ecfr_appendix, title: 12, part: 1002, appendix: "Supplement I to Part 1002", snapshot: compliance_mcp/vmi/pack/sources/12-cfr-1002-supplement-i.xml}
+      - {id: ecfr-12-cfr-1002-4, type: regulatory, citation: "12 CFR 1002.4", kind: ecfr_section, title: 12, part: 1002, section: "1002.4", snapshot: compliance_mcp/vmi/pack/sources/12-cfr-1002-4.xml}
+      - {id: ecfr-12-cfr-1002-15, type: regulatory, citation: "12 CFR 1002.15", kind: ecfr_section, title: 12, part: 1002, section: "1002.15", snapshot: compliance_mcp/vmi/pack/sources/12-cfr-1002-15.xml}
+      - {id: ecfr-12-cfr-1002-2, type: regulatory, citation: "12 CFR 1002.2", kind: ecfr_section, title: 12, part: 1002, section: "1002.2", snapshot: compliance_mcp/vmi/pack/sources/12-cfr-1002-2.xml}
+    spec_sites: {mcp: [], agent: []}
+
+  hvcre:
+    agent_key: hvcre
+    agent_name: "HVCRE Compliance Agent"
+    agent_track: "High Volatility Commercial Real Estate (HVCRE)"
+    authority: Farm Credit Administration (12 CFR 628, capital)
+    sources:
+      - {id: ecfr-12-cfr-628-2, type: regulatory, citation: "12 CFR 628.2", kind: ecfr_section, title: 12, part: 628, section: "628.2", snapshot: compliance_mcp/hvcre/pack/sources/12-cfr-628-2.xml}
+      - {id: ecfr-12-cfr-628-appendix-a, type: regulatory, citation: "Appendix A to 12 CFR part 628", kind: ecfr_appendix, title: 12, part: 628, appendix: "Appendix A to Part 628", snapshot: compliance_mcp/hvcre/pack/sources/12-cfr-628-appendix-a.xml}
+      - {id: ecfr-12-cfr-619-9025, type: regulatory, citation: "12 CFR 619.9025", kind: ecfr_section, title: 12, part: 619, section: "619.9025", snapshot: compliance_mcp/hvcre/pack/sources/12-cfr-619-9025.xml}
+      - {id: ecfr-12-cfr-613-3000, type: regulatory, citation: "12 CFR 613.3000", kind: ecfr_section, title: 12, part: 613, section: "613.3000", snapshot: compliance_mcp/hvcre/pack/sources/12-cfr-613-3000.xml}
+      - {id: ecfr-12-cfr-614-4260, type: regulatory, citation: "12 CFR 614.4260", kind: ecfr_section, title: 12, part: 614, section: "614.4260", snapshot: compliance_mcp/hvcre/pack/sources/12-cfr-614-4260.xml}
+      - {id: fr-89-25117, type: regulatory, citation: "89 FR 25117", kind: url, url: "https://www.govinfo.gov/content/pkg/FR-2024-04-10/html/2024-07060.htm", snapshot: compliance_mcp/hvcre/pack/sources/89-fr-25117.htm}
+      - {id: fca-hvcre-faq, type: institution_policy, citation: "FCA examination guidance, questions and answers on risk-weighting HVCRE exposures (page updated 2026-03-05)", kind: url, url: "https://www.fca.gov/bank-oversight/guidance-faqs/risk-weighting-hvcre-exposures", snapshot: compliance_mcp/hvcre/pack/sources/fca-hvcre-faq.html}
+    spec_sites: {mcp: [], agent: []}
+
+  fzd:
+    agent_key: fzd
+    agent_name: "FZD Compliance Agent"
+    agent_track: "Flood Zone Determination (FZD)"
+    authority: Farm Credit Administration (12 CFR 614 subpart S, flood insurance)
+    sources:
+      - {id: ecfr-12-cfr-614-4925, type: regulatory, citation: "12 CFR 614.4925", kind: ecfr_section, title: 12, part: 614, section: "614.4925", snapshot: compliance_mcp/fzd/pack/sources/12-cfr-614-4925.xml}
+      - {id: ecfr-12-cfr-614-4930, type: regulatory, citation: "12 CFR 614.4930", kind: ecfr_section, title: 12, part: 614, section: "614.4930", snapshot: compliance_mcp/fzd/pack/sources/12-cfr-614-4930.xml}
+      - {id: ecfr-12-cfr-614-4935, type: regulatory, citation: "12 CFR 614.4935", kind: ecfr_section, title: 12, part: 614, section: "614.4935", snapshot: compliance_mcp/fzd/pack/sources/12-cfr-614-4935.xml}
+      - {id: ecfr-12-cfr-614-4940, type: regulatory, citation: "12 CFR 614.4940", kind: ecfr_section, title: 12, part: 614, section: "614.4940", snapshot: compliance_mcp/fzd/pack/sources/12-cfr-614-4940.xml}
+      - {id: ecfr-12-cfr-614-4945, type: regulatory, citation: "12 CFR 614.4945", kind: ecfr_section, title: 12, part: 614, section: "614.4945", snapshot: compliance_mcp/fzd/pack/sources/12-cfr-614-4945.xml}
+      - {id: ecfr-12-cfr-614-4955, type: regulatory, citation: "12 CFR 614.4955", kind: ecfr_section, title: 12, part: 614, section: "614.4955", snapshot: compliance_mcp/fzd/pack/sources/12-cfr-614-4955.xml}
+      - {id: ecfr-12-cfr-614-4920, type: regulatory, citation: "12 CFR 614.4920", kind: ecfr_section, title: 12, part: 614, section: "614.4920", snapshot: compliance_mcp/fzd/pack/sources/12-cfr-614-4920.xml}
+      - {id: ecfr-12-cfr-614-4932, type: regulatory, citation: "12 CFR 614.4932", kind: ecfr_section, title: 12, part: 614, section: "614.4932", snapshot: compliance_mcp/fzd/pack/sources/12-cfr-614-4932.xml}
+      - {id: ecfr-12-cfr-614-4950, type: regulatory, citation: "12 CFR 614.4950", kind: ecfr_section, title: 12, part: 614, section: "614.4950", snapshot: compliance_mcp/fzd/pack/sources/12-cfr-614-4950.xml}
+      - {id: ecfr-12-cfr-614-4960, type: regulatory, citation: "12 CFR 614.4960", kind: ecfr_section, title: 12, part: 614, section: "614.4960", snapshot: compliance_mcp/fzd/pack/sources/12-cfr-614-4960.xml}
+    spec_sites: {mcp: [], agent: []}
+
+  atr:
+    agent_key: atr
+    agent_name: "ATR Compliance Agent"
+    agent_track: "Regulation Z Ability to Repay (ATR) and Qualified Mortgage (QM)"
+    authority: "Consumer Financial Protection Bureau (12 CFR 1026)"
+    sources:
+      - {id: ecfr-12-cfr-1026-3, type: regulatory, citation: "12 CFR 1026.3", kind: ecfr_section, title: 12, part: 1026, section: "1026.3", snapshot: compliance_mcp/atr/pack/sources/12-cfr-1026-3.xml}
+      - {id: ecfr-12-cfr-1026-43, type: regulatory, citation: "12 CFR 1026.43", kind: ecfr_section, title: 12, part: 1026, section: "1026.43", snapshot: compliance_mcp/atr/pack/sources/12-cfr-1026-43.xml}
+      - {id: fr-91-80837, type: regulatory, citation: "91 FR 80837", kind: url, url: "https://www.govinfo.gov/content/pkg/FR-2026-12-10/html/2026-25165.htm", snapshot: compliance_mcp/atr/pack/sources/fr-2026-25165.htm}
+      - {id: ecfr-12-cfr-1026-supplement-i, type: regulatory, citation: "Supplement I to 12 CFR part 1026", kind: ecfr_appendix, title: 12, part: 1026, appendix: "Supplement I to Part 1026", snapshot: compliance_mcp/atr/pack/sources/12-cfr-1026-supplement-i.xml}
+      - {id: ecfr-12-cfr-1026-36, type: regulatory, citation: "12 CFR 1026.36", kind: ecfr_section, title: 12, part: 1026, section: "1026.36", snapshot: compliance_mcp/atr/pack/sources/12-cfr-1026-36.xml}
+    spec_sites: {mcp: [], agent: []}
+
+  respa:
+    agent_key: respa
+    agent_name: "RESPA Compliance Agent"
+    agent_track: "Real Estate Settlement Procedures Act (RESPA), Regulation X, at origination"
+    authority: "Consumer Financial Protection Bureau (12 CFR 1024)"
+    sources:
+      - {id: ecfr-12-cfr-1024-2, type: regulatory, citation: "12 CFR 1024.2", kind: ecfr_section, title: 12, part: 1024, section: "1024.2", snapshot: compliance_mcp/respa/pack/sources/12-cfr-1024-2.xml}
+      - {id: ecfr-12-cfr-1024-5, type: regulatory, citation: "12 CFR 1024.5", kind: ecfr_section, title: 12, part: 1024, section: "1024.5", snapshot: compliance_mcp/respa/pack/sources/12-cfr-1024-5.xml}
+      - {id: ecfr-12-cfr-1024-14, type: regulatory, citation: "12 CFR 1024.14", kind: ecfr_section, title: 12, part: 1024, section: "1024.14", snapshot: compliance_mcp/respa/pack/sources/12-cfr-1024-14.xml}
+      - {id: ecfr-12-cfr-1024-15, type: regulatory, citation: "12 CFR 1024.15", kind: ecfr_section, title: 12, part: 1024, section: "1024.15", snapshot: compliance_mcp/respa/pack/sources/12-cfr-1024-15.xml}
+      - {id: ecfr-12-cfr-1024-17, type: regulatory, citation: "12 CFR 1024.17", kind: ecfr_section, title: 12, part: 1024, section: "1024.17", snapshot: compliance_mcp/respa/pack/sources/12-cfr-1024-17.xml}
+      - {id: ecfr-12-cfr-1024-20, type: regulatory, citation: "12 CFR 1024.20", kind: ecfr_section, title: 12, part: 1024, section: "1024.20", snapshot: compliance_mcp/respa/pack/sources/12-cfr-1024-20.xml}
+      - {id: ecfr-12-cfr-1024-3, type: regulatory, citation: "12 CFR 1024.3", kind: ecfr_section, title: 12, part: 1024, section: "1024.3", snapshot: compliance_mcp/respa/pack/sources/12-cfr-1024-3.xml}
+      - {id: ecfr-12-cfr-1026-3, type: regulatory, citation: "12 CFR 1026.3", kind: ecfr_section, title: 12, part: 1026, section: "1026.3", snapshot: compliance_mcp/respa/pack/sources/12-cfr-1026-3.xml}
+      - {id: ecfr-12-cfr-1026-40, type: regulatory, citation: "12 CFR 1026.40", kind: ecfr_section, title: 12, part: 1026, section: "1026.40", snapshot: compliance_mcp/respa/pack/sources/12-cfr-1026-40.xml}
+      - {id: ecfr-12-cfr-1026-2, type: regulatory, citation: "12 CFR 1026.2", kind: ecfr_section, title: 12, part: 1026, section: "1026.2", snapshot: compliance_mcp/respa/pack/sources/12-cfr-1026-2.xml}
+      - {id: ecfr-12-cfr-1026-20, type: regulatory, citation: "12 CFR 1026.20", kind: ecfr_section, title: 12, part: 1026, section: "1026.20", snapshot: compliance_mcp/respa/pack/sources/12-cfr-1026-20.xml}
+      - {id: usc-12-2607, type: regulatory, citation: "12 U.S.C. 2607", kind: url, url: "https://www.govinfo.gov/content/pkg/USCODE-2024-title12/html/USCODE-2024-title12-chap27-sec2607.htm", snapshot: compliance_mcp/respa/pack/sources/12-usc-2607.htm}
+      - {id: usc-12-2604, type: regulatory, citation: "12 U.S.C. 2604", kind: url, url: "https://www.govinfo.gov/content/pkg/USCODE-2024-title12/html/USCODE-2024-title12-chap27-sec2604.htm", snapshot: compliance_mcp/respa/pack/sources/12-usc-2604.htm}
+      - {id: usc-12-2609, type: regulatory, citation: "12 U.S.C. 2609", kind: url, url: "https://www.govinfo.gov/content/pkg/USCODE-2024-title12/html/USCODE-2024-title12-chap27-sec2609.htm", snapshot: compliance_mcp/respa/pack/sources/12-usc-2609.htm}
+      - {id: fr-78-79730, type: regulatory, citation: "78 FR 79730 (2013-12-31), final rule, integrated mortgage disclosures", kind: url, url: "https://www.govinfo.gov/content/pkg/FR-2013-12-31/html/2013-28210.htm", snapshot: compliance_mcp/respa/pack/sources/fr-2013-28210.htm}
+      - {id: fr-59-6506, type: regulatory, citation: "59 FR 6506 (1994-02-10), final rule, Regulation X, refinancings and subordinate liens", kind: url, url: "https://www.govinfo.gov/content/pkg/FR-1994-02-10/html/94-3035.htm", snapshot: compliance_mcp/respa/pack/sources/fr-94-3035.htm}
+    spec_sites: {mcp: [], agent: []}
+
+  mla:
+    agent_key: mla
+    agent_name: "MLA Compliance Agent"
+    agent_track: "Military Lending Act (MLA)"
+    authority: "Department of Defense (32 CFR 232; 10 U.S.C. 987)"
+    sources:
+      - {id: ecfr-32-cfr-232-1, type: regulatory, citation: "32 CFR 232.1", kind: ecfr_section, title: 32, part: 232, section: "232.1", snapshot: compliance_mcp/mla/pack/sources/32-cfr-232-1.xml}
+      - {id: ecfr-32-cfr-232-2, type: regulatory, citation: "32 CFR 232.2", kind: ecfr_section, title: 32, part: 232, section: "232.2", snapshot: compliance_mcp/mla/pack/sources/32-cfr-232-2.xml}
+      - {id: ecfr-32-cfr-232-3, type: regulatory, citation: "32 CFR 232.3", kind: ecfr_section, title: 32, part: 232, section: "232.3", snapshot: compliance_mcp/mla/pack/sources/32-cfr-232-3.xml}
+      - {id: ecfr-32-cfr-232-4, type: regulatory, citation: "32 CFR 232.4", kind: ecfr_section, title: 32, part: 232, section: "232.4", snapshot: compliance_mcp/mla/pack/sources/32-cfr-232-4.xml}
+      - {id: ecfr-32-cfr-232-5, type: regulatory, citation: "32 CFR 232.5", kind: ecfr_section, title: 32, part: 232, section: "232.5", snapshot: compliance_mcp/mla/pack/sources/32-cfr-232-5.xml}
+      - {id: ecfr-32-cfr-232-6, type: regulatory, citation: "32 CFR 232.6", kind: ecfr_section, title: 32, part: 232, section: "232.6", snapshot: compliance_mcp/mla/pack/sources/32-cfr-232-6.xml}
+      - {id: ecfr-32-cfr-232-7, type: regulatory, citation: "32 CFR 232.7", kind: ecfr_section, title: 32, part: 232, section: "232.7", snapshot: compliance_mcp/mla/pack/sources/32-cfr-232-7.xml}
+      - {id: ecfr-32-cfr-232-8, type: regulatory, citation: "32 CFR 232.8", kind: ecfr_section, title: 32, part: 232, section: "232.8", snapshot: compliance_mcp/mla/pack/sources/32-cfr-232-8.xml}
+      - {id: usc-10-987, type: regulatory, citation: "10 U.S.C. 987", kind: url, url: "https://www.govinfo.gov/content/pkg/USCODE-2024-title10/html/USCODE-2024-title10-subtitleA-partII-chap49-sec987.htm", snapshot: compliance_mcp/mla/pack/sources/10-usc-987.htm}
+      - {id: ecfr-32-cfr-232-12, type: regulatory, citation: "32 CFR 232.12", kind: ecfr_section, title: 32, part: 232, section: "232.12", snapshot: compliance_mcp/mla/pack/sources/32-cfr-232-12.xml}
+      - {id: ecfr-32-cfr-232-13, type: regulatory, citation: "32 CFR 232.13", kind: ecfr_section, title: 32, part: 232, section: "232.13", snapshot: compliance_mcp/mla/pack/sources/32-cfr-232-13.xml}
+      - {id: fr-81-58840, type: regulatory, citation: "81 FR 58840", kind: url, url: "https://www.govinfo.gov/content/pkg/FR-2016-08-26/html/2016-20486.htm", snapshot: compliance_mcp/mla/pack/sources/81-fr-58840.htm}
+      - {id: fr-82-58739, type: regulatory, citation: "82 FR 58739", kind: url, url: "https://www.govinfo.gov/content/pkg/FR-2017-12-14/html/2017-26974.htm", snapshot: compliance_mcp/mla/pack/sources/82-fr-58739.htm}
+      - {id: fr-85-11842, type: regulatory, citation: "85 FR 11842", kind: url, url: "https://www.govinfo.gov/content/pkg/FR-2020-02-28/html/2020-04041.htm", snapshot: compliance_mcp/mla/pack/sources/85-fr-11842.htm}
+    spec_sites: {mcp: [], agent: []}
+
+  fcra:
+    agent_key: fcra
+    agent_name: "FCRA Compliance Agent"
+    agent_track: "Fair Credit Reporting Act (FCRA), Regulation V, notices to the applicant"
+    authority: "Consumer Financial Protection Bureau (12 CFR 1022; 15 U.S.C. 1681m)"
+    sources:
+      - {id: ecfr-12-cfr-1022-70, type: regulatory, citation: "12 CFR 1022.70", kind: ecfr_section, title: 12, part: 1022, section: "1022.70", snapshot: compliance_mcp/fcra/pack/sources/12-cfr-1022-70.xml}
+      - {id: ecfr-12-cfr-1022-71, type: regulatory, citation: "12 CFR 1022.71", kind: ecfr_section, title: 12, part: 1022, section: "1022.71", snapshot: compliance_mcp/fcra/pack/sources/12-cfr-1022-71.xml}
+      - {id: ecfr-12-cfr-1022-72, type: regulatory, citation: "12 CFR 1022.72", kind: ecfr_section, title: 12, part: 1022, section: "1022.72", snapshot: compliance_mcp/fcra/pack/sources/12-cfr-1022-72.xml}
+      - {id: ecfr-12-cfr-1022-73, type: regulatory, citation: "12 CFR 1022.73", kind: ecfr_section, title: 12, part: 1022, section: "1022.73", snapshot: compliance_mcp/fcra/pack/sources/12-cfr-1022-73.xml}
+      - {id: ecfr-12-cfr-1022-74, type: regulatory, citation: "12 CFR 1022.74", kind: ecfr_section, title: 12, part: 1022, section: "1022.74", snapshot: compliance_mcp/fcra/pack/sources/12-cfr-1022-74.xml}
+      - {id: ecfr-12-cfr-1022-75, type: regulatory, citation: "12 CFR 1022.75", kind: ecfr_section, title: 12, part: 1022, section: "1022.75", snapshot: compliance_mcp/fcra/pack/sources/12-cfr-1022-75.xml}
+      - {id: usc-15-1681m, type: regulatory, citation: "15 U.S.C. 1681m", kind: url, url: "https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap41-subchapIII-sec1681m.htm", snapshot: compliance_mcp/fcra/pack/sources/15-usc-1681m.htm}
+      - {id: usc-15-1681g-2024, type: regulatory, citation: "15 U.S.C. 1681g", kind: url, url: "https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap41-subchapIII-sec1681g.htm", snapshot: compliance_mcp/fcra/pack/sources/15-usc-1681g.htm}
+      - {id: usc-15-1681a-2024, type: regulatory, citation: "15 U.S.C. 1681a", kind: url, url: "https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap41-subchapIII-sec1681a.htm", snapshot: compliance_mcp/fcra/pack/sources/15-usc-1681a.htm}
+      - {id: usc-15-1691-2024, type: regulatory, citation: "15 U.S.C. 1691", kind: url, url: "https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap41-subchapIV-sec1691.htm", snapshot: compliance_mcp/fcra/pack/sources/15-usc-1691.htm}
+      - {id: ecfr-12-cfr-1002-2, type: regulatory, citation: "12 CFR 1002.2", kind: ecfr_section, title: 12, part: 1002, section: "1002.2", snapshot: compliance_mcp/fcra/pack/sources/12-cfr-1002-2.xml}
+      - {id: fr-75-2724-2010-01-15, type: regulatory, citation: "75 FR 2724", kind: url, url: "https://www.govinfo.gov/content/pkg/FR-2010-01-15/html/E9-30678.htm", snapshot: compliance_mcp/fcra/pack/sources/fr-75-2724.htm}
+    spec_sites: {mcp: [], agent: []}
+
+  esign:
+    agent_key: esign
+    agent_name: "E-SIGN Compliance Agent"
+    agent_track: "Electronic Signatures in Global and National Commerce Act (E-SIGN), consumer consent"
+    authority: "15 U.S.C. 7001"
+    sources:
+      - {id: usc-15-7001, type: regulatory, citation: "15 U.S.C. 7001", kind: url, url: "https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap96-subchapI-sec7001.htm", snapshot: compliance_mcp/esign/pack/sources/15-usc-7001.htm}
+      - {id: usc-15-7006, type: regulatory, citation: "15 U.S.C. 7006", kind: url, url: "https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap96-subchapI-sec7006.htm", snapshot: compliance_mcp/esign/pack/sources/15-usc-7006.htm}
+      - {id: ecfr-12-cfr-1002-4, type: regulatory, citation: "12 CFR 1002.4", kind: ecfr_section, title: 12, part: 1002, section: "1002.4", snapshot: compliance_mcp/esign/pack/sources/12-cfr-1002-4.xml}
+    spec_sites: {mcp: [], agent: []}
+
+  brr:
+    agent_key: brr
+    agent_name: "Borrower Rights Compliance Agent"
+    agent_track: "FCA Borrower Rights (12 CFR part 617) at origination"
+    authority: "Farm Credit Administration (12 CFR 617)"
+    sources:
+      - {id: ecfr-12-cfr-617-7000, type: regulatory, citation: "12 CFR 617.7000", kind: ecfr_section, title: 12, part: 617, section: "617.7000", snapshot: compliance_mcp/brr/pack/sources/12-cfr-617-7000.xml}
+      - {id: ecfr-12-cfr-617-7005, type: regulatory, citation: "12 CFR 617.7005", kind: ecfr_section, title: 12, part: 617, section: "617.7005", snapshot: compliance_mcp/brr/pack/sources/12-cfr-617-7005.xml}
+      - {id: ecfr-12-cfr-617-7010, type: regulatory, citation: "12 CFR 617.7010", kind: ecfr_section, title: 12, part: 617, section: "617.7010", snapshot: compliance_mcp/brr/pack/sources/12-cfr-617-7010.xml}
+      - {id: ecfr-12-cfr-617-7100, type: regulatory, citation: "12 CFR 617.7100", kind: ecfr_section, title: 12, part: 617, section: "617.7100", snapshot: compliance_mcp/brr/pack/sources/12-cfr-617-7100.xml}
+      - {id: ecfr-12-cfr-617-7105, type: regulatory, citation: "12 CFR 617.7105", kind: ecfr_section, title: 12, part: 617, section: "617.7105", snapshot: compliance_mcp/brr/pack/sources/12-cfr-617-7105.xml}
+      - {id: ecfr-12-cfr-617-7110, type: regulatory, citation: "12 CFR 617.7110", kind: ecfr_section, title: 12, part: 617, section: "617.7110", snapshot: compliance_mcp/brr/pack/sources/12-cfr-617-7110.xml}
+      - {id: ecfr-12-cfr-617-7115, type: regulatory, citation: "12 CFR 617.7115", kind: ecfr_section, title: 12, part: 617, section: "617.7115", snapshot: compliance_mcp/brr/pack/sources/12-cfr-617-7115.xml}
+      - {id: ecfr-12-cfr-617-7120, type: regulatory, citation: "12 CFR 617.7120", kind: ecfr_section, title: 12, part: 617, section: "617.7120", snapshot: compliance_mcp/brr/pack/sources/12-cfr-617-7120.xml}
+      - {id: ecfr-12-cfr-617-7125, type: regulatory, citation: "12 CFR 617.7125", kind: ecfr_section, title: 12, part: 617, section: "617.7125", snapshot: compliance_mcp/brr/pack/sources/12-cfr-617-7125.xml}
+      - {id: ecfr-12-cfr-617-7130, type: regulatory, citation: "12 CFR 617.7130", kind: ecfr_section, title: 12, part: 617, section: "617.7130", snapshot: compliance_mcp/brr/pack/sources/12-cfr-617-7130.xml}
+      - {id: ecfr-12-cfr-617-7200, type: regulatory, citation: "12 CFR 617.7200", kind: ecfr_section, title: 12, part: 617, section: "617.7200", snapshot: compliance_mcp/brr/pack/sources/12-cfr-617-7200.xml}
+      - {id: ecfr-12-cfr-617-7300, type: regulatory, citation: "12 CFR 617.7300", kind: ecfr_section, title: 12, part: 617, section: "617.7300", snapshot: compliance_mcp/brr/pack/sources/12-cfr-617-7300.xml}
+      - {id: ecfr-12-cfr-617-7305, type: regulatory, citation: "12 CFR 617.7305", kind: ecfr_section, title: 12, part: 617, section: "617.7305", snapshot: compliance_mcp/brr/pack/sources/12-cfr-617-7305.xml}
+      - {id: ecfr-12-cfr-617-7310, type: regulatory, citation: "12 CFR 617.7310", kind: ecfr_section, title: 12, part: 617, section: "617.7310", snapshot: compliance_mcp/brr/pack/sources/12-cfr-617-7310.xml}
+      - {id: ecfr-12-cfr-617-7315, type: regulatory, citation: "12 CFR 617.7315", kind: ecfr_section, title: 12, part: 617, section: "617.7315", snapshot: compliance_mcp/brr/pack/sources/12-cfr-617-7315.xml}
+      - {id: ecfr-12-cfr-617-7015, type: regulatory, citation: "12 CFR 617.7015", kind: ecfr_section, title: 12, part: 617, section: "617.7015", snapshot: compliance_mcp/brr/pack/sources/12-cfr-617-7015.xml}
+      - {id: ecfr-12-cfr-617-7135, type: regulatory, citation: "12 CFR 617.7135", kind: ecfr_section, title: 12, part: 617, section: "617.7135", snapshot: compliance_mcp/brr/pack/sources/12-cfr-617-7135.xml}
+      - {id: usc-12-2199, type: regulatory, citation: "12 U.S.C. 2199", kind: url, url: "https://www.govinfo.gov/content/pkg/USCODE-2023-title12/html/USCODE-2023-title12-chap23-subchapIV-partC-sec2199.htm", snapshot: compliance_mcp/brr/pack/sources/12-usc-2199.htm}
+      - {id: usc-12-2200, type: regulatory, citation: "12 U.S.C. 2200", kind: url, url: "https://www.govinfo.gov/content/pkg/USCODE-2023-title12/html/USCODE-2023-title12-chap23-subchapIV-partC-sec2200.htm", snapshot: compliance_mcp/brr/pack/sources/12-usc-2200.htm}
+      - {id: usc-12-2202, type: regulatory, citation: "12 U.S.C. 2202", kind: url, url: "https://www.govinfo.gov/content/pkg/USCODE-2023-title12/html/USCODE-2023-title12-chap23-subchapIV-partC-sec2202.htm", snapshot: compliance_mcp/brr/pack/sources/12-usc-2202.htm}
+      - {id: fr-69-16455, type: regulatory, citation: "69 FR 16455 (Mar. 30, 2004), final rule on effective interest rate disclosure", kind: url, url: "https://www.govinfo.gov/content/pkg/FR-2004-03-30/html/04-6968.htm", snapshot: compliance_mcp/brr/pack/sources/fr-69-16455.htm}
+    spec_sites: {mcp: [], agent: []}
+
+  elig:
+    agent_key: elig
+    agent_name: "Eligibility Compliance Agent"
+    agent_track: "FCA Eligibility and Scope of Financing (12 CFR part 613)"
+    authority: "Farm Credit Administration (12 CFR 613)"
+    sources:
+      - {id: ecfr-12-cfr-613-3000, type: regulatory, citation: "12 CFR 613.3000", kind: ecfr_section, title: 12, part: 613, section: "613.3000", snapshot: compliance_mcp/elig/pack/sources/12-cfr-613-3000.xml}
+      - {id: ecfr-12-cfr-613-3005, type: regulatory, citation: "12 CFR 613.3005", kind: ecfr_section, title: 12, part: 613, section: "613.3005", snapshot: compliance_mcp/elig/pack/sources/12-cfr-613-3005.xml}
+      - {id: ecfr-12-cfr-613-3010, type: regulatory, citation: "12 CFR 613.3010", kind: ecfr_section, title: 12, part: 613, section: "613.3010", snapshot: compliance_mcp/elig/pack/sources/12-cfr-613-3010.xml}
+      - {id: ecfr-12-cfr-613-3020, type: regulatory, citation: "12 CFR 613.3020", kind: ecfr_section, title: 12, part: 613, section: "613.3020", snapshot: compliance_mcp/elig/pack/sources/12-cfr-613-3020.xml}
+      - {id: ecfr-12-cfr-613-3030, type: regulatory, citation: "12 CFR 613.3030", kind: ecfr_section, title: 12, part: 613, section: "613.3030", snapshot: compliance_mcp/elig/pack/sources/12-cfr-613-3030.xml}
+      - {id: ecfr-12-cfr-619-9025, type: regulatory, citation: "12 CFR 619.9025", kind: ecfr_section, title: 12, part: 619, section: "619.9025", snapshot: compliance_mcp/elig/pack/sources/12-cfr-619-9025.xml}
+      - {id: ecfr-12-cfr-619-9050, type: regulatory, citation: "12 CFR 619.9050", kind: ecfr_section, title: 12, part: 619, section: "619.9050", snapshot: compliance_mcp/elig/pack/sources/12-cfr-619-9050.xml}
+      - {id: ecfr-12-cfr-619-9060, type: regulatory, citation: "12 CFR 619.9060", kind: ecfr_section, title: 12, part: 619, section: "619.9060", snapshot: compliance_mcp/elig/pack/sources/12-cfr-619-9060.xml}
+      - {id: ecfr-12-cfr-619-9140, type: regulatory, citation: "12 CFR 619.9140", kind: ecfr_section, title: 12, part: 619, section: "619.9140", snapshot: compliance_mcp/elig/pack/sources/12-cfr-619-9140.xml}
+      - {id: ecfr-12-cfr-619-9020, type: regulatory, citation: "12 CFR 619.9020", kind: ecfr_section, title: 12, part: 619, section: "619.9020", snapshot: compliance_mcp/elig/pack/sources/12-cfr-619-9020.xml}
+      - {id: ecfr-12-cfr-614-4050, type: regulatory, citation: "12 CFR 614.4050", kind: ecfr_section, title: 12, part: 614, section: "614.4050", snapshot: compliance_mcp/elig/pack/sources/12-cfr-614-4050.xml}
+      - {id: fr-62-4429, type: regulatory, citation: "62 FR 4429 (Jan. 30, 1997)", kind: url, url: "https://www.govinfo.gov/content/pkg/FR-1997-01-30/html/97-2058.htm", snapshot: compliance_mcp/elig/pack/sources/62-fr-4429.htm}
+      - {id: fr-73-30460, type: regulatory, citation: "73 FR 30460 (May 28, 2008)", kind: url, url: "https://www.govinfo.gov/content/pkg/FR-2008-05-28/html/E8-11742.htm", snapshot: compliance_mcp/elig/pack/sources/73-fr-30460.htm}
+      - {id: fr-66-28641, type: regulatory, citation: "66 FR 28641 (May 24, 2001)", kind: url, url: "https://www.govinfo.gov/content/pkg/FR-2001-05-24/html/01-13132.htm", snapshot: compliance_mcp/elig/pack/sources/66-fr-28641.htm}
+      - {id: usc-12-2019, type: regulatory, citation: "12 U.S.C. 2019", kind: url, url: "https://www.govinfo.gov/content/pkg/USCODE-2024-title12/html/USCODE-2024-title12-chap23-subchapI-sec2019.htm", snapshot: compliance_mcp/elig/pack/sources/12-usc-2019.htm}
+    spec_sites: {mcp: [], agent: []}
+
+  terr:
+    agent_key: terr
+    agent_name: "Territory Compliance Agent"
+    agent_track: "FCA Chartered Territory (12 CFR 614.4070)"
+    authority: "Farm Credit Administration (12 CFR 614)"
+    sources:
+      - {id: ecfr-12-cfr-614-4070, type: regulatory, citation: "12 CFR 614.4070", kind: ecfr_section, title: 12, part: 614, section: "614.4070", snapshot: compliance_mcp/terr/pack/sources/12-cfr-614-4070.xml}
+      - {id: ecfr-12-cfr-616-6200, type: regulatory, citation: "12 CFR 616.6200", kind: ecfr_section, title: 12, part: 616, section: "616.6200", snapshot: compliance_mcp/terr/pack/sources/12-cfr-616-6200.xml}
+    spec_sites: {mcp: [], agent: []}
+
+  cev:
+    agent_key: cev
+    agent_name: "Collateral Evaluation Compliance Agent"
+    agent_track: "FCA Collateral Evaluation Requirements (12 CFR part 614 subpart F)"
+    authority: "Farm Credit Administration (12 CFR 614)"
+    sources:
+      - {id: ecfr-12-cfr-614-4240, type: regulatory, citation: "12 CFR 614.4240", kind: ecfr_section, title: 12, part: 614, section: "614.4240", snapshot: compliance_mcp/cev/pack/sources/12-cfr-614-4240.xml}
+      - {id: ecfr-12-cfr-614-4245, type: regulatory, citation: "12 CFR 614.4245", kind: ecfr_section, title: 12, part: 614, section: "614.4245", snapshot: compliance_mcp/cev/pack/sources/12-cfr-614-4245.xml}
+      - {id: ecfr-12-cfr-614-4250, type: regulatory, citation: "12 CFR 614.4250", kind: ecfr_section, title: 12, part: 614, section: "614.4250", snapshot: compliance_mcp/cev/pack/sources/12-cfr-614-4250.xml}
+      - {id: ecfr-12-cfr-614-4255, type: regulatory, citation: "12 CFR 614.4255", kind: ecfr_section, title: 12, part: 614, section: "614.4255", snapshot: compliance_mcp/cev/pack/sources/12-cfr-614-4255.xml}
+      - {id: ecfr-12-cfr-614-4260, type: regulatory, citation: "12 CFR 614.4260", kind: ecfr_section, title: 12, part: 614, section: "614.4260", snapshot: compliance_mcp/cev/pack/sources/12-cfr-614-4260.xml}
+      - {id: ecfr-12-cfr-614-4265, type: regulatory, citation: "12 CFR 614.4265", kind: ecfr_section, title: 12, part: 614, section: "614.4265", snapshot: compliance_mcp/cev/pack/sources/12-cfr-614-4265.xml}
+      - {id: ecfr-12-cfr-614-4266, type: regulatory, citation: "12 CFR 614.4266", kind: ecfr_section, title: 12, part: 614, section: "614.4266", snapshot: compliance_mcp/cev/pack/sources/12-cfr-614-4266.xml}
+      - {id: ecfr-12-cfr-614-4267, type: regulatory, citation: "12 CFR 614.4267", kind: ecfr_section, title: 12, part: 614, section: "614.4267", snapshot: compliance_mcp/cev/pack/sources/12-cfr-614-4267.xml}
+      - {id: ecfr-12-cfr-618-8430, type: regulatory, citation: "12 CFR 618.8430", kind: ecfr_section, title: 12, part: 618, section: "618.8430", snapshot: compliance_mcp/cev/pack/sources/12-cfr-618-8430.xml}
+      - {id: fr-59-46725, type: regulatory, citation: "59 FR 46725 (Sept. 12, 1994)", kind: url, url: "https://www.govinfo.gov/content/pkg/FR-1994-09-12/html/94-22220.htm", snapshot: compliance_mcp/cev/pack/sources/fr-59-46725.htm}
+      - {id: fr-60-2683, type: regulatory, citation: "60 FR 2683 (Jan. 11, 1995)", kind: url, url: "https://www.govinfo.gov/content/pkg/FR-1995-01-11/html/95-678.htm", snapshot: compliance_mcp/cev/pack/sources/fr-60-2683.htm}
+    spec_sites: {mcp: [], agent: []}
+
+  llim:
+    agent_key: llim
+    agent_name: "Lending Limit Compliance Agent"
+    agent_track: "FCA Lending and Leasing Limits (12 CFR part 614 subpart J)"
+    authority: "Farm Credit Administration (12 CFR 614)"
+    sources:
+      - {id: ecfr-12-cfr-614-4350, type: regulatory, citation: "12 CFR 614.4350", kind: ecfr_section, title: 12, part: 614, section: "614.4350", snapshot: compliance_mcp/llim/pack/sources/12-cfr-614-4350.xml}
+      - {id: ecfr-12-cfr-614-4351, type: regulatory, citation: "12 CFR 614.4351", kind: ecfr_section, title: 12, part: 614, section: "614.4351", snapshot: compliance_mcp/llim/pack/sources/12-cfr-614-4351.xml}
+      - {id: ecfr-12-cfr-614-4353, type: regulatory, citation: "12 CFR 614.4353", kind: ecfr_section, title: 12, part: 614, section: "614.4353", snapshot: compliance_mcp/llim/pack/sources/12-cfr-614-4353.xml}
+      - {id: ecfr-12-cfr-614-4358, type: regulatory, citation: "12 CFR 614.4358", kind: ecfr_section, title: 12, part: 614, section: "614.4358", snapshot: compliance_mcp/llim/pack/sources/12-cfr-614-4358.xml}
+      - {id: ecfr-12-cfr-614-4359, type: regulatory, citation: "12 CFR 614.4359", kind: ecfr_section, title: 12, part: 614, section: "614.4359", snapshot: compliance_mcp/llim/pack/sources/12-cfr-614-4359.xml}
+      - {id: ecfr-12-cfr-614-4360, type: regulatory, citation: "12 CFR 614.4360", kind: ecfr_section, title: 12, part: 614, section: "614.4360", snapshot: compliance_mcp/llim/pack/sources/12-cfr-614-4360.xml}
+      - {id: ecfr-12-cfr-614-4361, type: regulatory, citation: "12 CFR 614.4361", kind: ecfr_section, title: 12, part: 614, section: "614.4361", snapshot: compliance_mcp/llim/pack/sources/12-cfr-614-4361.xml}
+      - {id: ecfr-12-cfr-614-4362, type: regulatory, citation: "12 CFR 614.4362", kind: ecfr_section, title: 12, part: 614, section: "614.4362", snapshot: compliance_mcp/llim/pack/sources/12-cfr-614-4362.xml}
+      - {id: ecfr-12-cfr-614-4345, type: regulatory, citation: "12 CFR 614.4345", kind: ecfr_section, title: 12, part: 614, section: "614.4345", snapshot: compliance_mcp/llim/pack/sources/12-cfr-614-4345.xml}
+      - {id: fr-77-39387, type: regulatory, citation: "77 FR 39387 (2012-07-03), notice of the effective date of the final rule 76 FR 29992", kind: url, url: "https://www.govinfo.gov/content/pkg/FR-2012-07-03/html/2012-16318.htm", snapshot: compliance_mcp/llim/pack/sources/fr-2012-16318.htm}
+      - {id: fr-76-29992, type: regulatory, citation: "76 FR 29992 (2011-05-24), final rule, lending and leasing limits and risk management", kind: url, url: "https://www.govinfo.gov/content/pkg/FR-2011-05-24/html/2011-12771.htm", snapshot: compliance_mcp/llim/pack/sources/fr-2011-12771.htm}
+      - {id: fr-75-50936, type: regulatory, citation: "75 FR 50936 (2010-08-18), proposed rule, lending and leasing limits and risk management", kind: url, url: "https://www.govinfo.gov/content/pkg/FR-2010-08-18/html/2010-20367.htm", snapshot: compliance_mcp/llim/pack/sources/fr-2010-20367.htm}
+    spec_sites: {mcp: [], agent: []}

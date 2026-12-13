@@ -1,0 +1,13 @@
+[
+  {
+    "id": "ecoa-valuation-copies",
+    "domain": "ecoa",
+    "state": "one_sided",
+    "owner": "Compliance ECOA domain lead",
+    "reason": "The pinned ECOA specification excludes section 1002.14; LOS has valuation-copy rules and deadlines. Their breadth is not established as equivalent.",
+    "compliance_locator": "specs/regimes/ecoa.md:34",
+    "los_ids": ["AR-07", "DL-13", "DL-14", "DL-14a", "DL-14b"],
+    "authority_source_id": "ecfr-12-cfr-1002-14-2026-12-10",
+    "next": "Assess the native LOS and Compliance behaviors and implement the narrow notice, copy and waiver branch without treating an HPML waiver as equivalent."
+  }
+]

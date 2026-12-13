@@ -1,0 +1,19 @@
+authority_note: >-
+  Threshold amounts of 12 CFR 1026.35(c)(2)(ii) by calendar year, from comment 35(c)(2)(ii)-3
+  (source: ecfr-12-cfr-1026-supplement-i-2026-12-10). A loan is exempt if the amount of credit
+  extended at consummation is equal to or less than the amount in effect at consummation
+  (comment 35(c)(2)(ii)-4). The comment lists the years 2015 to 2026. A year that is not
+  listed has no pinned amount.
+records:
+  - {year: 2015, threshold_amount: 25500}
+  - {year: 2016, threshold_amount: 25500}
+  - {year: 2017, threshold_amount: 25500}
+  - {year: 2018, threshold_amount: 26000}
+  - {year: 2019, threshold_amount: 26700}
+  - {year: 2020, threshold_amount: 27200}
+  - {year: 2021, threshold_amount: 27200}
+  - {year: 2022, threshold_amount: 28500}
+  - {year: 2023, threshold_amount: 31000}
+  - {year: 2024, threshold_amount: 32400}
+  - {year: 2025, threshold_amount: 33500}
+  - {year: 2026, threshold_amount: 34200}

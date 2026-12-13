@@ -1,0 +1,8 @@
+parameter,scope,value,type,unit,effective_from,effective_to,mark,source,decision
+credit_bureau_name,institution,"Dewey, Scorem & Howe Credit Bureau",Text,,2025-01-01,,P,invented for the demonstration,P-14
+credit_bureau_address,institution,"1 Algorithm Way, Nowhere, IA 50000",Text,,2025-01-01,,P,invented for the demonstration,P-14
+credit_bureau_phone,institution,515-555-0100,Text,,2025-01-01,,P,invented for the demonstration,P-14
+credit_bureau_score_name,institution,DSH Score,Text,,2025-01-01,,P,invented for the demonstration,P-14
+credit_bureau_score_version,institution,1.0,Text,,2025-01-01,,P,invented for the demonstration,P-14
+credit_bureau_score_min,institution,300,Int,points,2025-01-01,,P,invented for the demonstration,P-14
+credit_bureau_score_max,institution,850,Int,points,2025-01-01,,P,invented for the demonstration,P-14

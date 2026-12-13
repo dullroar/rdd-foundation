@@ -1,0 +1,68 @@
+id: trid
+version: 0.2.8
+status: draft_engineering_review
+git_revision: uncommitted
+effective_date: '2026-10-07'
+files:
+  thresholds: thresholds.yaml
+  calendar: calendar.yaml
+  authorities: authorities.yaml
+  input_schema: input.schema.json
+  decision_record_schema: decision-record.schema.json
+sources:
+- id: ecfr-12-cfr-1026-19-2026-10-07
+  type: regulatory
+  citation: 12 CFR 1026.19
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=1026&section=1026.19
+  retrieved_date: '2026-10-08'
+  issue_date: '2026-10-07'
+  local_path: compliance_mcp/trid/pack/sources/12-cfr-1026-19.xml
+  sha256: 1ea2722bfcf9006857f8e7ae37121b1f8215064cc634f8be37f9b500b1dcf081
+  excerpt:
+    start: (e) Mortgage loans
+    end: (g) Special information booklet
+- id: ecfr-12-cfr-1026-2-2026-10-07
+  type: regulatory
+  citation: 12 CFR 1026.2
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=1026&section=1026.2
+  retrieved_date: '2026-10-08'
+  issue_date: '2026-10-07'
+  local_path: compliance_mcp/trid/pack/sources/12-cfr-1026-2.xml
+  sha256: 1c945d2eb7e2d7a9306a39a3aee99e639714d0be3ae91ac22090988ea0581b7e
+  excerpt:
+    start: (6) Business day means
+    end: (7) Card issuer
+- id: pack-trid-thresholds
+  type: institution_policy
+  citation: TRID pack timing and tolerance schedule (defaults for creditor open days)
+  local_path: compliance_mcp/trid/pack/thresholds.yaml
+  sha256: 463da2bb5859d4055c3b1a7fee4be2374d6d9730756e843427af30af1dbf25f3
+- id: pack-trid-calendar
+  type: institution_policy
+  citation: TRID pack federal holiday calendar rules (interpretation flagged for review)
+  local_path: compliance_mcp/trid/pack/calendar.yaml
+  sha256: c6815f5b33e31c727215a6bdae6346b4cf05c7d1e7bbedba188b60420b3f0c1c
+- id: ecfr-12-cfr-1026-3-2026-12-10
+  type: regulatory
+  citation: 12 CFR 1026.3
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1026&section=1026.3
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/trid/pack/sources/12-cfr-1026-3.xml
+  sha256: 0f84dc75bf434b13716984b51b2bc879d56d7f940f7db1a024d62f6089bb6c80
+- id: ecfr-12-cfr-1026-supplement-i-2026-12-10
+  type: regulatory
+  citation: Supplement I to 12 CFR part 1026
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1026&appendix=Supplement%20I%20to%20Part%201026
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/trid/pack/sources/12-cfr-1026-supplement-i.xml
+  sha256: 1cb0c0e53e1d2d5b3a77f9b4f9c06e6a864ffbf1829b050e88f612148fa8d748
+- id: fr-82-37656
+  type: regulatory
+  citation: 82 FR 37656 (2017-08-11), final rule, amendments to the integrated mortgage disclosures
+  url: https://www.govinfo.gov/content/pkg/FR-2017-08-11/html/2017-15764.htm
+  retrieved_date: '2026-12-12'
+  issue_date: ''
+  local_path: compliance_mcp/trid/pack/sources/fr-2017-15764.htm
+  sha256: 49e131ca7f16b2c0b85e9220ab0d06b9a5f5058584371085c80e42b701b514a3

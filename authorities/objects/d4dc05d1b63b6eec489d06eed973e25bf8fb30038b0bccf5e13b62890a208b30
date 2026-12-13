@@ -1,0 +1,107 @@
+id: fcra
+version: 0.1.9
+status: draft_engineering_review
+git_revision: uncommitted
+effective_date: '2026-12-09'
+files:
+  authorities: authorities.yaml
+  thresholds: thresholds.yaml
+  input_schema: input.schema.json
+  decision_record_schema: decision-record.schema.json
+sources:
+- id: ecfr-12-cfr-1022-70-2026-12-07
+  type: regulatory
+  citation: 12 CFR 1022.70
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=1022&section=1022.70
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/fcra/pack/sources/12-cfr-1022-70.xml
+  sha256: de7d689c6a0e3ffb554959085a3e550e62a7129b5b888c4d7cf30bba91bda33f
+- id: ecfr-12-cfr-1022-71-2026-12-07
+  type: regulatory
+  citation: 12 CFR 1022.71
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=1022&section=1022.71
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/fcra/pack/sources/12-cfr-1022-71.xml
+  sha256: 6ed8834a729599d4062519b3cad2208811e4fd711c933ef62d208658336180d6
+- id: ecfr-12-cfr-1022-72-2026-12-07
+  type: regulatory
+  citation: 12 CFR 1022.72
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=1022&section=1022.72
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/fcra/pack/sources/12-cfr-1022-72.xml
+  sha256: 0efb35258611d5d1d5976c29eaa0bac3bea40dad535f074752cc490a139f3231
+- id: ecfr-12-cfr-1022-73-2026-12-07
+  type: regulatory
+  citation: 12 CFR 1022.73
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=1022&section=1022.73
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/fcra/pack/sources/12-cfr-1022-73.xml
+  sha256: 2fcc99bc3a3f5fdb66b452f6b27b7a9e93463fb521007342b7ad898fdd0233bd
+- id: ecfr-12-cfr-1022-74-2026-12-07
+  type: regulatory
+  citation: 12 CFR 1022.74
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=1022&section=1022.74
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/fcra/pack/sources/12-cfr-1022-74.xml
+  sha256: 61560bcd0bb5535728372638d269212409f74509164979e4bd4b56e761d5ef1f
+- id: ecfr-12-cfr-1022-75-2026-12-07
+  type: regulatory
+  citation: 12 CFR 1022.75
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=1022&section=1022.75
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/fcra/pack/sources/12-cfr-1022-75.xml
+  sha256: d66930813af47e38a1edae49bbf3d658a998c8e14601543f40fd17022709b2e3
+- id: usc-15-1681m-2024
+  type: regulatory
+  citation: 15 U.S.C. 1681m
+  url: https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap41-subchapIII-sec1681m.htm
+  retrieved_date: '2026-12-09'
+  issue_date: 2024 edition of the United States Code
+  local_path: compliance_mcp/fcra/pack/sources/15-usc-1681m.htm
+  sha256: b487fb94e56d7fd7fa7b8d59f456db913d58273cfb831fffe5f7c22d2c372acd
+- id: usc-15-1681g-2024
+  type: regulatory
+  citation: 15 U.S.C. 1681g
+  url: https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap41-subchapIII-sec1681g.htm
+  retrieved_date: '2026-12-12'
+  issue_date: 2024 edition of the United States Code
+  local_path: compliance_mcp/fcra/pack/sources/15-usc-1681g.htm
+  sha256: 2b3326632d11aea904abb31c16ddb03b8f99066a5250660dcf0ee149b4504be4
+- id: usc-15-1681a-2024
+  type: regulatory
+  citation: 15 U.S.C. 1681a
+  url: https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap41-subchapIII-sec1681a.htm
+  retrieved_date: '2026-12-12'
+  issue_date: 2024 edition of the United States Code
+  local_path: compliance_mcp/fcra/pack/sources/15-usc-1681a.htm
+  sha256: ea1d9a442a90b736184540cab3aa2e5a637e4767d7a3163f3366eb30ff589ade
+- id: usc-15-1691-2024
+  type: regulatory
+  citation: 15 U.S.C. 1691
+  url: https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap41-subchapIV-sec1691.htm
+  retrieved_date: '2026-12-12'
+  issue_date: 2024 edition of the United States Code
+  local_path: compliance_mcp/fcra/pack/sources/15-usc-1691.htm
+  sha256: 2e29648cc33586a8ee7c84196f8e20772bc5a9f09e3422d3c42fab5342c13784
+- id: ecfr-12-cfr-1002-2-2026-12-10
+  type: regulatory
+  citation: 12 CFR 1002.2
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1002&section=1002.2
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/fcra/pack/sources/12-cfr-1002-2.xml
+  sha256: 199ede030254d4e57aadd78d83bad96c93eb5a6cf93025efd7a2806d3165fbbe
+- id: fr-75-2724-2010-01-15
+  type: regulatory
+  citation: 75 FR 2724
+  url: https://www.govinfo.gov/content/pkg/FR-2010-01-15/html/E9-30678.htm
+  retrieved_date: '2026-12-12'
+  issue_date: '2010-01-15'
+  local_path: compliance_mcp/fcra/pack/sources/fr-75-2724.htm
+  sha256: d99d8ac9439606eaa2a4bfd3e3068550e66f996662f11097734d8f6c033c50ad

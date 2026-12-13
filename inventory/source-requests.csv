@@ -1,0 +1,35 @@
+id,required,category,citation,url,scope
+reg-b-1002-14,yes,authority,12 CFR 1002.14,https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?section=1002.14,Valuation copies text
+reg-b-1002-14-interpretations,yes,interpretation,Official interpretations of 12 CFR 1002.14,https://www.consumerfinance.gov/rules-policy/regulations/1002/2026-07-21/14/,Valuation copies interpretations
+brr-617-7100-7200,no,authority,12 CFR 617.7100 and 617.7200,https://www.govinfo.gov/content/pkg/CFR-2025-title12-vol7/xhtml/CFR-2025-title12-vol7-part617.html,Historical 2025 edition; 2026 snapshots are already in the baseline
+llim-614-4150,yes,authority,12 CFR 614.4150,https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?section=614.4150,Lending limit source
+hvcre-memo,no,guidance,FCA informational memorandum 2024-10-16,https://ww3.fca.gov/readingrm/infomemo/Lists/InformationMemorandums/Attachments/303/ImplementationDateHVCREFinalRuleInfoMemo.pdf,Required to verify D25; affected reading remains unsupported if missing
+hvcre-faq,yes,guidance,FCA HVCRE FAQ,https://www.fca.gov/bank-oversight/guidance-faqs/risk-weighting-hvcre-exposures,FAQ does not replace memorandum
+ybs-bl-040,no,guidance,FCA bookletter BL-040 revised 2023-12-29,https://ww3.fca.gov/readingrm/Handbook/FCA%20Bookletters/BL-040%20REVISED.pdf,Required to verify D06; affected reading remains unsupported if missing
+ybs-faq,yes,guidance,FCA YBS FAQ,https://www.fca.gov/bank-oversight/guidance-faqs/young-beginning-and-small-farmers-and-ranchers,FAQ does not replace bookletter
+hpml-2027,yes,authority,2027 HPML appraisal exemption annual rule,https://www.govinfo.gov/content/pkg/FR-2026-11-30/html/2026-24344.htm,2027 threshold
+atr-qm-2027,yes,authority,2027 ATR QM annual rule,https://www.govinfo.gov/content/pkg/FR-2026-12-10/html/2026-25165.htm,2027 thresholds
+fhfa-national-2027,yes,reference,FHFA 2027 national limit release,https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-for-2027,National one-unit baseline
+fhfa-county-2027,yes,reference,FHFA 2027 county limits,https://www.fhfa.gov/document/d/cll/fullcountyloanlimitlist2027_hera-based_final_flat.xlsx,County and unit limits
+hmda-fig-2026,yes,reference,2026 HMDA filing instructions,https://ffiec.cfpb.gov/documentation/fig/2026/overview,2026 instructions and code lists
+hmda-fig-2027,yes,reference,2027 HMDA filing instructions,https://ffiec.cfpb.gov/documentation/fig/2027/overview,2027 instructions and code lists
+nfip-61-6,yes,authority,44 CFR 61.6,https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-44.xml?section=61.6,Flood limits and scope
+apor-2027-02,no,reference,February 2027 APOR table,https://www.ffiec.gov/ratespread/aportables.htm,Future data; unsupported until acquired and rights reviewed
+apor-methodology,yes,reference,CFPB APOR methodology April 2023,https://files.consumerfinance.gov/f/documents/cfpb_methodology-for-determining-average-prime-offer-rates_2023-04.pdf,Methodology is not weekly observations or a grant of survey reuse rights
+apor-legacy,no,reference,FFIEC legacy APOR tables,https://www.ffiec.gov/ratespread/aportables.htm,Manual builder source; rights and historical coverage need review
+rate-spread-api,no,reference,CFPB FFIEC rate spread API,https://ffiec.cfpb.gov/documentation/api/rate-spread/,Manual builder source; API documentation is not the dated table
+fhfa-national-2026,no,reference,FHFA 2026 national limit release,https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-values-for-2026,LOS annual table source; Compliance historical snapshot is preserved
+hpml-2026,no,authority,2026 HPML appraisal exemption annual rule,https://www.govinfo.gov/content/pkg/FR-2025-12-16/html/2025-22875.htm,LOS annual table source; preserve historical year independently
+nfip-lii-example,no,secondary,44 CFR 61.6 secondary copy,https://www.law.cornell.edu/cfr/text/44/61.6,LOS citation; secondary copy does not replace official authority
+hpml-appendix-o,no,authority,12 CFR part 1026 Appendix O,https://www.consumerfinance.gov/rules-policy/regulations/1026/o/,HPML prior sale source documents; issue HPML-APPRAISAL-SECOND
+flood-qa-2022,no,guidance,87 FR 32826 flood questions and answers,https://www.govinfo.gov/content/pkg/FR-2022-05-31/html/2022-10414.htm,FZD own-servicer reading; guidance does not replace regulation
+trid-appendix-d,no,authority,12 CFR part 1026 Appendix D,https://www.consumerfinance.gov/rules-policy/regulations/1026/d/,LOS t01 construction estimates require source review
+trid-appendix-j,no,authority,12 CFR part 1026 Appendix J,https://www.consumerfinance.gov/rules-policy/regulations/1026/j/,LOS t01 APR figures require source review
+trid-37-interpretations,no,interpretation,Official interpretations of 12 CFR 1026.37,https://www.consumerfinance.gov/rules-policy/regulations/1026/interp-37/,LOS t01 form and calculation readings require review
+trid-38-interpretations,no,interpretation,Official interpretations of 12 CFR 1026.38,https://www.consumerfinance.gov/rules-policy/regulations/1026/interp-38/,LOS t01 form and calculation readings require review
+ecoa-statute-701,no,statute,Equal Credit Opportunity Act section 701,https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap41-subchapIV-sec1691.htm,2024 edition; ECOA statute and scope need paragraph-level attribution
+fhfa-county-2026,yes,reference,FHFA 2026 county and unit conforming loan limits,https://www.fhfa.gov/document/d/cll/fullcountyloanlimitlist2026_hera-based_final_flat.xlsx,County and unit limits for 2026 acquisitions
+hmda-1003-5,yes,authority,12 CFR 1003.5,https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?section=1003.5,Annual and quarterly filing scope and timing
+hmda-1003-5-interpretations,yes,interpretation,Official interpretations of 12 CFR 1003.5,https://www.consumerfinance.gov/rules-policy/regulations/1003/5/,Quarterly coverage and filing clock interpretation
+federal-holidays-6103,yes,statute,"5 U.S.C. 6103, 2024 edition",https://www.govinfo.gov/content/pkg/USCODE-2024-title5/html/USCODE-2024-title5-partIII-subpartE-chap61-subchapI-sec6103.htm,Legal holiday calendar and federal employee observance distinction
+hvcre-ltv-correction-2026,yes,authority,"91 FR 3027, FCA technical amendments",https://www.govinfo.gov/content/pkg/FR-2026-01-26/html/2026-01368.htm,Appendix A Table A category and footnote formatting correction

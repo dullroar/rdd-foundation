@@ -1,0 +1,61 @@
+source_type: reference_data
+citation: "ATR annual dollar amounts of the qualified mortgage limits, 2024 to 2027"
+authority_note: >-
+  The amounts are the amounts of the official interpretation of 12 CFR 1026.43(e)(3) and (e)(2)(vi),
+  as the final rule 91 FR 80837 (source fr-91-80837) prints them for each year from 2024 to 2027.
+  The final rule corrects the 2025 low dollar limit to 1348. The year of the consummation date
+  selects the record. A consummation date before 2024 or after 2027 has no record. This file holds
+  no tolerance.
+records:
+  - id: atr-amounts-2024
+    effective_start: "2024-01-01"
+    effective_end: "2024-12-31"
+    points_and_fees:
+      three_percent_minimum_loan_amount: 130461
+      middle_dollar_limit_minimum_loan_amount: 78277
+      middle_dollar_limit: 3914
+      five_percent_minimum_loan_amount: 26092
+      low_dollar_limit_minimum_loan_amount: 16308
+      low_dollar_limit: 1305
+    rate_spread:
+      high_tier_loan_amount: 130461
+      low_tier_loan_amount: 78277
+  - id: atr-amounts-2025
+    effective_start: "2025-01-01"
+    effective_end: "2025-12-31"
+    points_and_fees:
+      three_percent_minimum_loan_amount: 134841
+      middle_dollar_limit_minimum_loan_amount: 80905
+      middle_dollar_limit: 4045
+      five_percent_minimum_loan_amount: 26968
+      low_dollar_limit_minimum_loan_amount: 16855
+      low_dollar_limit: 1348
+    rate_spread:
+      high_tier_loan_amount: 134841
+      low_tier_loan_amount: 80905
+  - id: atr-amounts-2026
+    effective_start: "2026-01-01"
+    effective_end: "2026-12-31"
+    points_and_fees:
+      three_percent_minimum_loan_amount: 137958
+      middle_dollar_limit_minimum_loan_amount: 82775
+      middle_dollar_limit: 4139
+      five_percent_minimum_loan_amount: 27592
+      low_dollar_limit_minimum_loan_amount: 17245
+      low_dollar_limit: 1380
+    rate_spread:
+      high_tier_loan_amount: 137958
+      low_tier_loan_amount: 82775
+  - id: atr-amounts-2027
+    effective_start: "2027-01-01"
+    effective_end: "2027-12-31"
+    points_and_fees:
+      three_percent_minimum_loan_amount: 143215
+      middle_dollar_limit_minimum_loan_amount: 85929
+      middle_dollar_limit: 4296
+      five_percent_minimum_loan_amount: 28643
+      low_dollar_limit_minimum_loan_amount: 17902
+      low_dollar_limit: 1432
+    rate_spread:
+      high_tier_loan_amount: 143215
+      low_tier_loan_amount: 85929

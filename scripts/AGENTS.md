@@ -17,6 +17,8 @@ Read the list. Run only the scripts whose "Run me when" line matches your task.
   Run me when: I added, renamed, deleted or changed the gist of a memory, a plan or a script, and before every pull request.
 * [check_context.py](./check_context.py)
   Run me when: I changed any context file, and before every pull request.
+* [check_rdd_docs.py](./check_rdd_docs.py)
+  Run me when: I change the reader directory or check a consumer guide.
 * [controls-requirements.txt](./controls-requirements.txt)
   Run me when: I change the pinned version of the controls library.
 * [ctx_common.py](./ctx_common.py)
@@ -43,6 +45,12 @@ Read the list. Run only the scripts whose "Run me when" line matches your task.
   Run me when: I want /prit in every repository on this machine, and after I change the skill.
 * [prit-lib.sh](./prit-lib.sh)
   Run me when: never directly. The prit-*.sh scripts source it.
+* [rdd_census.py](./rdd_census.py)
+  Run me when: I need to generate or check the RDD foundation census.
+* [rdd_release.py](./rdd_release.py)
+  Run me when: I build, verify or reproduce an offline RDD foundation release.
+* [rdd_sources.py](./rdd_sources.py)
+  Run me when: I stage or verify the RDD authority archive.
 * [secret_guard.py](./secret_guard.py)
   Run me when: before a commit or a push (the hooks do it), in CI, before a merge, or to audit a repository for secrets.
 

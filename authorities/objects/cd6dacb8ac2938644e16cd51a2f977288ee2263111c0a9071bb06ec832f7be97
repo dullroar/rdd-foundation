@@ -1,0 +1,2 @@
+parameter,scope,value,type,unit,effective_from,effective_to,mark,source,decision
+flood_escrow_lender_profile,institution,"{""claim"":false}",Text,,2026-01-01,,U,Small lender exception not claimed,

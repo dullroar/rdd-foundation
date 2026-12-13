@@ -1,0 +1,96 @@
+id: fzd
+version: 0.10.0
+status: draft_engineering_review
+git_revision: uncommitted
+effective_date: '2026-10-09'
+files:
+  input_schema: input.schema.json
+  decision_record_schema: decision-record.schema.json
+  thresholds: thresholds.yaml
+  authorities: authorities.yaml
+sources:
+- id: ecfr-12-cfr-614-4925-2026-10-07
+  type: regulatory
+  citation: 12 CFR 614.4925
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=614&section=614.4925
+  retrieved_date: '2026-10-09'
+  issue_date: '2026-10-07'
+  local_path: compliance_mcp/fzd/pack/sources/12-cfr-614-4925.xml
+  sha256: 72c04883e3680c20fa04f378cee977d18a5b9a4aef640e8da3aabc88fa654b7c
+- id: ecfr-12-cfr-614-4930-2026-10-07
+  type: regulatory
+  citation: 12 CFR 614.4930
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=614&section=614.4930
+  retrieved_date: '2026-10-09'
+  issue_date: '2026-10-07'
+  local_path: compliance_mcp/fzd/pack/sources/12-cfr-614-4930.xml
+  sha256: 1e6a556b1694afd51fe8cf50d98d129a2bab9f74fec7a278f1b169a5e6553447
+- id: ecfr-12-cfr-614-4935-2026-10-07
+  type: regulatory
+  citation: 12 CFR 614.4935
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=614&section=614.4935
+  retrieved_date: '2026-10-09'
+  issue_date: '2026-10-07'
+  local_path: compliance_mcp/fzd/pack/sources/12-cfr-614-4935.xml
+  sha256: b4d5e7533545e86d9deada5c745ab2793fff4e70bfb74623ca33c80a3491d805
+- id: ecfr-12-cfr-614-4940-2026-10-07
+  type: regulatory
+  citation: 12 CFR 614.4940
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=614&section=614.4940
+  retrieved_date: '2026-10-09'
+  issue_date: '2026-10-07'
+  local_path: compliance_mcp/fzd/pack/sources/12-cfr-614-4940.xml
+  sha256: e8de86a1fdbe0eccc3a505e45b7f2b80c0aaeee4b735fece748070ab42b3d589
+- id: ecfr-12-cfr-614-4945-2026-10-07
+  type: regulatory
+  citation: 12 CFR 614.4945
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=614&section=614.4945
+  retrieved_date: '2026-10-09'
+  issue_date: '2026-10-07'
+  local_path: compliance_mcp/fzd/pack/sources/12-cfr-614-4945.xml
+  sha256: 82f0644d2fea6ddb1e3f7fe566fdaa62703581c90dedbe5b81885b56da97e25b
+- id: ecfr-12-cfr-614-4955-2026-10-07
+  type: regulatory
+  citation: 12 CFR 614.4955
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=614&section=614.4955
+  retrieved_date: '2026-10-09'
+  issue_date: '2026-10-07'
+  local_path: compliance_mcp/fzd/pack/sources/12-cfr-614-4955.xml
+  sha256: 8b6ff14a0600ca39a5d8662976fe0e0ebf4dd4f27952e7c98135ae13ca151944
+- id: pack-fzd-thresholds
+  type: regulatory
+  citation: FZD pack thresholds (12 CFR 614.4930-4955)
+  local_path: compliance_mcp/fzd/pack/thresholds.yaml
+  sha256: 997eb761905e27330d13bc8fa42f38fcf513a04f74f6039bd98061a26dc35051
+- id: ecfr-12-cfr-614-4920-2026-12-10
+  type: regulatory
+  citation: 12 CFR 614.4920
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=614&section=614.4920
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/fzd/pack/sources/12-cfr-614-4920.xml
+  sha256: c33765a9a1893d4b701e883854d4b017fcc6a4567f1b1cbc5a28689d23d48356
+- id: ecfr-12-cfr-614-4932-2026-12-10
+  type: regulatory
+  citation: 12 CFR 614.4932
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=614&section=614.4932
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/fzd/pack/sources/12-cfr-614-4932.xml
+  sha256: 7fc5c73dd999b7dce7e67e489fc31fe57ad46aaba0094d75c742bef37279c7ee
+- id: ecfr-12-cfr-614-4950-2026-12-10
+  type: regulatory
+  citation: 12 CFR 614.4950
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=614&section=614.4950
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/fzd/pack/sources/12-cfr-614-4950.xml
+  sha256: 50a5cd18a5d44cf3a149140eac556c7fb8e850912978dddf06bf9f19ca7b5d7d
+- id: ecfr-12-cfr-614-4960-2026-12-10
+  type: regulatory
+  citation: 12 CFR 614.4960
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=614&section=614.4960
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/fzd/pack/sources/12-cfr-614-4960.xml
+  sha256: df623236cfd0d44ba2b78685546439aa253ebd2b5b42141730f33c162514b03b

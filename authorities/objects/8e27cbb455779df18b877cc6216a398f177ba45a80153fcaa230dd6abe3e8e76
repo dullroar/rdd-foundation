@@ -1,0 +1,99 @@
+id: cev
+version: 0.1.9
+status: draft_engineering_review
+git_revision: uncommitted
+effective_date: '2026-12-09'
+files:
+  authorities: authorities.yaml
+  thresholds: thresholds.yaml
+  input_schema: input.schema.json
+  decision_record_schema: decision-record.schema.json
+sources:
+- id: ecfr-12-cfr-614-4240-2026-12-07
+  type: regulatory
+  citation: 12 CFR 614.4240
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4240
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/cev/pack/sources/12-cfr-614-4240.xml
+  sha256: 049a3ebc6024749474d041b14135434ccfc14b77426396ceb3e5b357fe1443cb
+- id: ecfr-12-cfr-614-4245-2026-12-07
+  type: regulatory
+  citation: 12 CFR 614.4245
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4245
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/cev/pack/sources/12-cfr-614-4245.xml
+  sha256: c677b31837f5511e8642dc393745e5386f32a21b43faaa5c961216e3b9da2c01
+- id: ecfr-12-cfr-614-4250-2026-12-07
+  type: regulatory
+  citation: 12 CFR 614.4250
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4250
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/cev/pack/sources/12-cfr-614-4250.xml
+  sha256: e7794a82330d808542983e432b883027ef244a1a5bb046b54cca6e655d0904e2
+- id: ecfr-12-cfr-614-4255-2026-12-07
+  type: regulatory
+  citation: 12 CFR 614.4255
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4255
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/cev/pack/sources/12-cfr-614-4255.xml
+  sha256: 719386866fa69d21528f6ef998de30ce28c0e65fce6ca393f4196033446e55a2
+- id: ecfr-12-cfr-614-4260-2026-12-07
+  type: regulatory
+  citation: 12 CFR 614.4260
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4260
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/cev/pack/sources/12-cfr-614-4260.xml
+  sha256: f1f253d18f2e08e2f1beb1376559c88c4e8d16040b5d83932f7734b33bdffc79
+- id: ecfr-12-cfr-614-4265-2026-12-07
+  type: regulatory
+  citation: 12 CFR 614.4265
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4265
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/cev/pack/sources/12-cfr-614-4265.xml
+  sha256: 56063db9fc8dc0de7dbb13afa7a793180b2ddf9be8e1852fb58fbcb815259dca
+- id: ecfr-12-cfr-614-4266-2026-12-07
+  type: regulatory
+  citation: 12 CFR 614.4266
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4266
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/cev/pack/sources/12-cfr-614-4266.xml
+  sha256: 93120023bb27a7abe49c339d750ce592c28cd11253c6069bb8936f1e8ce9fca3
+- id: ecfr-12-cfr-614-4267-2026-12-10
+  type: regulatory
+  citation: 12 CFR 614.4267
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=614&section=614.4267
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/cev/pack/sources/12-cfr-614-4267.xml
+  sha256: 5c1c7a716c29bbde87e34fd1c5d58df818d24718a50fb1d0efb8affa8e4b7b91
+- id: ecfr-12-cfr-618-8430-2026-12-10
+  type: regulatory
+  citation: 12 CFR 618.8430
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=618&section=618.8430
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/cev/pack/sources/12-cfr-618-8430.xml
+  sha256: e3d7cd236aa99b4dbeecea5eb9b227e25e59034226e1dd9aea0446660ec73016
+- id: fr-59-46725
+  type: regulatory
+  citation: 59 FR 46725 (Sept. 12, 1994)
+  url: https://www.govinfo.gov/content/pkg/FR-1994-09-12/html/94-22220.htm
+  retrieved_date: '2026-12-12'
+  issue_date: '1994-09-12'
+  local_path: compliance_mcp/cev/pack/sources/fr-59-46725.htm
+  sha256: 2e05e8f20134931bc3ca33cc3f06a7fd4ae7b9afd5cd4cdc8597ec0c9b487383
+- id: fr-60-2683
+  type: regulatory
+  citation: 60 FR 2683 (Jan. 11, 1995)
+  url: https://www.govinfo.gov/content/pkg/FR-1995-01-11/html/95-678.htm
+  retrieved_date: '2026-12-12'
+  issue_date: '1995-01-11'
+  local_path: compliance_mcp/cev/pack/sources/fr-60-2683.htm
+  sha256: 79d370a38e6988f3a9420c5ab4e4a280f02e0e9364cf77eaf94df7b8f6cc65c5

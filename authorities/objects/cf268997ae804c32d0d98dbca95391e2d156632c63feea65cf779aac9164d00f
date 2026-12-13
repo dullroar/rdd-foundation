@@ -1,0 +1,76 @@
+parameter,scope,value,type,unit,effective_from,effective_to,mark,source,decision
+institution_name,institution,"Demonstration Farm Credit, ACA",Text,,2026-01-01,,P,Invented name of the fictional institution (decisions.md profile),P-0
+institution_type,institution,ACA,Code,,2026-01-01,,P,Profile of the fictional institution (decisions.md profile),P-0
+lending_limit_base,institution,200000000.00,Money,USD,2026-01-01,,P,12 CFR 614.4351; estimate chosen to equal the base of acceptance test AT-12,P-3
+lending_limit_base_as_of,institution,2027-02-28,Date,,2026-01-01,,P,12 CFR 614.4351 (base is calculated as of the preceding month end),P-3
+outstanding_loans_prior_fye,institution,1670000000.00,Money,USD,2026-01-01,,P,12 CFR 613.3030(d)(2); figure of a real association of medium size rounded (see P-3),P-3
+hmda_reporter_closed_end,institution,Y,Tri,,2026-01-01,,P,12 CFR 1003.2(g); see OI-01,OI-01
+hmda_reporter_open_end,institution,N,Tri,,2026-01-01,,P,12 CFR 1003.2(g); see OI-01,OI-01
+hmda_lei,institution,DEMO00FARMCREDIT0000,Text,,2026-01-01,,P,Invented text; not a valid LEI,P-12
+hpml_small_creditor_escrow_exempt,institution,Y,Tri,,2026-01-01,,P,12 CFR 1026.35(b)(2)(iii); see OI-02,OI-02
+offers_differential_rates,institution,true,Bool,,2026-01-01,,P,12 CFR 617.7200,P-4
+ecoa_agency_name_address,institution,"Farm Credit Administration, Office of Congressional and Public Affairs, 1501 Farm Credit Drive, McLean, VA 22102-5090",Text,,2026-01-01,,P,Regulation B Appendix A,OI-13
+internal_hold_limit_pct,institution,10,Decimal,percent of the lending limit base,2026-01-01,,P,Project choice; no published example,P-9
+prompt_decision_notice_days,institution,30,Int,calendar days,2026-01-01,,P,12 CFR 617.7300; 12 CFR 1002.9(a)(1)(i),OI-03a
+flood_notice_lead_days,institution,10,Int,calendar days,2026-01-01,,P,12 CFR 614.4955(c); 2022 interagency flood Q&A Notice 2,OI-03b
+regime_c_notice_days,institution,30,Int,calendar days,2026-01-01,,P,12 CFR 1002.9(a)(3)(ii); comment 9(a)(3)-5,OI-03c
+incomplete_cure_days,institution,30,Int,calendar days,2026-01-01,,P,12 CFR 1002.9(c)(2); reasoned default; no agency gives a number,OI-03d
+deadline_warning_lead_days,institution,5,Int,calendar days,2026-01-01,,P,Project choice; internal warning only,P-10
+stock_requirement_pct,institution,2.0,Decimal,percent of the loan amount,2026-01-01,,P,Model of a real association bylaw (see P-1),P-1
+stock_requirement_cap,institution,1000.00,Money,USD,2026-01-01,,P,Model of a real association bylaw (see P-1); lesser of the percent and this amount,P-1
+eir_allocation_method,institution,pro_rata_by_principal,Code,,2026-01-01,,P,12 CFR 617.7125(c); project choice; no published example,OI-06
+qualified_mortgage_lending,institution,true,Bool,,2026-01-01,,P,12 CFR 1026.43(e)(5) small-creditor portfolio qualified mortgages,OI-08
+flood_cap_at_insurable_value,institution,true,Bool,,2026-01-01,,P,12 CFR 614.4930; 2022 interagency flood Q&A Amount 2 and 7,OI-05
+reduced_approval_is_adverse,institution,true,Bool,,2026-01-01,,P,12 CFR 617.7000; 12 CFR 1002.2(c)(1)(i),OI-12
+business_day_rule_reg_b_appraisal,institution,BD-G,Code,,2026-01-01,,P,12 CFR 1026.2(a)(6) general definition,OI-04
+retention_policy_years_after_payoff,institution,7,Int,years,2026-01-01,,P,Project choice; no published example,OI-14
+rural_home_loans_outstanding,institution,83500000.00,Money,USD,2026-01-01,,P,Invented; 5 percent of outstanding_loans_prior_fye,P-11
+chartered_territory,institution,territory.csv,Set,,2026-01-01,,P,12 CFR 614.4070; territory.csv of the fictional institution,P-2
+hpml_spread_first_lien_conforming,regulatory,1.500,Rate,percentage points over APOR,2026-01-01,,V,12 CFR 1026.35(a)(1)(i),
+hpml_spread_first_lien_jumbo,regulatory,2.500,Rate,percentage points over APOR,2026-01-01,,V,12 CFR 1026.35(a)(1)(ii),
+hpml_spread_subordinate,regulatory,3.500,Rate,percentage points over APOR,2026-01-01,,V,12 CFR 1026.35(a)(1)(iii),
+hpml_second_appraisal_days_1,regulatory,90,Int,days,2026-01-01,,V,12 CFR 1026.35(c)(4)(i),
+hpml_second_appraisal_pct_1,regulatory,10,Decimal,percent,2026-01-01,,V,12 CFR 1026.35(c)(4)(i),
+hpml_second_appraisal_days_2,regulatory,180,Int,days,2026-01-01,,V,12 CFR 1026.35(c)(4)(i),
+hpml_second_appraisal_pct_2,regulatory,20,Decimal,percent,2026-01-01,,V,12 CFR 1026.35(c)(4)(i),
+trid_aggregate_tolerance_pct,regulatory,10,Decimal,percent,2026-01-01,,V,12 CFR 1026.19(e)(3)(ii),
+reg_b_business_revenue_breakpoint,regulatory,1000000.00,Money,USD,2026-01-01,,V,12 CFR 1002.9(a)(3),
+hmda_closed_end_threshold,regulatory,25,Int,loans,2026-01-01,,V,12 CFR 1003.2(g)(2)(ii); confirmed by CFPB regulation text read 2026-12-04,P-6
+hmda_open_end_threshold,regulatory,200,Int,lines of credit,2026-01-01,,V,12 CFR 1003.2(g)(2)(ii); confirmed by CFPB regulation text read 2026-12-04,P-6
+hmda_minimum_amount,regulatory,500.00,Money,USD,2026-01-01,,V,12 CFR 1003.3(c)(7),
+fca_appraisal_licensed_threshold,regulatory,250000.00,Money,USD,2026-01-01,,V,12 CFR 614.4260(b),
+fca_appraisal_certified_threshold,regulatory,1000000.00,Money,USD,2026-01-01,,V,12 CFR 614.4260(b),
+fca_business_loan_appraisal_exemption,regulatory,1000000.00,Money,USD,2026-01-01,,V,12 CFR 614.4260(c)(2),
+lending_limit_pct,regulatory,15,Decimal,percent of the lending limit base,2026-01-01,,V,12 CFR 614.4353 (value of the specification; not fetched in the research),
+attribution_control_ownership_pct,regulatory,50,Decimal,percent,2026-01-01,,V,12 CFR 614.4359(a)(3),
+attribution_control_voting_pct,regulatory,25,Decimal,percent,2026-01-01,,V,12 CFR 614.4359(a)(3),
+attribution_interdependence_pct,regulatory,50,Decimal,percent,2026-01-01,,V,12 CFR 614.4359(a)(2),
+rural_area_max_population,regulatory,2500,Int,people,2026-01-01,,V,12 CFR 613.3030(a)(3),
+farm_related_service_income_pct,regulatory,50,Decimal,percent,2026-01-01,,V,12 CFR 613.3020(b),
+ybs_young_max_age,regulatory,35,Int,years,2024-01-01,,P,Institution adoption of FCA Bookletter BL-040 (Revised 2023),P-5
+ybs_beginning_max_years,regulatory,10,Int,years,2024-01-01,,P,Institution adoption of FCA Bookletter BL-040 (Revised 2023),P-5
+ybs_small_max_income,regulatory,350000.00,Money,USD,2024-01-01,,P,Institution adoption of FCA Bookletter BL-040 (Revised 2023),P-5
+hvcre_contributed_capital_pct,regulatory,15,Decimal,percent,2026-01-01,,V,12 CFR 628.2,
+hvcre_small_loan_exclusion,regulatory,500000.00,Money,USD,2026-01-01,,V,12 CFR 628.2,
+hvcre_start_date,regulatory,2025-01-01,Date,,2026-01-01,,V,12 CFR 628.2,
+hvcre_risk_weight_pct,regulatory,150,Decimal,percent,2026-01-01,,V,12 CFR 628.32(j),
+flood_small_loan_amount,regulatory,5000.00,Money,USD,2026-01-01,,V,12 CFR 614.4932(b),
+flood_small_loan_term_months,regulatory,12,Int,months,2026-01-01,,V,12 CFR 614.4932(b),
+rural_home_portfolio_cap_pct,regulatory,15,Decimal,percent of outstanding loans,2026-01-01,,V,12 CFR 613.3030(d)(2),
+review_request_days,regulatory,30,Int,days,2026-01-01,,V,12 CFR 617.7305; FCA borrower rights FAQ 33,P-7
+committee_meeting_notice_days,regulatory,15,Int,days,2026-01-01,,V,12 CFR 617.7310,P-7
+committee_decision_days,regulatory,30,Int,days after the meeting,2026-01-01,,V,Specification requirement 079 (12 CFR 617.7310),
+hmda_contact_name,institution,Unknown,Text,,2026-01-01,,P,Not recorded; institution must supply supported reporting data,P-0
+hmda_contact_phone,institution,Unknown,Text,,2026-01-01,,P,Not recorded; institution must supply supported reporting data,P-0
+hmda_contact_email,institution,Unknown,Text,,2026-01-01,,P,Not recorded; institution must supply supported reporting data,P-0
+hmda_contact_street,institution,Unknown,Text,,2026-01-01,,P,Not recorded; institution must supply supported reporting data,P-0
+hmda_contact_city,institution,Unknown,Text,,2026-01-01,,P,Not recorded; institution must supply supported reporting data,P-0
+hmda_contact_postal_abbreviation,institution,Unknown,Text,,2026-01-01,,P,Not recorded; institution must supply supported reporting data,P-0
+hmda_contact_zip,institution,Unknown,Text,,2026-01-01,,P,Not recorded; institution must supply supported reporting data,P-0
+hmda_federal_agency,institution,Unknown,Text,,2026-01-01,,P,Not recorded; institution must supply supported reporting data,P-0
+hmda_tax_id,institution,Unknown,Text,,2026-01-01,,P,Not recorded; institution must supply supported reporting data,P-0
+hvcre_ltv_raw_land_pct,regulatory,65,Decimal,percent,2026-03-01,,V,12 CFR 628 Appendix A Table A (91 FR 3027),
+hvcre_ltv_land_development_pct,regulatory,75,Decimal,percent,2026-03-01,,V,12 CFR 628 Appendix A Table A (91 FR 3027),
+hvcre_ltv_commercial_construction_pct,regulatory,80,Decimal,percent,2026-03-01,,V,12 CFR 628 Appendix A Table A (91 FR 3027),
+hvcre_ltv_residential_construction_pct,regulatory,85,Decimal,percent,2026-03-01,,V,12 CFR 628 Appendix A Table A (91 FR 3027),
+hvcre_ltv_improved_property_pct,regulatory,85,Decimal,percent,2026-03-01,,V,12 CFR 628 Appendix A Table A (91 FR 3027),

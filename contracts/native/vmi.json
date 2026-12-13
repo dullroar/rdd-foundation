@@ -1,0 +1,365 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Canonical VMI input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evaluation_date"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "description": "The identifier of the case. No rule uses it."
+    },
+    "evaluation_date": {
+      "type": "string",
+      "format": "date",
+      "description": "The date of the evaluation. It is stored in the decision record. No rule uses it."
+    },
+    "primarily_purchase_or_refinance": {
+      "type": "boolean",
+      "description": "The application is primarily for the purchase or refinancing of a dwelling (12 CFR 1002.13(a)(1)). The case states how construction financing counts."
+    },
+    "principal_residence": {
+      "type": "boolean",
+      "description": "The dwelling is occupied, or will be occupied, by the applicant as a principal residence (12 CFR 1002.13(a)(1))."
+    },
+    "secured_by_dwelling": {
+      "type": "boolean",
+      "description": "The extension of credit will be secured by the dwelling (12 CFR 1002.13(a)(1)). A dwelling includes an individual condominium or cooperative unit and a mobile or other manufactured home (12 CFR 1002.13(a)(2)). True also shows that the application is not individual unsecured credit."
+    },
+    "dwelling_units": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "The number of units of the dwelling. A dwelling is a residential structure that contains one to four units (12 CFR 1002.13(a)(2))."
+    },
+    "applicant_natural_person": {
+      "type": "boolean",
+      "description": "The applicant is a natural person. The specification applies the duty to request to a natural person only."
+    },
+    "written_application": {
+      "type": "boolean",
+      "description": "The creditor took a written application (12 CFR 1002.4(c)); monitoring information is requested as part of the application."
+    },
+    "co_applicant_present": {
+      "type": "boolean",
+      "description": "The application has a co-applicant. The evaluator does not test the monitoring record of the co-applicant (12 CFR 1002.13(b))."
+    },
+    "same_creditor_refinancing": {
+      "type": "boolean",
+      "description": "The transaction is a refinancing by the same creditor. A claim of this kind needs review (comment 13(a)-6)."
+    },
+    "loan_shopping_service": {
+      "type": "boolean",
+      "description": "The application came through a loan-shopping service. A claim of this kind needs review (comment 13(b)-5)."
+    },
+    "hmda_reportable": {
+      "type": "boolean",
+      "description": "The loan is reportable under Regulation C (12 CFR part 1003). A creditor may obtain information that a regulation requires (12 CFR 1002.5(a)(2))."
+    },
+    "individual_unsecured": {
+      "type": "boolean",
+      "description": "The application is for individual unsecured credit (12 CFR 1002.5(d)(1)). When not recorded, a true value of secured_by_dwelling shows that it is false."
+    },
+    "community_property": {
+      "type": "boolean",
+      "description": "The applicant resides in a community property state, or relies on property located in such a state (12 CFR 1002.5(d)(1)). It is one fact for the two conditions."
+    },
+    "substitute_monitoring_program": {
+      "type": "boolean",
+      "description": "The creditor claims a substitute monitoring program that an agency required (12 CFR 1002.13(d)). A claim of this kind needs review."
+    },
+    "inquiry_permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The permissions that the creditor claims for a request for ethnicity, race or sex when 12 CFR 1002.13 does not require it (12 CFR 1002.5(a) and (b)).",
+      "properties": {
+        "self_test": {
+          "type": "boolean",
+          "description": "The request is part of a self-test (12 CFR 1002.5(b)(1))."
+        },
+        "self_test_disclosure_given": {
+          "type": "boolean",
+          "description": "The creditor disclosed, orally or in writing, at the time it requested the information for a self-test, that (i) the applicant will not be required to provide the information, (ii) the creditor requests it to monitor its compliance with the Equal Credit Opportunity Act, (iii) Federal law prohibits discrimination on the basis of this information or of a decision not to give it, and (iv) if applicable, certain information will be collected by visual observation or surname if not provided (12 CFR 1002.5(b)(1)(i) to (iv))."
+        },
+        "special_purpose_credit_program": {
+          "type": "boolean",
+          "description": "The request is made to decide eligibility for a special purpose credit program (12 CFR 1002.5(a)(3))."
+        },
+        "court_or_agency_requirement": {
+          "type": "boolean",
+          "description": "A regulation, order or agreement of a court or an enforcement agency requires the information (12 CFR 1002.5(a)(2))."
+        },
+        "excluded_transaction_permission": {
+          "type": "boolean",
+          "description": "The creditor claims another permission for an excluded transaction (12 CFR 1002.5(a)(4)). The claim needs review."
+        }
+      }
+    },
+    "application_channel": {
+      "description": "How the creditor took the application: in person (face_to_face), by telephone, by mail, online, or online with video. The channel decides what the creditor must do when the applicant does not answer (12 CFR 1002.13(b) and comments 13(b)-3 and 13(b)-4).",
+      "enum": [
+        "face_to_face",
+        "telephone",
+        "mail",
+        "online",
+        "online_video"
+      ]
+    },
+    "monitoring": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The record of the request for monitoring information (12 CFR 1002.13).",
+      "properties": {
+        "disclosure_given": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "The applicant was told that the Federal Government requests the information to monitor compliance, and that the creditor must note it by visual observation or surname if the applicant does not provide it (12 CFR 1002.13(c))."
+        },
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "One object for each item of information. An object that is absent means that the record does not show a request for the item.",
+          "properties": {
+            "ethnicity": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "Ethnicity of the applicant (12 CFR 1002.13(a)(1)(i)).",
+              "properties": {
+                "requested": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "The creditor requested the item as part of the application, on the form or on a separate form that refers to it (12 CFR 1002.13(a)(1)). Null means that the record does not say."
+                },
+                "provided": {
+                  "type": "boolean",
+                  "description": "The applicant gave the information."
+                },
+                "declined": {
+                  "type": "boolean",
+                  "description": "The applicant chose not to give the information."
+                },
+                "declination_noted": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "The creditor noted on the form that the applicant chose not to provide the information (12 CFR 1002.13(b))."
+                },
+                "observation_or_surname_noted": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "The creditor noted the information on the basis of visual observation or surname, to the extent possible, when the applicant did not provide it (12 CFR 1002.13(b))."
+                }
+              }
+            },
+            "race": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "Race of the applicant (12 CFR 1002.13(a)(1)(i)).",
+              "properties": {
+                "requested": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "The creditor requested the item as part of the application, on the form or on a separate form that refers to it (12 CFR 1002.13(a)(1)). Null means that the record does not say."
+                },
+                "provided": {
+                  "type": "boolean",
+                  "description": "The applicant gave the information."
+                },
+                "declined": {
+                  "type": "boolean",
+                  "description": "The applicant chose not to give the information."
+                },
+                "declination_noted": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "The creditor noted on the form that the applicant chose not to provide the information (12 CFR 1002.13(b))."
+                },
+                "observation_or_surname_noted": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "The creditor noted the information on the basis of visual observation or surname, to the extent possible, when the applicant did not provide it (12 CFR 1002.13(b))."
+                }
+              }
+            },
+            "sex": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "Sex of the applicant (12 CFR 1002.13(a)(1)(ii)).",
+              "properties": {
+                "requested": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "The creditor requested the item as part of the application, on the form or on a separate form that refers to it (12 CFR 1002.13(a)(1)). Null means that the record does not say."
+                },
+                "provided": {
+                  "type": "boolean",
+                  "description": "The applicant gave the information."
+                },
+                "declined": {
+                  "type": "boolean",
+                  "description": "The applicant chose not to give the information."
+                },
+                "declination_noted": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "The creditor noted on the form that the applicant chose not to provide the information (12 CFR 1002.13(b))."
+                },
+                "observation_or_surname_noted": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "The creditor noted the information on the basis of visual observation or surname, to the extent possible, when the applicant did not provide it (12 CFR 1002.13(b))."
+                }
+              }
+            },
+            "marital_status": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "Marital status of the applicant, using the categories married, unmarried and separated (12 CFR 1002.13(a)(1)(iii)).",
+              "properties": {
+                "requested": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "The creditor requested the item as part of the application, on the form or on a separate form that refers to it (12 CFR 1002.13(a)(1)). Null means that the record does not say."
+                },
+                "provided": {
+                  "type": "boolean",
+                  "description": "The applicant gave the information."
+                },
+                "declined": {
+                  "type": "boolean",
+                  "description": "The applicant chose not to give the information."
+                },
+                "declination_noted": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "The creditor noted on the form that the applicant chose not to provide the information (12 CFR 1002.13(b))."
+                },
+                "terms_valid": {
+                  "type": "boolean",
+                  "description": "The question used only the terms married, unmarried and separated (12 CFR 1002.5(d)(1)). An explanation that unmarried includes single, divorced and widowed persons is permitted."
+                }
+              }
+            },
+            "age": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "Age of the applicant (12 CFR 1002.13(a)(1)(iv)).",
+              "properties": {
+                "requested": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "The creditor requested the item as part of the application, on the form or on a separate form that refers to it (12 CFR 1002.13(a)(1)). Null means that the record does not say."
+                },
+                "provided": {
+                  "type": "boolean",
+                  "description": "The applicant gave the information."
+                },
+                "declined": {
+                  "type": "boolean",
+                  "description": "The applicant chose not to give the information."
+                },
+                "declination_noted": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "The creditor noted on the form that the applicant chose not to provide the information (12 CFR 1002.13(b))."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "data_use": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Institution policy: the use of monitoring information.",
+      "properties": {
+        "used_in_underwriting": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "The institution used monitoring information in the credit decision. Its policy forbids this."
+        }
+      }
+    },
+    "firewall": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Institution policy: the controls that keep monitoring data apart from underwriting.",
+      "properties": {
+        "underwriting_access_restricted": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Access to monitoring data is restricted for underwriting."
+        },
+        "decision_makers_without_access": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "The decision makers have no access to monitoring data."
+        },
+        "audit_logging": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Access to monitoring data is logged."
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "description": "The documents that support the facts of the case.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The identifier of the document."
+          },
+          "type": {
+            "type": "string",
+            "description": "The type of the document."
+          }
+        }
+      }
+    }
+  }
+}

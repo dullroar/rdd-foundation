@@ -1,0 +1,8 @@
+source_type: institution_policy
+citation: "ATR pack agreement tolerances"
+authority_note: >-
+  The two agreement tolerances are values of institution policy. They are made up for the
+  demonstration and do not depend on the year of the consummation date. The dollar amounts of the
+  qualified mortgage limits are in annual_amounts.yaml.
+dti_agreement_tolerance_points: 0.05
+residual_agreement_tolerance_dollars: 0.5

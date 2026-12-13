@@ -1,0 +1,430 @@
+{
+  "vectors": [
+    {
+      "as_of": "2027-03-03",
+      "before": "same decision day",
+      "decision": "D01",
+      "evidence_status": "future_consumer_proof_required",
+      "expected": "reject_required_control_change",
+      "key": "lender.d01.decision_day_dispatch",
+      "limitation": "Synthetic Foundation contract; not native consumer enforcement.",
+      "mutation": "disabled",
+      "projection_paths": [
+        "projections/los.json",
+        "projections/compliance.json"
+      ],
+      "row_id": "d01-decision-day-dispatch",
+      "scope": "lender_decision.d01.decision_day_dispatch",
+      "selector": "event_date"
+    },
+    {
+      "as_of": "2027-03-03",
+      "before": "each borrower by closing including TILA courtesy",
+      "decision": "D02",
+      "evidence_status": "future_consumer_proof_required",
+      "expected": "reject_required_control_change",
+      "key": "lender.d02.each_borrower_courtesy",
+      "limitation": "Synthetic Foundation contract; not native consumer enforcement.",
+      "mutation": "disabled",
+      "projection_paths": [
+        "projections/los.json",
+        "projections/compliance.json"
+      ],
+      "row_id": "d02-each-borrower-courtesy",
+      "scope": "lender_decision.d02.each_borrower_courtesy",
+      "selector": "event_date"
+    },
+    {
+      "as_of": "2027-03-03",
+      "before": "requested and approved separately",
+      "decision": "D03",
+      "evidence_status": "future_consumer_proof_required",
+      "expected": "reject_required_control_change",
+      "key": "lender.d03.separate_amounts",
+      "limitation": "Synthetic Foundation contract; not native consumer enforcement.",
+      "mutation": "disabled",
+      "projection_paths": [
+        "projections/los.json",
+        "projections/compliance.json"
+      ],
+      "row_id": "d03-separate-amounts",
+      "scope": "lender_decision.d03.separate_amounts",
+      "selector": "event_date"
+    },
+    {
+      "as_of": "2027-03-03",
+      "before": "immediate on receipt",
+      "decision": "D04",
+      "evidence_status": "future_consumer_proof_required",
+      "expected": "reject_required_control_change",
+      "key": "lender.d04.withdrawal_suppression",
+      "limitation": "Synthetic Foundation contract; not native consumer enforcement.",
+      "mutation": "disabled",
+      "projection_paths": [
+        "projections/los.json",
+        "projections/compliance.json"
+      ],
+      "row_id": "d04-withdrawal-suppression",
+      "scope": "lender_decision.d04.withdrawal_suppression",
+      "selector": "receipt_date"
+    },
+    {
+      "as_of": "2027-03-03",
+      "before": "require dated charter evidence",
+      "decision": "D05",
+      "evidence_status": "future_consumer_proof_required",
+      "expected": "reject_required_control_change",
+      "key": "lender.d05.dated_charter",
+      "limitation": "Synthetic Foundation contract; not native consumer enforcement.",
+      "mutation": "disabled",
+      "projection_paths": [
+        "projections/los.json",
+        "projections/compliance.json"
+      ],
+      "row_id": "d05-dated-charter",
+      "scope": "lender_decision.d05.dated_charter",
+      "selector": "event_date"
+    },
+    {
+      "as_of": "2027-03-03",
+      "before": "deduplicate normal annual gross cash farm income",
+      "decision": "D06",
+      "evidence_status": "future_consumer_proof_required",
+      "expected": "reject_required_control_change",
+      "key": "lender.d06.unique_normal_income",
+      "limitation": "Synthetic Foundation contract; not native consumer enforcement.",
+      "mutation": "disabled",
+      "projection_paths": [
+        "projections/los.json",
+        "projections/compliance.json"
+      ],
+      "row_id": "d06-unique-normal-income",
+      "scope": "lender_decision.d06.unique_normal_income",
+      "selector": "origination_date"
+    },
+    {
+      "as_of": "2027-03-03",
+      "before": "10",
+      "decision": "D07",
+      "evidence_status": "future_consumer_proof_required",
+      "expected": "projection_value_changes",
+      "key": "lender.d07.material_owner",
+      "limitation": "Synthetic Foundation contract; not native consumer enforcement.",
+      "mutation": "11",
+      "projection_paths": [
+        "projections/los.json",
+        "projections/compliance.json"
+      ],
+      "row_id": "d07-material-owner",
+      "scope": "lender_decision.d07.material_owner",
+      "selector": "origination_date"
+    },
+    {
+      "as_of": "2027-03-03",
+      "before": "assigned independent evaluator only",
+      "decision": "D08",
+      "evidence_status": "future_consumer_proof_required",
+      "expected": "reject_required_control_change",
+      "key": "lender.d08.assigned_independent_evaluator",
+      "limitation": "Synthetic Foundation contract; not native consumer enforcement.",
+      "mutation": "disabled",
+      "projection_paths": [
+        "projections/los.json",
+        "projections/compliance.json"
+      ],
+      "row_id": "d08-assigned-independent-evaluator",
+      "scope": "lender_decision.d08.assigned_independent_evaluator",
+      "selector": "event_date"
+    },
+    {
+      "as_of": "2027-03-03",
+      "before": "no default claim",
+      "decision": "D09",
+      "evidence_status": "future_consumer_proof_required",
+      "expected": "reject_required_control_change",
+      "key": "lender.d09.default_exemption",
+      "limitation": "Synthetic Foundation contract; not native consumer enforcement.",
+      "mutation": "disabled",
+      "projection_paths": [
+        "projections/los.json",
+        "projections/compliance.json"
+      ],
+      "row_id": "d09-default-exemption",
+      "scope": "lender_decision.d09.default_exemption",
+      "selector": "event_date"
+    },
+    {
+      "as_of": "2027-03-03",
+      "before": "document comparable product and table date",
+      "decision": "D10",
+      "evidence_status": "future_consumer_proof_required",
+      "expected": "reject_required_control_change",
+      "key": "lender.d10.apor_product_date",
+      "limitation": "Synthetic Foundation contract; not native consumer enforcement.",
+      "mutation": "disabled",
+      "projection_paths": [
+        "projections/los.json",
+        "projections/compliance.json"
+      ],
+      "row_id": "d10-apor-product-date",
+      "scope": "lender_decision.d10.apor_product_date",
+      "selector": "event_date"
+    },
+    {
+      "as_of": "2027-03-03",
+      "before": "document review for shorter period",
+      "decision": "D11",
+      "evidence_status": "future_consumer_proof_required",
+      "expected": "reject_required_control_change",
+      "key": "lender.d11.shorter_review",
+      "limitation": "Synthetic Foundation contract; not native consumer enforcement.",
+      "mutation": "disabled",
+      "projection_paths": [
+        "projections/los.json",
+        "projections/compliance.json"
+      ],
+      "row_id": "d11-shorter-review",
+      "scope": "lender_decision.d11.shorter_review",
+      "selector": "event_date"
+    },
+    {
+      "as_of": "2027-03-03",
+      "before": "fresh per supported origination",
+      "decision": "D12",
+      "evidence_status": "future_consumer_proof_required",
+      "expected": "reject_required_control_change",
+      "key": "lender.d12.fresh_determination",
+      "limitation": "Synthetic Foundation contract; not native consumer enforcement.",
+      "mutation": "disabled",
+      "projection_paths": [
+        "projections/los.json",
+        "projections/compliance.json"
+      ],
+      "row_id": "d12-fresh-determination",
+      "scope": "lender_decision.d12.fresh_determination",
+      "selector": "event_date"
+    },
+    {
+      "as_of": "2027-03-03",
+      "before": "fictional closed-end supported year and entity; no voluntary low-volume reporting",
+      "decision": "D13",
+      "evidence_status": "future_consumer_proof_required",
+      "expected": "reject_required_control_change",
+      "key": "lender.d13.reporter_scope",
+      "limitation": "Synthetic Foundation contract; not native consumer enforcement.",
+      "mutation": "disabled",
+      "projection_paths": [
+        "projections/los.json",
+        "projections/compliance.json"
+      ],
+      "row_id": "d13-reporter-scope",
+      "scope": "lender_decision.d13.reporter_scope",
+      "selector": "event_date"
+    },
+    {
+      "as_of": "2027-03-03",
+      "before": "primary responsibility at action date",
+      "decision": "D14",
+      "evidence_status": "future_consumer_proof_required",
+      "expected": "reject_required_control_change",
+      "key": "lender.d14.action_date_originator",
+      "limitation": "Synthetic Foundation contract; not native consumer enforcement.",
+      "mutation": "disabled",
+      "projection_paths": [
+        "projections/los.json",
+        "projections/compliance.json"
+      ],
+      "row_id": "d14-action-date-originator",
+      "scope": "lender_decision.d14.action_date_originator",
+      "selector": "decision_date"
+    },
+    {
+      "as_of": "2027-03-03",
+      "before": "more than 50 percent agricultural request allocated proceeds",
+      "decision": "D15",
+      "evidence_status": "future_consumer_proof_required",
+      "expected": "reject_required_control_change",
+      "key": "lender.d15.request_proceeds_screen",
+      "limitation": "Synthetic Foundation contract; not native consumer enforcement.",
+      "mutation": "disabled",
+      "projection_paths": [
+        "projections/los.json",
+        "projections/compliance.json"
+      ],
+      "row_id": "d15-request-proceeds-screen",
+      "scope": "lender_decision.d15.request_proceeds_screen",
+      "selector": "event_date"
+    },
+    {
+      "as_of": "2027-03-03",
+      "before": "15 percent legal limit separate",
+      "decision": "D16",
+      "evidence_status": "future_consumer_proof_required",
+      "expected": "reject_required_control_change",
+      "key": "lender.d16.separate_legal_limit",
+      "limitation": "Synthetic Foundation contract; not native consumer enforcement.",
+      "mutation": "disabled",
+      "projection_paths": [
+        "projections/los.json",
+        "projections/compliance.json"
+      ],
+      "row_id": "d16-separate-legal-limit",
+      "scope": "lender_decision.d16.separate_legal_limit",
+      "selector": "event_date"
+    },
+    {
+      "as_of": "2027-03-03",
+      "before": "general ATR with verified cash flow and obligations",
+      "decision": "D17",
+      "evidence_status": "future_consumer_proof_required",
+      "expected": "reject_required_control_change",
+      "key": "lender.d17.general_atr",
+      "limitation": "Synthetic Foundation contract; not native consumer enforcement.",
+      "mutation": "disabled",
+      "projection_paths": [
+        "projections/los.json",
+        "projections/compliance.json"
+      ],
+      "row_id": "d17-general-atr",
+      "scope": "lender_decision.d17.general_atr",
+      "selector": "event_date"
+    },
+    {
+      "as_of": "2027-03-03",
+      "before": "document qualification per consumer",
+      "decision": "D18",
+      "evidence_status": "future_consumer_proof_required",
+      "expected": "reject_required_control_change",
+      "key": "lender.d18.residential_score_route",
+      "limitation": "Synthetic Foundation contract; not native consumer enforcement.",
+      "mutation": "disabled",
+      "projection_paths": [
+        "projections/los.json",
+        "projections/compliance.json"
+      ],
+      "row_id": "d18-residential-score-route",
+      "scope": "lender_decision.d18.residential_score_route",
+      "selector": "event_date"
+    },
+    {
+      "as_of": "2027-03-03",
+      "before": "Monday through Friday",
+      "decision": "D19",
+      "evidence_status": "future_consumer_proof_required",
+      "expected": "reject_required_control_change",
+      "key": "lender.d19.creditor_open_days",
+      "limitation": "Synthetic Foundation contract; not native consumer enforcement.",
+      "mutation": "disabled",
+      "projection_paths": [
+        "projections/los.json",
+        "projections/compliance.json"
+      ],
+      "row_id": "d19-creditor-open-days",
+      "scope": "lender_decision.d19.creditor_open_days",
+      "selector": "event_date"
+    },
+    {
+      "as_of": "2027-03-03",
+      "before": "match request and subject",
+      "decision": "D20",
+      "evidence_status": "future_consumer_proof_required",
+      "expected": "reject_required_control_change",
+      "key": "lender.d20.comparison_identity",
+      "limitation": "Synthetic Foundation contract; not native consumer enforcement.",
+      "mutation": "disabled",
+      "projection_paths": [
+        "projections/los.json",
+        "projections/compliance.json"
+      ],
+      "row_id": "d20-comparison-identity",
+      "scope": "lender_decision.d20.comparison_identity",
+      "selector": "event_date"
+    },
+    {
+      "as_of": "2027-03-03",
+      "before": "select schedule by record class and actual trigger",
+      "decision": "D21",
+      "evidence_status": "future_consumer_proof_required",
+      "expected": "reject_required_control_change",
+      "key": "lender.d21.class_retention",
+      "limitation": "Synthetic Foundation contract; not native consumer enforcement.",
+      "mutation": "disabled",
+      "projection_paths": [
+        "projections/los.json",
+        "projections/compliance.json"
+      ],
+      "row_id": "d21-class-retention",
+      "scope": "lender_decision.d21.class_retention",
+      "selector": "event_date"
+    },
+    {
+      "as_of": "2027-03-03",
+      "before": "direct per loan",
+      "decision": "D22",
+      "evidence_status": "future_consumer_proof_required",
+      "expected": "reject_required_control_change",
+      "key": "lender.d22.direct_cost_allocation",
+      "limitation": "Synthetic Foundation contract; not native consumer enforcement.",
+      "mutation": "disabled",
+      "projection_paths": [
+        "projections/los.json",
+        "projections/compliance.json"
+      ],
+      "row_id": "d22-direct-cost-allocation",
+      "scope": "lender_decision.d22.direct_cost_allocation",
+      "selector": "event_date"
+    },
+    {
+      "as_of": "2027-03-03",
+      "before": "written inquiry context channel presence refusal and source per applicant",
+      "decision": "D23",
+      "evidence_status": "future_consumer_proof_required",
+      "expected": "reject_required_control_change",
+      "key": "lender.d23.inquiry_context",
+      "limitation": "Synthetic Foundation contract; not native consumer enforcement.",
+      "mutation": "disabled",
+      "projection_paths": [
+        "projections/los.json",
+        "projections/compliance.json"
+      ],
+      "row_id": "d23-inquiry-context",
+      "scope": "lender_decision.d23.inquiry_context",
+      "selector": "event_date"
+    },
+    {
+      "as_of": "2027-03-03",
+      "before": "documented timely permitted source",
+      "decision": "D24",
+      "evidence_status": "future_consumer_proof_required",
+      "expected": "reject_required_control_change",
+      "key": "lender.d24.permitted_source",
+      "limitation": "Synthetic Foundation contract; not native consumer enforcement.",
+      "mutation": "disabled",
+      "projection_paths": [
+        "projections/los.json",
+        "projections/compliance.json"
+      ],
+      "row_id": "d24-permitted-source",
+      "scope": "lender_decision.d24.permitted_source",
+      "selector": "event_date"
+    },
+    {
+      "as_of": "2027-03-03",
+      "before": "2026-01-01",
+      "decision": "D25",
+      "evidence_status": "future_consumer_proof_required",
+      "expected": "reject_required_control_change",
+      "key": "lender.d25.guidance_adoption_date",
+      "limitation": "Synthetic Foundation contract; not native consumer enforcement.",
+      "mutation": "disabled",
+      "projection_paths": [
+        "projections/los.json",
+        "projections/compliance.json"
+      ],
+      "row_id": "d25-guidance-adoption-date",
+      "scope": "lender_decision.d25.guidance_adoption_date",
+      "selector": "origination_date"
+    }
+  ],
+  "version": "1"
+}

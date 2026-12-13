@@ -1,0 +1,48 @@
+id: ybs
+version: 0.4.0
+status: draft_engineering_review
+git_revision: uncommitted
+# effective_date is the issue date of the newest regulatory text that the pack pins (eCFR, 12 CFR 614.4165).
+# It is not the date of the loan or of the evaluation.
+effective_date: "2026-12-07"
+files:
+  thresholds: thresholds.yaml
+  entity_policy: entity_policy.yaml
+  authorities: authorities.yaml
+  input_schema: input.schema.json
+  decision_record_schema: decision-record.schema.json
+sources:
+  - id: ecfr-12-cfr-614-4165-2026-12-07
+    type: regulatory
+    citation: "12 CFR 614.4165"
+    url: "https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4165"
+    retrieved_date: "2026-12-09"
+    issue_date: "2026-12-07"
+    local_path: "compliance_mcp/ybs/pack/sources/12-cfr-614-4165.xml"
+    sha256: 53113094b7679091d737c22290abb3fcf84ee5523f11ed6ee5525cd4187a0c28
+  - id: institution-ybs-pilot-policy
+    type: institution_policy
+    citation: "YBS pilot entity attribution and threshold policy v0.1"
+    local_path: "compliance_mcp/ybs/pack/entity_policy.yaml"
+    sha256: 42223518eb1f7824c7d9c9c6ddf293e6bb681480a5d963d81498dca53badaf18
+  - id: institution-ybs-pilot-thresholds
+    type: institution_policy
+    citation: "YBS pilot threshold schedule v0.1"
+    local_path: "compliance_mcp/ybs/pack/thresholds.yaml"
+    sha256: 11bf0522cebb5431ad1318f5fb58f979c73359ca363fb321a1559bd71c2d22c3
+  - id: fca-ybs-faq
+    type: institution_policy
+    citation: FCA Frequently Asked Questions, Young, beginning, and small farmers and ranchers (PDF dated 2025-08-21)
+    url: https://www.fca.gov/bank-oversight/guidance-faqs/young-beginning-and-small-farmers-and-ranchers
+    retrieved_date: '2026-12-12'
+    issue_date: '2026-03-22'
+    local_path: compliance_mcp/ybs/pack/sources/fca-ybs-faq.htm
+    sha256: 1d0243ad6b12b9254561a2e1e45314bfe04087092aba759607bd654fb2cd5e87
+  - id: ecfr-12-cfr-613-3000-2026-12-10
+    type: regulatory
+    citation: 12 CFR 613.3000
+    url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=613&section=613.3000
+    retrieved_date: '2026-12-12'
+    issue_date: '2026-12-10'
+    local_path: compliance_mcp/ybs/pack/sources/12-cfr-613-3000.xml
+    sha256: 528ae40c1abc4cd266ac605c464009777df3989ec2b70dec15c6b09450696bc5
