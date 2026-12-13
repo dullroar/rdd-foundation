@@ -16,11 +16,15 @@ The schema is `schemas/lending.schema.json`. The root contains quoted version
 `"1"` and a `settings` list. Each setting has a unique `key`, `kind`, `type`,
 `unit`, `selector`, `scope`, `reference`, nonempty `consumers` and `tests`,
 and a nonempty `rows` list. A row has a unique `id`, inclusive `start`,
-exclusive `end`, `status`, `rationale`, `review` and `predecessor`. Use an
-empty string for no predecessor. A predecessor names another row of the same
-setting; chains cannot cycle. Use `known` with `value`, or `unknown` without
+exclusive `end`, `status`, `rationale`, `review` and `predecessor`. A row may
+override the setting's `reference` with another ID of the same reference kind.
+Use this for annual sources or amended decisions under one stable key. The
+loader checks the default and each override against the applicable ID set.
+Lookup returns the selected reference. Use an empty string for no predecessor.
+A predecessor names another row of the same setting and must end no later than
+the successor starts. Chains cannot cycle. Use `known` with `value`, or `unknown` without
 `value`. Keep unknown evidence and its rationale; do not invent a value.
-Use a distinct record for each scope and source or decision. Keep review state
+Use a distinct setting for each scope. Keep review state
 separate from kind. Use a source record and citation in the archive for each
 authority; a setting reference alone is not proof of a legal conclusion.
 
@@ -63,12 +67,19 @@ settings:
 ## Dates and selection
 
 Rows for one setting cannot overlap. Order does not select a row. Gaps are
-allowed and return `review_required`; no value carries forward. `lookup(key,
+allowed and return `review_required`; no value carries forward. Set `end` to
+`ongoing` only when the source or decision expressly has no end date. It is an
+explicit open end, not a default for a missing end or unsupported period. A
+missing `end` is invalid. A later row cannot overlap an ongoing row; amend the
+earlier end when evidence establishes the change. `lookup(key,
 selector, as_of, scope)` takes an explicit ISO date, matching selector and
-scope. It returns `known` with value, row and kind, or `review_required` with
+scope. It returns `known` with value, row, kind and reference, or `review_required` with
 a reason. A missing setting, wrong scope or selector, unknown row or unresolved
 kind requires review. Selectors are `recorded_date`, `effective_date`,
-`event_date` and `review_date`. The caller must obtain the correct date for
+`event_date`, `review_date`, `application_date`, `receipt_date`,
+`decision_date`, `rate_set_date`, `consummation_date`, `origination_date`,
+`settlement_date` and `booking_date`. Use the concrete event selector when
+the duty names that event. The caller must obtain the correct date for
 the duty. It must not substitute another clock. For an event instant,
 `event_local_date` requires an offset and an IANA time zone. Convert an LOS
 inclusive end with `inclusive_end_to_exclusive`; it handles leap and year
@@ -77,14 +88,16 @@ boundaries and rejects overflow.
 ## Authority and policy
 
 Keep a legal setting and a lender policy as distinct keys. A policy or
-adoption may declare `floor` as the authority key and `restriction` as
+adoption may declare `floor` as a law or official interpretation key and `restriction` as
 `minimum`, `maximum` or `required`. They must have the same type, unit, scope
 and date selector. In every overlapping known window, the loader rejects a
 weaker policy. At lookup a policy also requires a known floor for that date;
 a gap or unresolved floor requires review. `minimum` means the policy value
 must be at least the authority value; `maximum` means at most. `required`
 means a true legal duty cannot be set to false. Use these only where that
-comparison expresses the specific duty. More stringent policy keeps its
+comparison expresses the specific duty. Guidance and institution adoption
+are separate from binding legal floors. Record guidance separately and use
+an explicit adoption or policy when the lender elects to follow it. More stringent policy keeps its
 policy label. Synthetic scenarios do not override authority or policy.
 
 Mandatory safeguards also stay in consumer code. The reserved keys
@@ -99,3 +112,10 @@ is a separate quantity from a rate difference and cannot be converted to a
 percentage point by this function. No money, time or other implicit unit
 conversion is supported. A caller must not compare values with different
 units or assume that the same number has the same meaning in different scopes.
+Supported units also include `month`, `count` and `ratio`. These names do not
+define a conversion between calendar months, days or other units.
+
+Lookup returns a copy of a structured value. The `data` and `settings`
+properties also return independent copies for projection. Changes to these
+copies cannot change the validated registry. Validate a new registry after
+any intended edit.

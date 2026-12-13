@@ -29,7 +29,7 @@ class RegistryTests(unittest.TestCase):
 
     def load(self, data=None):
         self.path.write_text(yaml.safe_dump(self.data if data is None else data, sort_keys=False), encoding='utf-8')
-        return load_registry(self.path, {'SRC-1'}, {'D01'})
+        return load_registry(self.path, {'SRC-1', 'SRC-2'}, {'D01', 'D02'})
 
     def test_decimal_boundaries_and_amendment(self):
         item = self.data['settings'][0]
@@ -49,6 +49,65 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(convert_rate('250', 'basis_point', 'percentage_point'), Decimal('2.50'))
         with self.assertRaises(RegistryError): convert_rate('1', 'percent', 'USD')
         with self.assertRaises(RegistryError): convert_rate('1', 'percent', 'percentage_point')
+        long_value = '123456789012345678901234567890.12345678901234567890'
+        self.assertEqual(str(convert_rate(long_value, 'percentage_point', 'basis_point')), '12345678901234567890123456789012.345678901234567890')
+        self.assertEqual(convert_rate(str(convert_rate(long_value, 'percentage_point', 'basis_point')), 'basis_point', 'percentage_point'), Decimal(long_value))
+
+    def test_dated_references_ongoing_and_distinct_clocks(self):
+        item = self.data['settings'][0]
+        item['selector'] = 'rate_set_date'
+        item['rows'].append(row('r2', '2027-01-01', 'ongoing', '400000', 'r1'))
+        item['rows'][1]['reference'] = 'SRC-2'
+        registry = self.load()
+        self.assertEqual(registry.lookup('limit', 'rate_set_date', '2026-12-31', 'loan')['reference'], 'SRC-1')
+        self.assertEqual(registry.lookup('limit', 'rate_set_date', '2027-01-01', 'loan')['reference'], 'SRC-2')
+        self.assertEqual(registry.lookup('limit', 'rate_set_date', '9999-12-31', 'loan')['value'], '400000')
+        self.assertEqual(registry.lookup('limit', 'consummation_date', '2027-01-01', 'loan')['status'], 'review_required')
+        item['rows'][1]['reference'] = 'D02'
+        with self.assertRaisesRegex(RegistryError, '/settings/0/rows/1/reference'): self.load()
+        del item['rows'][1]['end']
+        with self.assertRaisesRegex(RegistryError, '/settings/0/rows/1'): self.load()
+
+    def test_predecessor_chronology_and_advisory_floor(self):
+        item = self.data['settings'][0]
+        item['rows'].append(row('future', '2027-01-01', 'ongoing', '1'))
+        item['rows'][0]['predecessor'] = 'future'
+        with self.assertRaisesRegex(RegistryError, 'predecessor must end'): self.load()
+        item['rows'][0]['predecessor'] = ''
+        item['kind'] = 'guidance'
+        policy = setting('policy.limit', 'policy', 'D01')
+        policy.update(floor='limit', restriction='maximum')
+        policy['rows'][0]['id'] = 'policy'
+        self.data['settings'].append(policy)
+        with self.assertRaisesRegex(RegistryError, 'law or official interpretation'): self.load()
+
+    def test_dated_decision_reference_and_gap(self):
+        item = setting('policy.limit', 'policy', 'D01')
+        item['rows'].append(row('p2', '2028-01-01', 'ongoing', '2', 'r1'))
+        item['rows'][1]['reference'] = 'D02'
+        registry = self.load({'version': '1', 'settings': [item]})
+        self.assertEqual(registry.lookup('policy.limit', 'event_date', '2027-07-01', 'loan')['status'], 'review_required')
+        self.assertEqual(registry.lookup('policy.limit', 'event_date', '2028-01-01', 'loan')['reference'], 'D02')
+        item['rows'][1]['reference'] = 'SRC-2'
+        with self.assertRaisesRegex(RegistryError, '/settings/0/rows/1/reference'):
+            self.load({'version': '1', 'settings': [item]})
+
+    def test_returned_values_and_projections_are_isolated(self):
+        item = self.data['settings'][0]
+        item.update(type='object', unit='none'); item.pop('operator'); item.pop('minimum')
+        item['rows'][0]['value'] = {'nested': ['original']}
+        registry = self.load()
+        registry.lookup('limit', 'event_date', '2026-01-01', 'loan')['value']['nested'].append('changed')
+        registry.data['settings'][0]['rows'][0]['value']['nested'].append('changed')
+        registry.settings['limit']['rows'][0]['value']['nested'].append('changed')
+        self.assertEqual(registry.lookup('limit', 'event_date', '2026-01-01', 'loan')['value'], {'nested': ['original']})
+
+    def test_native_units_and_selectors(self):
+        for unit in ('month', 'count', 'ratio'):
+            for selector in ('application_date', 'receipt_date', 'decision_date', 'rate_set_date', 'consummation_date', 'origination_date', 'settlement_date', 'booking_date'):
+                item = setting(); item.update(unit=unit, selector=selector)
+                with self.subTest(unit=unit, selector=selector):
+                    self.assertEqual(self.load({'version': '1', 'settings': [item]}).lookup('limit', selector, '2026-01-01', 'loan')['status'], 'known')
 
     def test_policy_floor_and_gap(self):
         policy = setting('policy.limit', 'policy', 'D01')

@@ -1,5 +1,6 @@
 """Strict lending registry parsing and date-based selection."""
 
+from copy import deepcopy
 from datetime import date, datetime, timedelta
 from decimal import Decimal, InvalidOperation
 import json
@@ -94,11 +95,22 @@ def _number(value, path, integer=False):
 
 def convert_rate(value, source, target):
     """Convert only the three explicitly compatible rate units."""
-    factors = {'percent': Decimal('1'), 'percentage_point': Decimal('1'), 'basis_point': Decimal('0.01')}
+    units = {'percent', 'percentage_point', 'basis_point'}
     # A rate and a rate difference are distinct quantities.
-    if source not in factors or target not in factors or ((source == 'percent') != (target == 'percent')):
+    if source not in units or target not in units or ((source == 'percent') != (target == 'percent')):
         _error('unit', f'incompatible conversion {source} to {target}')
-    return _number(value, 'value') * factors[source] / factors[target]
+    number = _number(value, 'value')
+    sign, digits, exponent = number.as_tuple()
+    shift = (2 if target == 'basis_point' else 0) - (2 if source == 'basis_point' else 0)
+    return Decimal((sign, digits, exponent + shift))
+
+
+def _before_end(value, end):
+    return end == 'ongoing' or value < end
+
+
+def _overlap(left, right):
+    return _before_end(left['start'], right['end']) and _before_end(right['start'], left['end'])
 
 
 def _strings(value, path):
@@ -186,17 +198,20 @@ def load_registry(path, allowed_source_ids, allowed_decision_ids):
             if row['id'] in row_ids:
                 _error(rloc + '/id', 'duplicate row ID')
             row_ids[row['id']] = (row, rloc, key)
-            start, end = _date(row['start'], rloc + '/start'), _date(row['end'], rloc + '/end')
-            if start >= end:
+            start = _date(row['start'], rloc + '/start')
+            end = None if row['end'] == 'ongoing' else _date(row['end'], rloc + '/end')
+            if end is not None and start >= end:
                 _error(rloc, 'end must be after start')
-            windows.append((start, end, rloc))
+            windows.append((start, row, rloc))
+            if 'reference' in row and row['reference'] not in allowed:
+                _error(rloc + '/reference', f'unknown reference {row["reference"]}')
             if row['status'] == 'known':
                 _value(item, row['value'], rloc + '/value')
                 if key in ('control.mi2', 'control.dual_control') and row['value'] != 'true':
                     _error(rloc + '/value', 'required control cannot be disabled')
-        windows.sort()
+        windows.sort(key=lambda window: window[0])
         for previous, current in zip(windows, windows[1:]):
-            if current[0] < previous[1]:
+            if _overlap(previous[1], current[1]):
                 _error(current[2], 'overlapping windows')
     for row, loc, key in row_ids.values():
         seen = {row['id']}
@@ -207,14 +222,18 @@ def load_registry(path, allowed_source_ids, allowed_decision_ids):
             if prior not in row_ids or row_ids[prior][2] != key:
                 _error(loc + '/predecessor', 'unknown predecessor for setting')
             seen.add(prior)
-            prior = row_ids[prior][0]['predecessor']
+            predecessor = row_ids[prior][0]
+            if predecessor['end'] == 'ongoing' or predecessor['end'] > row['start']:
+                _error(loc + '/predecessor', 'predecessor must end no later than the successor starts')
+            row = predecessor
+            prior = predecessor['predecessor']
     for key, item in settings.items():
         if 'floor' not in item:
             continue
         loc = f'/settings/{key}/floor'
         floor = settings.get(item['floor'])
-        if item['kind'] not in ('policy', 'adoption') or floor is None or floor['kind'] not in ('law', 'interpretation', 'guidance'):
-            _error(loc, 'policy floor must reference an authority setting')
+        if item['kind'] not in ('policy', 'adoption') or floor is None or floor['kind'] not in ('law', 'interpretation'):
+            _error(loc, 'policy floor must reference law or official interpretation')
         if any(item[x] != floor[x] for x in ('type', 'unit', 'scope', 'selector')):
             _error(loc, 'floor type, unit, scope and selector must match')
         if item['restriction'] == 'required' and item['type'] != 'boolean':
@@ -223,7 +242,7 @@ def load_registry(path, allowed_source_ids, allowed_decision_ids):
             _error(loc, 'numeric restriction needs numeric values')
         for row in item['rows']:
             for legal in floor['rows']:
-                if row['start'] < legal['end'] and legal['start'] < row['end'] and row['status'] == legal['status'] == 'known':
+                if _overlap(row, legal) and row['status'] == legal['status'] == 'known':
                     a, b = row['value'], legal['value']
                     if item['restriction'] == 'required':
                         bad = b == 'true' and a != 'true'
@@ -237,19 +256,29 @@ def load_registry(path, allowed_source_ids, allowed_decision_ids):
 
 class Registry:
     def __init__(self, data, settings):
-        self.data, self.settings = data, settings
+        self._data, self._settings = deepcopy(data), deepcopy(settings)
+
+    @property
+    def data(self):
+        """Return an independent projection, never the validated state."""
+        return deepcopy(self._data)
+
+    @property
+    def settings(self):
+        return deepcopy(self._settings)
 
     def lookup(self, key, selector, as_of, scope):
         """Return selected row or review required; never use file order."""
-        item = self.settings.get(key)
+        item = self._settings.get(key)
         if item is None or item['selector'] != selector or item['scope'] != scope:
             return {'status': 'review_required', 'reason': 'missing setting, selector or scope'}
         _date(as_of, 'as_of')
-        rows = [r for r in item['rows'] if r['start'] <= as_of < r['end']]
+        rows = [r for r in item['rows'] if r['start'] <= as_of and _before_end(as_of, r['end'])]
         if not rows or rows[0]['status'] == 'unknown' or item['kind'] == 'unresolved':
             return {'status': 'review_required', 'reason': 'missing or unresolved value'}
         if 'floor' in item:
             floor = self.lookup(item['floor'], selector, as_of, scope)
             if floor['status'] != 'known':
                 return {'status': 'review_required', 'reason': 'legal floor unresolved'}
-        return {'status': 'known', 'value': rows[0]['value'], 'row': rows[0]['id'], 'kind': item['kind']}
+        return {'status': 'known', 'value': deepcopy(rows[0]['value']), 'row': rows[0]['id'],
+                'kind': item['kind'], 'reference': rows[0].get('reference', item['reference'])}

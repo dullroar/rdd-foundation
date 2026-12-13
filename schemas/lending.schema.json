@@ -15,7 +15,8 @@
       "required": ["id", "start", "end", "status", "rationale", "review", "predecessor"],
       "properties": {
         "id": {"$ref": "#/$defs/text"},
-        "start": {"$ref": "#/$defs/date"}, "end": {"$ref": "#/$defs/date"},
+        "start": {"$ref": "#/$defs/date"}, "end": {"oneOf": [{"$ref": "#/$defs/date"}, {"const": "ongoing"}]},
+        "reference": {"$ref": "#/$defs/text"},
         "status": {"enum": ["known", "unknown"]}, "value": {},
         "rationale": {"$ref": "#/$defs/text"}, "review": {"$ref": "#/$defs/text"},
         "predecessor": {"type": "string"}
@@ -31,8 +32,8 @@
         "key": {"$ref": "#/$defs/text"},
         "kind": {"enum": ["law", "interpretation", "guidance", "adoption", "policy", "synthetic", "unresolved"]},
         "type": {"enum": ["decimal", "integer", "boolean", "text", "choice", "calendar", "table", "object"]},
-        "unit": {"enum": ["none", "USD", "percent", "percentage_point", "basis_point", "day", "business_day", "year"]},
-        "selector": {"enum": ["recorded_date", "effective_date", "event_date", "review_date"]},
+        "unit": {"enum": ["none", "USD", "percent", "percentage_point", "basis_point", "ratio", "count", "day", "business_day", "month", "year"]},
+        "selector": {"enum": ["recorded_date", "effective_date", "event_date", "review_date", "application_date", "receipt_date", "decision_date", "rate_set_date", "consummation_date", "origination_date", "settlement_date", "booking_date"]},
         "scope": {"$ref": "#/$defs/text"}, "reference": {"$ref": "#/$defs/text"},
         "consumers": {"$ref": "#/$defs/refs"}, "tests": {"$ref": "#/$defs/refs"},
         "operator": {"enum": ["lt", "le", "eq", "ge", "gt"]},
