@@ -12,7 +12,7 @@ import zipfile
 
 import yaml
 
-from foundation.reconcile import embedded_rule_candidate, reconcile
+from foundation.reconcile import OUTSIDE_LIVE_SITES, embedded_rule_candidate, reconcile
 from foundation.settings import convert_rate, load_registry, RegistryError
 
 
@@ -104,6 +104,14 @@ class RegulatoryTests(unittest.TestCase):
                            self.registry.settings, self.sources)
         self.assertGreaterEqual(result['reviewed_count'], 2)
         self.assertEqual(result['candidate_count'], result['reviewed_count'] + len(result['unreviewed']))
+        partitions = [site for group in result['selected'].values() for site in group]
+        partitions.extend(site for cohort in result['review_cohorts'] for site in cohort['sites'])
+        self.assertEqual(len(partitions), result['candidate_count'])
+        self.assertEqual(len(set(partitions)), result['candidate_count'])
+        self.assertTrue(all(c['name'] and c['owner'] and c['reader'] and c['path'] and c['reason']
+                            for c in result['review_cohorts']))
+        self.assertEqual(len({c['name'] for c in result['review_cohorts']}), len(result['review_cohorts']))
+        self.assertTrue(any(c['path'] == 'src/los/services/atr.py' for c in result['review_cohorts']))
         with tempfile.TemporaryDirectory() as directory:
             bad = Path(directory) / 'bad.csv'
             bad.write_text('site_id,disposition,key,reader,reason\nmissing,mapped,x,r,reason\n')
@@ -186,6 +194,8 @@ class RegulatoryTests(unittest.TestCase):
         embedded = {x['site_id'] for x in census if embedded_rule_candidate(x)}
         self.assertEqual(len(embedded), 26847)
         self.assertTrue(embedded <= by_site.keys())
+        self.assertEqual(len(OUTSIDE_LIVE_SITES), 26)
+        self.assertTrue(OUTSIDE_LIVE_SITES <= by_site.keys())
         self.assertEqual(sum('AST role:' in by_site[site]['reason'] for site in embedded), 9374)
         null_check = by_site['953dcf45881343917f9bd14a84f4196b6bb322a887d1ba170eefef7a754c6221']
         self.assertEqual(null_check['disposition'], 'unresolved')
@@ -469,6 +479,9 @@ class RegulatoryTests(unittest.TestCase):
         self.assertEqual(row['reference'], 'hvcre-ltv-correction-2026')
         self.assertEqual({x['category']: x['percent'] for x in row['value']}['raw_land'], '65')
         self.assertEqual({x['category']: x['percent'] for x in row['value']}['land_development'], '75')
+        enhancement = self.registry.lookup('hvcre.appendix_a.credit_enhancement', 'origination_date', '2026-12-10', 'hvcre_owner_occupied_home_equity')['value']
+        self.assertEqual((enhancement['base_ltv_percent'], enhancement['government_guarantee_ltv_percent']), ('85', '97'))
+        self.assertIn('above 85 percent', enhancement['private_mortgage_insurance'])
 
     def test_other_regulatory_boundaries_and_denominators(self):
         def get(key, date, scope):
@@ -497,6 +510,50 @@ class RegulatoryTests(unittest.TestCase):
         self.assertTrue(Decimal('50.01') > services)
         direct = get('elig.processing_marketing.direct_extension', '2026-12-07', 'fca_processing_marketing_extension')
         self.assertEqual((direct['entity_throughput_percent'], direct['borrower_output_percent'], direct['operator']), ('20', '50', 'ge'))
+        population = int(get('hmda.tract.county_population', '2026-10-07', 'hmda_property_census_tract'))
+        self.assertFalse(30000 > population)
+        self.assertTrue(30001 > population)
+        changed = Decimal(get('trid.revision.aggregate_changed_circumstance', '2026-10-07', 'trid_aggregate_changed_circumstance'))
+        self.assertFalse(Decimal('10') > changed)
+        self.assertTrue(Decimal('10.01') > changed)
+        construction = get('trid.revision.construction_delay', '2026-10-07', 'trid_new_construction_revision')
+        self.assertEqual((construction['expected_settlement_after_original_days'], construction['revision_before_consummation_days']), ('60', '60'))
+        order = int(get('mla.active_duty.order_period', '2026-12-07', 'mla_active_duty_order'))
+        self.assertFalse(30 > order)
+        self.assertTrue(31 > order)
+        reasons = int(get('ecoa.business_notice.reasons_request_days', '2026-10-07', 'ecoa_large_business_reason_request'))
+        self.assertTrue(60 <= reasons)
+        self.assertFalse(61 <= reasons)
+        receipt = self.registry.lookup('trid.presumed_receipt.after_mailing', 'event_date', '2026-12-10', 'trid_presumed_receipt')
+        self.assertEqual(receipt['value'], '3')
+
+    def test_source_backed_pack_methods_remain_distinct(self):
+        def get(key, scope, date='2026-12-07'):
+            return self.registry.lookup(key, 'event_date', date, scope)['value']
+        proxy = get('fcra.proxy.recalculation_timing', 'fcra_credit_score_proxy')
+        self.assertEqual((proxy['recalculation_years'], proxy['external_cutoff_first_use_years']), ('2', '1'))
+        self.assertIn('insufficient', proxy['extension'])
+        tiers = get('fcra.tiered_pricing.thresholds', 'fcra_tiered_pricing')
+        self.assertEqual((tiers['one_top_tier_maximum_tiers'], tiers['minimum_top_tiers_for_five_or_more']), ('4', '2'))
+        self.assertEqual((tiers['top_group_min_percent'], tiers['top_group_max_percent']), ('30', '40'))
+        factors = get('fcra.credit_score.maximum_key_factors', 'fcra_risk_notice_score_factors')
+        self.assertEqual((factors['ordinary_maximum'], factors['maximum_with_enquiries']), ('4', '5'))
+        options = get('ecoa.notice.conditional_options', 'ecoa_notice_options', '2026-10-07')
+        self.assertEqual((options['small_volume_max_applications'], options['no_inquiry_days']), ('150', '30'))
+        self.assertIn('inquiry contemplated', options['condition'])
+        coverage = get('respa.temporary_and_vacant.coverage', 'respa_temporary_vacant')
+        self.assertEqual((coverage['construction_operator'], coverage['vacant_land_operator']), ('ge', 'le'))
+        fractions = get('respa.escrow.calculation_fractions', 'respa_escrow_calculation')
+        self.assertEqual((fractions['maximum_cushion_denominator'], fractions['monthly_annual_payment_denominator']), ('6', '12'))
+        installments = get('mla.consumer_credit.installments', 'mla_consumer_credit')
+        self.assertEqual((installments['installments'], installments['installments_operator'], installments['alternative']), ('4', 'gt', 'finance_charge'))
+        self.assertEqual(get('brr.independent_evaluators.minimum_count', 'fca_credit_review_evaluation'), '3')
+        self.assertEqual(get('cev.fca.income_capacity_threshold', 'fca_income_capacity_evaluation'), '250000')
+        flood = self.registry.lookup('fzd.force_placement.notice_period', 'event_date', '2026-10-07', 'fca_flood_force_placement')
+        self.assertEqual(flood['value'], '45')
+        hmda = self.registry.lookup('hmda.partial_exemption.origination_threshold', 'event_date', '2026-10-07', 'hmda_partial_exemption')
+        self.assertTrue(499 < int(hmda['value']))
+        self.assertFalse(500 < int(hmda['value']))
 
     def test_resale_days_and_increase_are_separate_boundaries(self):
         rows = self.registry.lookup('hpml.resale_appraisal_conditions', 'event_date', '2026-10-07', 'hpml_resale_appraisal')['value']

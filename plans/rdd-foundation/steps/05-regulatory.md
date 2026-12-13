@@ -42,11 +42,14 @@ dates and calendar choices. APOR observations remain unsupported.
 The selected review boundary is documented in `foundation/reconcile.py` and
 checked against the frozen census. It includes 63 LOS regulatory seed values,
 533 Compliance seed leaves, 55 annual cells, 102 holiday cells, 649 deadline
-cells and 26,847 literals, comparisons and fallbacks in the LOS AR/deadline
-and Compliance domain rule files. Of 28,249 sites, 437 map to settings, 146
-are for policy review, 905 are metadata and 26,761 remain unresolved. The
-full census has 146,528 sites. Other source paths and code outside that defined
-boundary remain unreviewed; the gate does not prove they are nonregulatory.
+cells, 26,847 literals, comparisons and fallbacks in LOS AR/deadline and
+Compliance domain rule files, and 26 individually traced outside sites. Of
+28,275 sites, 511 map to settings, 144 are for policy review, 905 are metadata
+and 26,715 remain unresolved. The full census has 146,528 sites. The other
+118,253 are partitioned into 4,958 named, owned review cohorts with a path,
+site IDs and a next review action. Cohort membership does not assert that a
+site is nonregulatory. Other source paths and code outside the selected boundary
+remain unreviewed; the gate does not prove they are nonregulatory.
 Most selected code sites have only AST context and still need individual duty,
 reader, source and unit review. Do not treat this triage as a legal finding.
 The gate detects a missing selected site, stale value digest and a source not
@@ -66,7 +69,7 @@ dated evidence. The captured HMDA item and Appendix B tables are native
 engineering reference data, not proof of complete filing-guide parity. Complete
 the remaining reader, source and condition checks before calling the step done.
 
-The exact gate passed 22 tests on the isolated preparation branch, including
+The exact gate passed 23 tests on the isolated preparation branch, including
 2026 area/unit selection and a policy-extension hook. The 2027-02-01 HPML
 spread lookup requires review because its dated rule row and APOR observation
 are unsupported. Most code sites still have structural roles rather than a
@@ -75,3 +78,22 @@ show the full statutory debt-service dependency. A passing gate does not
 establish that every actual regulatory site is reconciled. Continue the native
 reader, source, event and unit review; then rerun the exact gate in the driver
 worktree with both pins.
+
+The unresolved set still includes 39 leaves from the 26 Compliance value
+packs. These include pack coverage windows, 2025 FHFA baseline provenance,
+HMDA FIG field limits and business-purpose mappings, and LLIM transition
+details. The HVCRE native evaluator applies an absolute owner-occupied LTV cap
+without the Table A footnote 2 enhancement. The LOS ATR evidence service uses a
+false default for a missing securing-dwelling marker; the MLA draft anchors a
+30-day check to recorded receipt without proving initiation. Keep these as
+scoped review issues; do not alter consumer decisions in this step.
+
+Minimum plan amendment if this work is handed off: add one sequential step
+after 05 and before 06, with the same four data, reconciliation and test paths
+as touches. Require it to resolve or individually disposition the remaining
+39 pack leaves, then trace source-bearing duties in each named code and
+reference cohort to a setting, a documented non-setting safeguard, a policy
+owner or a specific unresolved fact/source. Its gate must retain the full
+partition and existing source/digest tests and fail on any missing identified
+site or unexplained regulatory value. Make 06 depend on that step. Do not
+treat generic AST role labels or a passing partial test as legal review.
