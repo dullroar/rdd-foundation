@@ -15,6 +15,8 @@ Read the list. Open only the files whose "Read me when" line matches your task.
 
 <!-- BEGIN GENERATED INDEX -->
 
+* [foundation-release.md](./foundation-release.md)
+  Read me when: you trace a source, dated setting, review hold or Foundation release promotion.
 * [test-ci-efficiency.md](./test-ci-efficiency.md)
   Read me when: you change test setup, CI coverage or merge evidence.
 
