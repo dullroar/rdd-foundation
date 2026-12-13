@@ -1,6 +1,6 @@
 ---
 id: 03a-fca-pdfs
-status: pending
+status: done
 depends_on: [03-pin]
 touches:
   - authorities/**
@@ -9,9 +9,9 @@ lane: none
 gate: python3 scripts/rdd_sources.py --check && python3 -c 'import json; from pathlib import Path; records = dict((item["request_id"], item) for item in json.loads(Path("authorities/index.json").read_bytes())["requests"]); assert records["hvcre-memo"]["status"] == records["ybs-bl-040"]["status"] == "acquired"; assert records["hvcre-memo"]["sha256"] == "ca038b2165257323e5f60dcc8013ecae42a6897076478d4a970d3c61b0b8c5be"; assert records["ybs-bl-040"]["sha256"] == "9a68c1731d85c208bc9e2bec1f438e3e3336478285f442ec213f61d403a02ced"'
 requirements: [R1]
 agent: operator
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: operator
+claimed_at: "2026-12-13T19:01:00Z"
+evidence: gate passed 2026-12-13 (operator step, driver-verified)
 ---
 
 # Add two FCA public source captures
