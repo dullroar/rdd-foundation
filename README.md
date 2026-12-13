@@ -1,12 +1,10 @@
-# repo-template
+# rdd-foundation
 
-The template for new repositories. It gives every repository the same layout for humans and for coding agents.
+The Farm Credit regulation-driven development suite uses a shared foundation so that origination and file review can evaluate the same rules against the same dated sources and lender decisions.
 
-## Use it
+## Plan
 
-1. On GitHub, select **Use this template**. Or run `gh repo create <name> --template dullroar/repo-template`.
-2. Follow the "Template-only rules" section of [AGENTS.md](./AGENTS.md).
-3. Delete the example files and the template-only section.
+The [foundation plan](./plans/rdd-foundation/plan.md) defines the shared release for [compliance_poc](https://github.com/dullroar/compliance_poc) and [reg-driven-los-poc](https://github.com/dullroar/reg-driven-los-poc). Implementation is pending.
 
 ## Layout
 
