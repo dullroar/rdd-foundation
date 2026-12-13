@@ -6,10 +6,12 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import yaml
 
 from foundation import sources
+from scripts import rdd_sources
 
 
 class SourcesTest(unittest.TestCase):
@@ -125,6 +127,73 @@ class SourcesTest(unittest.TestCase):
         self.write_stage()
         with self.assertRaisesRegex(ValueError, "symlink"):
             self.build()
+
+    def test_failed_install_rolls_back_only_its_ledger(self):
+        staged = self.root / "staged"
+        staged.mkdir()
+        (staged / "index.json").write_text("original")
+        archive, ledger = self.root / "installed", self.root / "acquisition.csv"
+        with patch.object(rdd_sources, "rename_noreplace", side_effect=OSError("injected")):
+            with self.assertRaisesRegex(OSError, "injected"):
+                rdd_sources.install_archive(staged, archive, ledger, b"ledger")
+        self.assertFalse(ledger.exists())
+        self.assertFalse(archive.exists())
+        self.assertEqual((staged / "index.json").read_text(), "original")
+        ledger.write_text("prior")
+        with self.assertRaises(FileExistsError):
+            rdd_sources.install_archive(staged, archive, ledger, b"replacement")
+        self.assertEqual(ledger.read_text(), "prior")
+        self.assertFalse(archive.exists())
+        ledger.unlink()
+        archive.mkdir()
+        (archive / "prior").write_text("untouched")
+        with self.assertRaises(FileExistsError):
+            rdd_sources.install_archive(staged, archive, ledger, b"replacement")
+        self.assertEqual((archive / "prior").read_text(), "untouched")
+        self.assertFalse(ledger.exists())
+        (archive / "prior").unlink()
+        archive.rmdir()
+        rdd_sources.install_archive(staged, archive, ledger, b"new ledger")
+        self.assertEqual((archive / "index.json").read_text(), "original")
+        self.assertEqual(ledger.read_bytes(), b"new ledger")
+        self.assertFalse(staged.exists())
+
+    def test_inventory_reconciles_original_manifests_and_sources(self):
+        index, objects = self.build()
+        self.write_archive(index, objects)
+        rows = [{"repository": "compliance", "path": r["path"], "sha256": r["sha256"]}
+                for r in index["records"]]
+        rows.extend({"repository": "compliance", "path": r["path"], "sha256": r["sha256"]}
+                    for r in index["auxiliary"] if r["path"].endswith("/pack/manifest.yaml"))
+        census = self.root / "baseline.json"
+        census.write_text(json.dumps({"files": rows}))
+        sources.check_baseline_inventory(index, census)
+        rows[-1]["sha256"] = "0" * 64
+        census.write_text(json.dumps({"files": rows}))
+        with self.assertRaisesRegex(ValueError, "manifests differ"):
+            sources.check_baseline_inventory(index, census)
+
+    def test_check_without_active_plan(self):
+        index, objects = self.build()
+        self.write_archive(index, objects)
+        (self.archive / "index.json").write_text(json.dumps(index))
+        inventory = self.root / "inventory"
+        inventory.mkdir()
+        rows = [{"repository": "compliance", "path": r["path"], "sha256": r["sha256"]}
+                for r in index["records"]]
+        rows.extend({"repository": "compliance", "path": r["path"], "sha256": r["sha256"]}
+                    for r in index["auxiliary"] if r["path"].endswith("/pack/manifest.yaml"))
+        (inventory / "baseline.json").write_text(json.dumps({"files": rows}))
+        request_file = inventory / "source-requests.csv"
+        request_file.write_text("id,required,category,citation,url,scope\n"
+                                "duty,yes,authority,citation,https://example.org,scope\n"
+                                "future,no,reference,citation,https://example.org,scope\n")
+        acquisition = inventory / "acquisition.csv"
+        acquisition.write_bytes(rdd_sources.acquisition(index["requests"]))
+        with patch.object(rdd_sources, "ROOT", self.root), patch.object(rdd_sources, "ARCHIVE", self.archive), \
+             patch.object(rdd_sources, "LEDGER", request_file), patch.object(rdd_sources, "ACQUISITION", acquisition), \
+             patch("sys.argv", ["rdd_sources.py", "--check"]):
+            rdd_sources.run()
 
 
 if __name__ == "__main__":

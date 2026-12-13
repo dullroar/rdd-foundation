@@ -6,6 +6,7 @@ Run me when: I stage or verify the RDD authority archive.
 
 import argparse
 import csv
+import ctypes
 import io
 import json
 import os
@@ -48,6 +49,48 @@ def acquisition(entries):
     return out.getvalue().encode()
 
 
+def rename_noreplace(source, destination):
+    """Atomically rename a directory only when the destination is absent."""
+    if os.name == "nt":
+        os.rename(source, destination)
+        return
+    if sys.platform != "linux":
+        raise OSError("atomic no-replace directory rename is unavailable on this platform")
+    libc = ctypes.CDLL(None, use_errno=True)
+    renameat2 = getattr(libc, "renameat2", None)
+    if renameat2 is None:
+        raise OSError("atomic no-replace directory rename is unavailable")
+    renameat2.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint]
+    renameat2.restype = ctypes.c_int
+    if renameat2(-100, os.fsencode(source), -100, os.fsencode(destination), 1):
+        code = ctypes.get_errno()
+        raise OSError(code, os.strerror(code), str(destination))
+
+
+def install_archive(staged, archive, ledger_path, data):
+    """Install two staged outputs without replacing or deleting prior files."""
+    fd, name = tempfile.mkstemp(dir=ledger_path.parent, prefix=".acquisition-")
+    temporary = Path(name)
+    installed_ledger = False
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            stream.write(data)
+        # A hard link is an atomic, no-replace installation of the complete CSV.
+        os.link(temporary, ledger_path)
+        installed_ledger = True
+        rename_noreplace(staged, archive)
+    except OSError:
+        if installed_ledger:
+            try:
+                if os.path.samestat(temporary.stat(), ledger_path.lstat()):
+                    ledger_path.unlink()
+            except FileNotFoundError:
+                pass
+        raise
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
 def run():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -60,7 +103,7 @@ def run():
         print(f"Validated {len(ledger)} source requests.")
         return
     if args.do_import:
-        if ARCHIVE.exists() or ACQUISITION.exists():
+        if os.path.lexists(ARCHIVE) or os.path.lexists(ACQUISITION):
             raise ValueError("archive or acquisition ledger exists; silent replacement is forbidden")
         roots = [baseline(k, v) for k, v in PINS.items()]
         stage = os.environ.get("RDD_SOURCE_STAGE", "")
@@ -68,6 +111,7 @@ def run():
             raise ValueError("RDD_SOURCE_STAGE must name an absolute directory")
         index, objects = sources.build(*roots, stage, ledger)
         sources.check_seed(index, ROOT / "plans/rdd-foundation/reference/baseline.csv")
+        sources.check_baseline_inventory(index, ROOT / "inventory/baseline.json")
         with tempfile.TemporaryDirectory(dir=ROOT, prefix=".sources-") as temp:
             temp = Path(temp)
             (temp / "objects").mkdir()
@@ -76,18 +120,12 @@ def run():
             (temp / "index.json").write_text(json.dumps(index, sort_keys=True, indent=2, default=str) + "\n", encoding="utf-8")
             # Validate integrity even when required acquisitions remain open.
             sources.verify(index, temp, ledger, require_complete=False)
-            data = acquisition(index["requests"])
-            temp.rename(ARCHIVE)
-            try:
-                ACQUISITION.write_bytes(data)
-            except OSError:
-                # Never silently reuse a partially installed archive.
-                raise ValueError("archive installed but acquisition ledger write failed; inspect before retry")
+            install_archive(temp, ARCHIVE, ACQUISITION, acquisition(index["requests"]))
         print(f"Imported {len(index['records'])} historical mappings and {len(index['requests'])} requests.")
         return
     index = sources.load_json(sources.safe_file(ARCHIVE, "index.json").read_text(encoding="utf-8"))
     sources.verify(index, ARCHIVE, ledger)
-    sources.check_seed(index, ROOT / "plans/rdd-foundation/reference/baseline.csv")
+    sources.check_baseline_inventory(index, ROOT / "inventory/baseline.json")
     if ACQUISITION.read_bytes() != acquisition(index["requests"]):
         raise ValueError("acquisition ledger differs from archive index")
     print("Archive and source requests verified offline.")

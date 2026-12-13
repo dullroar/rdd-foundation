@@ -253,3 +253,20 @@ def check_seed(index, path):
                      for r in index["records"])
     if len(expected) != 178 or actual != expected:
         raise ValueError("historical mappings differ from frozen seed")
+
+
+def check_baseline_inventory(index, path):
+    """Reconcile archive mappings and manifests with the generated frozen census."""
+    census = load_json(Path(path).read_text(encoding="utf-8"))
+    files = [r for r in census["files"] if r["repository"] == "compliance"]
+    expected = {r["path"]: r["sha256"] for r in files}
+    if len(expected) != len(files):
+        raise ValueError("duplicate compliance path in baseline inventory")
+    manifests = {a["path"]: a["sha256"] for a in index["auxiliary"]
+                 if a["path"].endswith("/pack/manifest.yaml")}
+    expected_manifests = {p: sha for p, sha in expected.items()
+                          if p.startswith("compliance_mcp/") and p.endswith("/pack/manifest.yaml")}
+    if len(expected_manifests) != 19 or manifests != expected_manifests:
+        raise ValueError("archived manifests differ from baseline inventory")
+    if any(expected.get(r["path"]) != r["sha256"] for r in index["records"]):
+        raise ValueError("archived sources differ from baseline inventory")
