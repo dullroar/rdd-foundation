@@ -43,6 +43,8 @@ Read the list. Run only the scripts whose "Run me when" line matches your task.
   Run me when: I want /prit in every repository on this machine, and after I change the skill.
 * [prit-lib.sh](./prit-lib.sh)
   Run me when: never directly. The prit-*.sh scripts source it.
+* [rdd_census.py](./rdd_census.py)
+  Run me when: I need to generate or check the RDD foundation census.
 * [secret_guard.py](./secret_guard.py)
   Run me when: before a commit or a push (the hooks do it), in CI, before a merge, or to audit a repository for secrets.
 

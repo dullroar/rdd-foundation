@@ -1,6 +1,6 @@
 ---
 id: 01-census
-status: pending
+status: done
 depends_on: []
 touches:
   - foundation/__init__.py
@@ -14,9 +14,9 @@ touches:
 lane: none
 gate: PYTHONPATH=tests python3 -m unittest -v test_census && python3 scripts/rdd_census.py --check
 requirements: [R1]
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: codex gpt-6.1-terra
+claimed_at: "2026-12-13T18:20:27Z"
+evidence: gate passed 2026-12-13 (driver-verified)
 ---
 
 # Freeze the comparison and discover configuration
@@ -37,4 +37,37 @@ The exact Bash gate is in the header. Use isolated temporary files and synthetic
 
 ## Resume notes
 
-None yet.
+The census core now scans the tracked product roots and tests at both pins. It
+checks the frozen seed, source hashes and all native open or deferred issue
+locators. It hashes the full LOS decision rows. It records the reviewed readers
+for D01–D25 and both request traces, and checks each reader symbol in the source.
+The scan covers Python AST, CSV, YAML, JSON, templates, schemas, SQL and prompts.
+It records source values as digests. It records tests and immutable source files
+by file digest, and records CSV column choices for source tables. Site categories
+are review queues, not final dispositions. Unresolved units need review. Files
+outside the selected product roots are not scanned.
+
+The native pins have 113 parameter rows, 106 parameter names, 35 decision IDs,
+19 manifests and 178 source entries. The issue locators match the 386 seed rows.
+The scan found 146,528 sites in 1,928 tracked files. The two later local consumer
+heads each add one plan installation commit. The Git differences contain only
+plan files. The two frozen baselines remain the inputs to the census.
+
+`inventory/baseline.json` and `inventory/candidates.csv` extend the census.
+The original planning CSV stays as the frozen reconciliation seed. The command
+rejects a dirty baseline before it writes or checks these files. On 2026-12-13
+the exact gate ran 13 tests with no skips and rebuilt both files byte for byte
+with the staged pins. The independent driver gate supplies the final result.
+
+The LOS seed loader makes settings optional. Its `set_clock` option controls
+whether `demo_now` is loaded. The census includes settings cells and user role
+assignments. It hashes other user, institution, office, party and transaction
+seed files as facts. It scans LOS specification and Compliance regime prose.
+It marks schema structure, authority files and sample facts separately. The
+identified settings include the clock, notice targets, calendar and auditor
+policy. Their records name native source locators and hash the source lines.
+
+Boolean, null and selected categorical values have unit `not_applicable`.
+Other values retain an inferred unit or `unresolved`. Separate literal sites
+preserve scope flags, defaults and policy choices that happen to have the same
+value.
