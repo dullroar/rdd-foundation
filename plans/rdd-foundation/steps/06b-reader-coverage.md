@@ -1,6 +1,6 @@
 ---
 id: 06b-reader-coverage
-status: pending
+status: done
 depends_on: [06a-lender]
 touches:
   - config/lending.yaml
@@ -12,9 +12,9 @@ touches:
 lane: none
 gate: PYTHONPATH=tests python3 -m unittest -v test_reader_coverage && PYTHONPATH=tests python3 -m unittest -v test_policy && PYTHONPATH=tests python3 -m unittest -v test_regulatory && PYTHONPATH=tests python3 -m unittest -v test_lender
 requirements: [R1, R2]
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: codex gpt-6.1-terra
+claimed_at: "2026-12-13T21:27:59Z"
+evidence: gate passed 2026-12-13 (driver-verified)
 ---
 
 # Verify live setting readers against the census
@@ -45,3 +45,21 @@ unbound reader, or an unsupported exclusion fails reconciliation. Check a
 real dynamic reader and a dated reader with an independent expected result.
 Retain the existing policy, regulatory and lender gates. Keep scope or
 authority issues explicit before the release build.
+
+## Resume notes
+
+The lead verified worker commit `f57ae1a` with both frozen consumer pins.
+The unchanged gate passed all 55 tests. Context and whitespace checks
+also passed.
+
+The reader guard checks 205 records. The pinned recheck recomputes 113
+LOS parameter values, 45 Compliance manifest aliases and 8,711 fields
+in the target files. The native LOS replay checks a dynamic deadline and
+its date selection. The native Compliance replay changes a synthetic
+creditor-open weekday and verifies the independent precise-day clocks.
+
+The remaining 114,188 census sites stay in 4,954 review cohorts. Some
+loaded fields still need individual call-path evidence. Keep the original
+flood loan amount and term, actor-scoped delegation, disputed source
+windows and missing APOR observations as explicit review items. The
+release verifier must retain these holds.
