@@ -2,13 +2,19 @@
 
 import csv
 from hashlib import sha256
+import os
 from pathlib import Path
+import shutil
+import sys
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 import yaml
 
 from foundation.census import baseline_counts, recount_issues, reconcile_seed
+from scripts import rdd_census
 
 
 def write_csv(path, fields, rows):
@@ -17,6 +23,47 @@ def write_csv(path, fields, rows):
         writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
         writer.writerows(rows)
+
+
+class CensusCommandTest(unittest.TestCase):
+    def test_renderers_are_stable_and_escape_values(self):
+        self.assertEqual(rdd_census.render_baseline({"z": 1, "a": "x"}),
+                         b'{\n  "a": "x",\n  "z": 1\n}\n')
+        self.assertEqual(rdd_census.render_candidates([{"a": "x,y", "b": "z"}], ("b", "a")),
+                         b'b,a\nz,"x,y"\n')
+
+    def test_compare_detects_missing_and_changed_files_without_writing(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "baseline.json").write_bytes(b"old")
+            expected = {"baseline.json": b"new", "candidates.csv": b"rows"}
+            self.assertEqual(rdd_census.compare_outputs(expected, root),
+                             ["baseline.json", "candidates.csv"])
+            self.assertEqual((root / "baseline.json").read_bytes(), b"old")
+            self.assertFalse((root / "candidates.csv").exists())
+
+    def test_missing_baseline_environment_is_an_error(self):
+        with patch.dict(os.environ, {}, clear=True), self.assertRaises(SystemExit) as result:
+            rdd_census.main(["--check"])
+        self.assertNotEqual(result.exception.code, 0)
+
+    def test_check_reads_exact_outputs_and_does_not_write(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            inventory = root / "inventory"
+            inventory.mkdir()
+            baseline = inventory / "baseline.json"
+            baseline.write_bytes(b"stale\n")
+            fake = SimpleNamespace(CANDIDATE_FIELDS=("site",),
+                                   build_census=lambda *_: ({"n": 1}, [{"site": "one"}]))
+            env = {"RDD_LOS_BASE": temp, "RDD_COMPLIANCE_BASE": temp}
+            with patch.dict(os.environ, env), patch.dict(sys.modules, {"foundation.census": fake}), \
+                    patch.object(rdd_census, "INVENTORY", inventory):
+                self.assertEqual(rdd_census.main(["--check"]), 1)
+                self.assertEqual(baseline.read_bytes(), b"stale\n")
+                self.assertFalse((inventory / "candidates.csv").exists())
+                self.assertEqual(rdd_census.main(["--write"]), 0)
+                self.assertEqual(rdd_census.main(["--check"]), 0)
 
 
 class ReconciliationTest(unittest.TestCase):
@@ -85,6 +132,56 @@ class ReconciliationTest(unittest.TestCase):
         issue.write_text("# Issues\n\n## Example\n\nStatus: deferred\n", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "status changed"):
             recount_issues(seed, self.los, self.compliance)
+
+
+class CensusMutationTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        values = [os.environ.get(name) for name in ("RDD_LOS_BASE", "RDD_COMPLIANCE_BASE")]
+        if not all(values):
+            raise unittest.SkipTest("staged census baseline environment is not set")
+        from foundation.census import build_census
+        cls.build = staticmethod(build_census)
+        cls.temp = TemporaryDirectory()
+        cls.addClassCleanup(cls.temp.cleanup)
+        root = Path(cls.temp.name)
+        cls.los, cls.compliance = root / "los", root / "compliance"
+        for source, target in zip(values, (cls.los, cls.compliance)):
+            shutil.copytree(source, target, ignore=shutil.ignore_patterns(".git", ".venv", "__pycache__"))
+        cls.reference = Path(__file__).resolve().parents[1] / "plans/rdd-foundation/reference"
+        cls.original = cls.build(cls.los, cls.compliance, cls.reference)
+
+    def assert_change_detected(self, path, change):
+        original = path.read_bytes()
+        try:
+            change(path)
+            try:
+                changed = self.build(self.los, self.compliance, self.reference)
+            except (ValueError, OSError, KeyError):
+                return
+            self.assertNotEqual(changed, self.original)
+        finally:
+            path.write_bytes(original)
+
+    def test_changed_decision_body(self):
+        path = self.los / "docs/institution/decisions.csv"
+        def change(target):
+            data = target.read_bytes()
+            old = b"The fictional institution Demonstration Farm Credit ACA"
+            self.assertIn(old, data)
+            target.write_bytes(data.replace(old, old + b" changed", 1))
+        self.assert_change_detected(path, change)
+
+    def test_new_constant(self):
+        path = self.los / "src/los/rules/ar05_hpml.py"
+        def change(target):
+            with target.open("a", encoding="utf-8") as stream:
+                stream.write("\nRDD_CENSUS_NEW_THRESHOLD = 7\n")
+        self.assert_change_detected(path, change)
+
+    def test_removed_table(self):
+        self.assert_change_detected(self.los / "data/reference/parameters/base.csv",
+                                    lambda path: path.unlink())
 
 
 if __name__ == "__main__":
