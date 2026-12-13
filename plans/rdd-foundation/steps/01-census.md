@@ -48,10 +48,16 @@ are review queues, not final dispositions. Unresolved units need review. Files
 outside the selected product roots are not scanned.
 
 The native pins have 113 parameter rows, 106 parameter names, 35 decision IDs,
-19 manifests and 178 source entries. Issue locators match the seed. The scan
-covers 1,928 tracked files. The command, generated inventories, mutation tests
-and exact gate still need independent integration and verification. Do not treat
-the five reconciliation tests as the full gate.
+19 manifests and 178 source entries. The issue locators match the 386 seed rows.
+The scan found 146,528 sites in 1,928 tracked files. The two later local consumer
+heads each add one plan installation commit. The Git differences contain only
+plan files. The two frozen baselines remain the inputs to the census.
+
+`inventory/baseline.json` and `inventory/candidates.csv` extend the census.
+The original planning CSV stays as the frozen reconciliation seed. The command
+rejects a dirty baseline before it writes or checks these files. On 2026-12-13
+the exact gate ran 13 tests with no skips and rebuilt both files byte for byte
+with the staged pins. The independent driver gate supplies the final result.
 
 The LOS seed loader makes settings optional. Its `set_clock` option controls
 whether `demo_now` is loaded. The census includes settings cells and user role
@@ -62,6 +68,6 @@ identified settings include the clock, notice targets, calendar and auditor
 policy. Their records name native source locators and hash the source lines.
 
 Boolean, null and selected categorical values have unit `not_applicable`.
-Other values retain an inferred unit or `unresolved`. No literal grouping was
-used: the source does not establish that a repeated string cannot be a scope,
-default or policy choice. Grouping those sites would risk hiding a new setting.
+Other values retain an inferred unit or `unresolved`. Separate literal sites
+preserve scope flags, defaults and policy choices that happen to have the same
+value.
