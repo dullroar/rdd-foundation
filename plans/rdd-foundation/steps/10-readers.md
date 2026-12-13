@@ -1,6 +1,6 @@
 ---
 id: 10-readers
-status: pending
+status: done
 depends_on: [09a-issues]
 touches:
   - README.md
@@ -16,9 +16,9 @@ touches:
 lane: none
 gate: PYTHONPATH=tests python3 -m unittest -v test_rdd_docs && python3 scripts/check_rdd_docs.py && python3 scripts/build_indexes.py --check && python3 scripts/check_context.py
 requirements: [R4]
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: codex gpt-6.1-terra
+claimed_at: "2026-12-13T22:25:57Z"
+evidence: gate passed 2026-12-13 (driver-verified)
 ---
 
 # Explain who chose each rule and keep the guide current
