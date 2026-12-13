@@ -1,6 +1,6 @@
 ---
 id: 06-policy
-status: pending
+status: done
 depends_on: [05-regulatory]
 touches:
   - config/lending.yaml
@@ -11,9 +11,9 @@ touches:
 lane: none
 gate: PYTHONPATH=tests python3 -m unittest -v test_policy && PYTHONPATH=tests python3 -m unittest -v test_regulatory
 requirements: [R2]
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: codex gpt-6.1-terra
+claimed_at: "2026-12-13T20:52:39Z"
+evidence: gate passed 2026-12-13 (driver-verified)
 ---
 
 # Migrate decisions of the fictional lender
