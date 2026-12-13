@@ -1,7 +1,7 @@
 ---
 id: 05-regulatory
-status: blocked
-depends_on: [03a-fca-pdfs, 04a-reference-data]
+status: pending
+depends_on: [03b-dated-sources, 04a-reference-data]
 touches:
   - config/lending.yaml
   - inventory/regulatory.csv

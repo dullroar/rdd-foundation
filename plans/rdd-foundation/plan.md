@@ -20,9 +20,10 @@ Read [the catalog and issue rules](reference/alignment.md), [the 25 lender decis
 | [02-sources](steps/02-sources.md) | Build the content-addressed authority archive | 01-census | worker |
 | [03-pin](steps/03-pin.md) | Stage and verify actual sources and dated reference files | 02-sources | operator |
 | [03a-fca-pdfs](steps/03a-fca-pdfs.md) | Add the recovered FCA memorandum and revised bookletter | 03-pin | operator |
+| [03b-dated-sources](steps/03b-dated-sources.md) | Add the dated limit and clock sources found during migration | 03a-fca-pdfs | operator |
 | [04-registry](steps/04-registry.md) | Type and validate the single YAML | 01-census | worker |
 | [04a-reference-data](steps/04a-reference-data.md) | Validate published reference data as its own value kind | 04-registry | worker |
-| [05-regulatory](steps/05-regulatory.md) | Migrate values that derive from authority | 03a-fca-pdfs, 04a-reference-data | worker |
+| [05-regulatory](steps/05-regulatory.md) | Migrate values that derive from authority | 03b-dated-sources, 04a-reference-data | worker |
 | [06-policy](steps/06-policy.md) | Migrate decisions of the fictional lender | 05-regulatory | worker |
 | [06a-lender](steps/06a-lender.md) | Adopt the 25 lender decisions with dated controls | 06-policy | worker |
 | [07-crosswalk](steps/07-crosswalk.md) | Map duties and build the business directory | 03a-fca-pdfs | worker |
