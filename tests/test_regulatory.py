@@ -167,7 +167,7 @@ class RegulatoryTests(unittest.TestCase):
         def read(path):
             with path.open(newline='', encoding='utf-8') as stream:
                 return list(csv.DictReader(stream))
-        seeds = read(ROOT / 'plans/rdd-foundation/reference/baseline.csv')
+        seeds = read(ROOT / 'plans/archive/rdd-foundation/reference/baseline.csv')
         compliance_paths = {x['path'] for x in seeds if x['kind'] == 'compliance-value'}
         los_seeds = [x for x in seeds if x['kind'] == 'los-value' and x['scope_or_source_type'] == 'regulatory']
         self.assertEqual((len(compliance_paths), len(los_seeds)), (26, 63))

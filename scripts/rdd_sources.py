@@ -110,7 +110,7 @@ def run():
         if not stage or not Path(stage).is_absolute():
             raise ValueError("RDD_SOURCE_STAGE must name an absolute directory")
         index, objects = sources.build(*roots, stage, ledger)
-        sources.check_seed(index, ROOT / "plans/rdd-foundation/reference/baseline.csv")
+        sources.check_seed(index, ROOT / "plans/archive/rdd-foundation/reference/baseline.csv")
         sources.check_baseline_inventory(index, ROOT / "inventory/baseline.json")
         with tempfile.TemporaryDirectory(dir=ROOT, prefix=".sources-") as temp:
             temp = Path(temp)

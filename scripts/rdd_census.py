@@ -14,7 +14,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-REFERENCE = ROOT / "plans/rdd-foundation/reference"
+REFERENCE = ROOT / "plans/archive/rdd-foundation/reference"
 INVENTORY = ROOT / "inventory"
 
 

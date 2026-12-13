@@ -32,7 +32,7 @@ def main():
     los_spec = (LOS / "docs/spec/regulation-driven-loan-origination-requirements.md").read_text().splitlines()
     index = json.loads((ROOT / "authorities/index.json").read_text())
     sources = {r["source"]["id"] for r in index["records"] if "id" in r.get("source", {})}
-    issue_path = ROOT / "plans/rdd-foundation/reference/issues.csv"
+    issue_path = ROOT / "plans/archive/rdd-foundation/reference/issues.csv"
     facets = json.loads((ROOT / "catalog/los-duty-facets.json").read_text())
     disposition_data = json.loads((ROOT / "catalog/los-source-dispositions.json").read_text())
     if disposition_data["los_revision"] != inventory["los_revision"]:

@@ -168,7 +168,7 @@ class CensusMutationTest(unittest.TestCase):
                             source, str(target)], check=True)
             subprocess.run(["git", "-C", str(target), "checkout", "--quiet", "--detach"],
                            check=True)
-        cls.reference = Path(__file__).resolve().parents[1] / "plans/rdd-foundation/reference"
+        cls.reference = Path(__file__).resolve().parents[1] / "plans/archive/rdd-foundation/reference"
         cls.original = cls.build(cls.los, cls.compliance, cls.reference)
 
     def test_changed_decision_body(self):

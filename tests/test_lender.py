@@ -16,7 +16,7 @@ from foundation.settings import load_registry, RegistryError
 import test_policy
 
 ROOT = Path(__file__).resolve().parents[1]
-ISSUES = ROOT / 'plans/rdd-foundation/reference/issues.csv'
+ISSUES = ROOT / 'plans/archive/rdd-foundation/reference/issues.csv'
 
 
 def evaluate_lender_example(registry, decision, day, facts):
