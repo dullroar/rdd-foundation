@@ -177,7 +177,7 @@ def load_registry(path, allowed_source_ids, allowed_decision_ids):
         settings[key] = item
         if key in ('control.mi2', 'control.dual_control') and item['type'] != 'boolean':
             _error(loc + '/type', 'required control must be boolean')
-        allowed = sources if item['kind'] in ('law', 'interpretation', 'guidance') else decisions
+        allowed = sources if item['kind'] in ('law', 'interpretation', 'guidance', 'reference_data') else decisions
         if item['reference'] not in allowed:
             _error(loc + '/reference', f'unknown reference {item["reference"]}')
         if item['type'] == 'choice' and not item.get('choices'):

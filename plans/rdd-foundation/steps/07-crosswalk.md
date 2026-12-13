@@ -1,7 +1,7 @@
 ---
 id: 07-crosswalk
 status: pending
-depends_on: [03-pin]
+depends_on: [03a-fca-pdfs]
 touches:
   - catalog/**
   - foundation/catalog.py

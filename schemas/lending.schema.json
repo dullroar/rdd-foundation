@@ -30,7 +30,7 @@
       "required": ["key", "kind", "type", "unit", "selector", "scope", "reference", "consumers", "tests", "rows"],
       "properties": {
         "key": {"$ref": "#/$defs/text"},
-        "kind": {"enum": ["law", "interpretation", "guidance", "adoption", "policy", "synthetic", "unresolved"]},
+        "kind": {"enum": ["law", "interpretation", "guidance", "reference_data", "adoption", "policy", "synthetic", "unresolved"]},
         "type": {"enum": ["decimal", "integer", "boolean", "text", "choice", "calendar", "table", "object"]},
         "unit": {"enum": ["none", "USD", "percent", "percentage_point", "basis_point", "ratio", "count", "day", "business_day", "month", "year"]},
         "selector": {"enum": ["recorded_date", "effective_date", "event_date", "review_date", "application_date", "receipt_date", "decision_date", "rate_set_date", "consummation_date", "origination_date", "settlement_date", "booking_date"]},
