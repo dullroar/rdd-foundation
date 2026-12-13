@@ -74,6 +74,23 @@ class PolicyTests(unittest.TestCase):
         schema = next(row for row in structural if row['disposition'] == 'json_schema_structure')
         self.assertIn('does not authorize weakening', schema['reason'])
 
+    def test_trid_legal_bindings_keep_separate_clocks(self):
+        expected = {'records.0.cd_business_days_before_consummation': 'deadline.dl_05.row_6',
+                    'records.0.refund_calendar_days_after_consummation': 'deadline.dl_07a.row_8'}
+        for field, key in expected.items():
+            row = next(r for r in self.policy if r['kind'] == 'pack_site' and r['id'] == field)
+            self.assertEqual(row['key'], key)
+            self.assertEqual(row['disposition'], 'native_binding_review')
+            self.assertIn('inclusive due day', row['reason'])
+            self.assertEqual(self.registry.lookup(key, 'event_date', '2026-10-07', 'native_deadline')['status'], 'known')
+            self.assertEqual(self.registry.lookup(key, 'event_date', '2026-10-08', 'native_deadline')['status'], 'review_required')
+        cd = next(r for r in self.policy if r['kind'] == 'pack_site' and r['id'] == 'records.0.cd_business_days_before_consummation')
+        self.assertIn('deadline.dl_06.row_7', cd['reason'])
+        self.assertIn('qualifying correction', cd['reason'])
+        cure = self.registry.settings['deadline.dl_07a.row_8']['rows'][0]['value']
+        self.assertIn('Refund excess', cure['condition'])
+        self.assertIn('correction', cure['condition'])
+
     def test_census_rejects_stale_or_unexplained_exclusion(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

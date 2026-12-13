@@ -34,4 +34,12 @@ The exact Bash gate is in the header. Use isolated temporary files and synthetic
 
 ## Resume notes
 
-None yet.
+Named native values and pack leaves have individual dispositions, including dated
+historical replay and the TRID legal links. The dated legal source snapshot does
+not establish native historical coverage or a live shared consumer projection.
+
+The census retains 114,233 sites in `review_required`; their ID, digest, owner
+and native locator are accounted for, but their substantive role is not yet
+established. Actor-scoped delegation requires a protected identity resolver.
+Future consumer projection and reviewer work must resolve those holds without
+weakening legal clocks, MI-2 or dual control. Run the step gate after changes.
