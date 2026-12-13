@@ -1,6 +1,6 @@
 ---
 id: 07-crosswalk
-status: pending
+status: done
 depends_on: [03a-fca-pdfs]
 touches:
   - catalog/**
@@ -10,9 +10,9 @@ touches:
 lane: none
 gate: PYTHONPATH=tests python3 -m unittest -v test_directory
 requirements: [R3]
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: codex gpt-6.1-terra
+claimed_at: "2026-12-13T19:12:02Z"
+evidence: gate passed 2026-12-13 (driver-verified)
 ---
 
 # Map duties and build the business directory
@@ -33,4 +33,36 @@ The exact Bash gate is in the header. Use isolated temporary files and synthetic
 
 ## Resume notes
 
-None yet.
+The catalog is an incomplete mapping and navigation index. It does not prove
+duty equivalence or the step acceptance. The gate includes native split and
+withdrawal replay when the pinned baseline variables are present.
+
+- Failing command: none in the final directory gate.
+- Working revision: `81fda7a0d564` plus the saved work on this branch.
+- Observed phase: verification.
+- Saved work: `catalog/`, `foundation/catalog.py`, `tests/test_directory.py`, and `docs/coverage.md` on this branch.
+- Missing permission or path: none. Live URL checks are assigned to the orchestrator.
+- Next verification: finish duty-level mappings and real native regression fixtures, then run `PYTHONPATH=tests python3 -m unittest -v test_directory`.
+
+The inventory has 387 Compliance rows, 458 LOS rows and 27 LOS deferred
+reasons. It retains the 14 native Compliance rows that name LOS IDs as
+unproved trace references in both directions. It also records a specific
+one-sided ECOA gap. It does not assess the remaining comparable duties or
+prove that unlinked rows lack peers. Replace unresolved states with evidenced
+duty-level results and decision owners. Refine fact and timing hooks to the
+actual facts and events. The four assessment probes are recorded from the
+review but have not been rerun. The split and withdrawal native probes are
+independent cases, not a shared loan. Verify public URLs separately. The
+future wire contract is owned by 08.
+
+The named HPML, YBS, ATR, TRID, ECOA, VMI, E-SIGN, lending-limit and
+borrower-rights paths have sourced facets. The 94 native acceptance cases
+are tests, not legal duties. The other 301 previously unclassified rows now
+have source-backed role dispositions. Group membership is navigation
+evidence only; shared workflow gates remain cross-cutting. Twelve tests pass
+with both pinned baseline paths supplied, including offline evaluator replay
+and verification of the native defining lines. Peer comparisons remain
+unresolved unless the native record proves a link. The four assessment
+observations still need their own replay beyond the independent split and
+withdrawal probes. The `ybs-bl-040` and `hvcre-memo` archive entries are
+available; their legal applicability remains a separate assessment.

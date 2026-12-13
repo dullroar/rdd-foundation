@@ -1,0 +1,155 @@
+[
+  {
+    "regime_id": "reg_z_trid",
+    "report": "No filed report. The examiner reads the loan files.",
+    "receiver": "to verify",
+    "when_due": "No report is due.",
+    "citation": "12 CFR 1026.3; 12 CFR 1026.19",
+    "built": "yes",
+    "where": "/compliance/dashboard?show=all&regime=reg_z_trid"
+  },
+  {
+    "regime_id": "hpml",
+    "report": "No filed report. The examiner reads the loan files.",
+    "receiver": "to verify",
+    "when_due": "No report is due.",
+    "citation": "12 CFR 1026.35",
+    "built": "yes",
+    "where": "/compliance/dashboard?show=all&regime=hpml"
+  },
+  {
+    "regime_id": "ecoa",
+    "report": "No filed report. The examiner reads the loan files.",
+    "receiver": "Farm Credit Administration",
+    "when_due": "No report is due.",
+    "citation": "12 CFR 1002.9; 12 CFR 1002.13; 12 CFR 1002.14",
+    "built": "yes",
+    "where": "/compliance/dashboard?show=all&regime=ecoa"
+  },
+  {
+    "regime_id": "hmda",
+    "report": "HMDA loan/application register",
+    "receiver": "to verify",
+    "when_due": "Each year by March 1 for the year before (DL-32). Record each final action within 30 calendar days after the end of its quarter (DL-31).",
+    "citation": "12 CFR 1003.4(f); 12 CFR 1003.5(a)(1)",
+    "built": "in part",
+    "where": "/reports/hmda"
+  },
+  {
+    "regime_id": "fcra",
+    "report": "No filed report. The examiner reads the loan files.",
+    "receiver": "to verify",
+    "when_due": "No report is due.",
+    "citation": "15 U.S.C. 1681m; 12 CFR 1022.72 to 1022.74",
+    "built": "yes",
+    "where": "/compliance/dashboard?show=all&regime=fcra"
+  },
+  {
+    "regime_id": "flood",
+    "report": "No filed report. The examiner reads the loan files.",
+    "receiver": "Farm Credit Administration",
+    "when_due": "No report is due.",
+    "citation": "12 CFR 614.4925 to 614.4955",
+    "built": "yes",
+    "where": "/compliance/dashboard?show=all&regime=flood"
+  },
+  {
+    "regime_id": "fca_borrower_rights",
+    "report": "No filed report. The examiner reads the loan files.",
+    "receiver": "Farm Credit Administration",
+    "when_due": "No report is due.",
+    "citation": "12 CFR part 617",
+    "built": "yes",
+    "where": "/compliance/dashboard?show=all&regime=fca_borrower_rights"
+  },
+  {
+    "regime_id": "fca_eligibility",
+    "report": "No filed report. The examiner reads the loan files.",
+    "receiver": "Farm Credit Administration",
+    "when_due": "No report is due.",
+    "citation": "12 CFR part 613",
+    "built": "yes",
+    "where": "/compliance/dashboard?show=all&regime=fca_eligibility"
+  },
+  {
+    "regime_id": "territory",
+    "report": "No filed report. The examiner reads the loan files.",
+    "receiver": "Farm Credit Administration",
+    "when_due": "No report is due.",
+    "citation": "12 CFR 614.4070",
+    "built": "yes",
+    "where": "/compliance/dashboard?show=all&regime=territory"
+  },
+  {
+    "regime_id": "collateral_evaluation",
+    "report": "No filed report. The examiner reads the loan files.",
+    "receiver": "Farm Credit Administration",
+    "when_due": "No report is due.",
+    "citation": "12 CFR 614.4260; 12 CFR 614.4265",
+    "built": "yes",
+    "where": "/compliance/dashboard?show=all&regime=collateral_evaluation"
+  },
+  {
+    "regime_id": "lending_limit",
+    "report": "No filed report. The examiner reads the loan files.",
+    "receiver": "Farm Credit Administration",
+    "when_due": "No report is due.",
+    "citation": "12 CFR 614.4350 to 614.4359",
+    "built": "yes",
+    "where": "/compliance/dashboard?show=all&regime=lending_limit"
+  },
+  {
+    "regime_id": "ybs",
+    "report": "Annual young, beginning and small farmer data; this report covers booked LOS loans only",
+    "receiver": "Funding Farm Credit Bank or Agricultural Credit Bank",
+    "when_due": "Annual; the reporting deadline follows the applicable annual instructions.",
+    "citation": "12 CFR 614.4165",
+    "built": "in part",
+    "where": "/reports/ybs"
+  },
+  {
+    "regime_id": "hvcre",
+    "report": "No filed report. The examiner reads the loan files.",
+    "receiver": "Farm Credit Administration",
+    "when_due": "No report is due.",
+    "citation": "12 CFR part 628",
+    "built": "yes",
+    "where": "/compliance/dashboard?show=all&regime=hvcre"
+  },
+  {
+    "regime_id": "respa",
+    "report": "No filed report. The examiner reads the loan files.",
+    "receiver": "to verify",
+    "when_due": "No periodic filing is modeled for these origination duties.",
+    "citation": "12 CFR part 1024",
+    "built": "in part",
+    "where": "/compliance/dashboard?show=all&regime=respa"
+  },
+  {
+    "regime_id": "mla",
+    "report": "No filed report. The examiner reads the loan files.",
+    "receiver": "to verify",
+    "when_due": "No periodic filing is modeled for these origination duties.",
+    "citation": "32 CFR part 232",
+    "built": "in part",
+    "where": "/compliance/dashboard?show=all&regime=mla"
+  },
+  {
+    "regime_id": "",
+    "report": "Report to the board: overrides and exceptions",
+    "receiver": "The board of the institution",
+    "when_due": "At the frequency that the policy of the institution sets.",
+    "citation": "12 CFR 614.4150(e)",
+    "built": "yes",
+    "where": "/reports/board"
+  },
+  {
+    "regime_id": "",
+    "report": "Retention list: records that are past their disposal date",
+    "receiver": "No receiver. The institution uses the list.",
+    "when_due": "No report is due.",
+    "citation": "12 CFR 1002.12(b); 12 CFR 1003.5(a)(1)(i); 12 CFR 1026.25",
+    "built": "yes",
+    "where": "/reports/retention"
+  }
+]

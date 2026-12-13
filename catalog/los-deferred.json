@@ -1,0 +1,114 @@
+{
+  "revision": "a6524b643334cd856f5235e09a86f9e7f846d0db",
+  "source": "docs/spec/deferred.csv",
+  "rows": [
+    {
+      "id": "106",
+      "reason": "The HMDA preapproval indicator is not built; a real system needs the field on the application and the HMDA edit."
+    },
+    {
+      "id": "107",
+      "reason": "The HMDA loan type (conventional, FHA, VA) is not built; a real system needs the field and its edit."
+    },
+    {
+      "id": "110",
+      "reason": "HOEPA status is not determined; a real system needs the HOEPA coverage test and its reporting field."
+    },
+    {
+      "id": "111",
+      "reason": "The HMDA purchaser type is not built; a real system needs the sale record and the field."
+    },
+    {
+      "id": "113",
+      "reason": "The automated underwriting system and its result are not recorded; a real system needs the field and the HMDA edit."
+    },
+    {
+      "id": "116",
+      "reason": "The HMDA initially-payable indicator is not built; a real system needs the field and its edit."
+    },
+    {
+      "id": "117",
+      "reason": "The reverse mortgage indicator is not built; a real system needs the product flag and the HMDA field."
+    },
+    {
+      "id": "118",
+      "reason": "The multifamily affordable-unit count is not built; a real system needs the field and its edit."
+    },
+    {
+      "id": "120",
+      "reason": "The HMDA exclusion tests are only partly built (AR-08 and the business-purpose flag); the full exclusion rules are not."
+    },
+    {
+      "id": "181",
+      "reason": "FATCA withholdable-payment determination is not built; a real system needs the payee classification and the payment type."
+    },
+    {
+      "id": "182",
+      "reason": "FATCA withholding and reporting classification is not built; a real system needs the withholding agent rules and the reports."
+    },
+    {
+      "id": "189",
+      "reason": "Expected funding of commitments for CECL is not built; a real system needs a funding model."
+    },
+    {
+      "id": "191",
+      "reason": "The CECL individual versus collective evaluation determination is not built; a real system needs the pooling policy."
+    },
+    {
+      "id": "192",
+      "reason": "CECL prepayment and contractual-life assumptions are not built; a real system needs the assumption set."
+    },
+    {
+      "id": "193",
+      "reason": "CECL collateral recovery and guarantee assumptions are not built; a real system needs the loss model."
+    },
+    {
+      "id": "194",
+      "reason": "The CECL initial expected credit loss calculation is not built; a real system needs the full loss model."
+    },
+    {
+      "id": "209",
+      "reason": "Borrower stock accounting treatment is not built; stock purchases are only checked at G-05. A real system needs the accounting policy and ledger entries."
+    },
+    {
+      "id": "215",
+      "reason": "Subledger-to-general-ledger reconciliation is not built; the interface batch control (IC-5) is. A real system needs the ledger feed."
+    },
+    {
+      "id": "216",
+      "reason": "The Call Report regulatory loan-purpose classification is not built; a real system needs the report code lists."
+    },
+    {
+      "id": "218",
+      "reason": "The on and off-balance-sheet exposure classification is not built; a real system needs the capital reporting rules."
+    },
+    {
+      "id": "221",
+      "reason": "Qualifying guarantees and credit risk mitigation for capital are not built; a real system needs the capital rules."
+    },
+    {
+      "id": "223",
+      "reason": "Retained exposure and recourse obligations are not built; a real system needs the sale and participation records."
+    },
+    {
+      "id": "224",
+      "reason": "Related-borrower and concentration classifications for reporting are not built; a real system needs the reporting groups."
+    },
+    {
+      "id": "225",
+      "reason": "The accounts and exposures reporting data are not built; a real system needs the full Call Report extract."
+    },
+    {
+      "id": "177",
+      "reason": "Tax ID is stored as plain text. The facts operation masks all but the last four characters in its displays. Encryption and a complete display security review are deferred by the owner on 2026-12-09. [P]"
+    },
+    {
+      "id": "162",
+      "reason": "The catalog records the private flood policy acceptance basis but the product does not determine acceptance before closing."
+    },
+    {
+      "id": "168",
+      "reason": "The catalog records an address discrepancy notice and resolution but the product does not detect or resolve discrepancies."
+    }
+  ]
+}
