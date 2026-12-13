@@ -3752,3 +3752,85 @@ settings:
       rationale: Later policy selection requires a dated institution decision.
       review: Confirm the consuming event and source before adoption.
       predecessor: reference-trid-native_creditor_open_weekdays-snapshot
+  - key: policy.native.role_wide_delegations
+    kind: policy
+    type: table
+    unit: none
+    selector: recorded_date
+    scope: native_role_wide_delegation_snapshot
+    reference: P-8
+    consumers: [los]
+    tests: [policy-native-tables]
+    rows:
+    - id: native-role-wide-delegations-snapshot
+      start: '2026-12-13'
+      end: '2026-12-14'
+      status: known
+      value:
+      - delegation_id: DEL-LO
+        role: loan_officer
+        actor_scope: role_wide
+        max_exposure: '250000.00'
+        weakest_risk_rating: '6'
+        can_approve_exceptions: 'false'
+        native_effective_from: '2026-01-01'
+        native_effective_to: ''
+      - delegation_id: DEL-UW
+        role: underwriter
+        actor_scope: role_wide
+        max_exposure: '1000000.00'
+        weakest_risk_rating: '8'
+        can_approve_exceptions: 'false'
+        native_effective_from: '2026-01-01'
+        native_effective_to: ''
+      rationale: Two fictional role-wide tiers observed at the pinned LOS revision.
+      review: Actor-scoped tiers require a protected resolver; separate controls still apply.
+      predecessor: ''
+  - key: policy.native.retention_class_anchors
+    kind: policy
+    type: table
+    unit: none
+    selector: recorded_date
+    scope: native_policy_retention_class_snapshot
+    reference: OI-14
+    consumers: [los]
+    tests: [policy-native-tables]
+    rows:
+    - id: native-retention-classes-snapshot
+      start: '2026-12-13'
+      end: '2026-12-14'
+      status: known
+      value:
+      - record_type: credit_review_file
+        period_parameter: retention_policy_years_after_payoff
+        native_runs_from: final_disposition
+        runtime_anchor: committee_decision_made
+      - record_type: appraisal_exemption
+        period_parameter: retention_policy_years_after_payoff
+        native_runs_from: payoff
+        runtime_anchor: loan_ownership_ended
+      - record_type: origination_snapshot
+        period_parameter: retention_policy_years_after_payoff
+        native_runs_from: payoff
+        runtime_anchor: loan_ownership_ended
+      rationale: Three P-marked classes observed at the pinned LOS revision.
+      review: Legal floors and holds remain independent; ownership end can include sale.
+      predecessor: ''
+  - key: policy.native.office_closures
+    kind: policy
+    type: table
+    unit: none
+    selector: recorded_date
+    scope: native_office_closure_snapshot
+    reference: P-2
+    consumers: [los]
+    tests: [policy-native-tables]
+    rows:
+    - id: native-office-closures-snapshot
+      start: '2026-12-13'
+      end: '2026-12-14'
+      status: known
+      value: []
+      rationale: The pinned office closure file contains its header and no rows.
+      review: The empty snapshot does not establish future closures or alter precise calendars.
+      predecessor: ''

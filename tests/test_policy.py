@@ -60,6 +60,20 @@ class PolicyTests(unittest.TestCase):
         self.assertGreater(counts['regulatory_record'], 0)
         self.assertGreater(counts['policy_record'], 0)
 
+    def test_structural_site_evidence_is_scoped(self):
+        structural = [row for row in self.policy if row['kind'] == 'structural_site']
+        self.assertGreater(len(structural), 3000)
+        self.assertEqual({row['disposition'] for row in structural},
+                         {'csv_header_structure', 'immutable_source_column', 'json_schema_structure'})
+        for row in structural:
+            self.assertIn('File SHA256: ', row['reason'])
+            self.assertIn('locator: ', row['reason'])
+            self.assertFalse(row['key'])
+        source = next(row for row in structural if 'YieldTableAdjustable.CSV' in row['native_path'])
+        self.assertIn('not selection of rows', source['reason'])
+        schema = next(row for row in structural if row['disposition'] == 'json_schema_structure')
+        self.assertIn('does not authorize weakening', schema['reason'])
+
     def test_census_rejects_stale_or_unexplained_exclusion(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -104,8 +118,18 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(next(row for row in roles['value'] if row['role'] == 'examiner')['read_only'], 'Y')
         self.assertEqual(self.registry.lookup('policy.native.role_catalog', 'recorded_date', '2026-12-14', 'native_role_catalog')['status'], 'review_required')
         delegation = next(row for row in self.policy if row['id'] == 'delegations')
-        self.assertEqual(delegation['disposition'], 'review_required')
+        self.assertEqual(delegation['disposition'], 'partial')
         self.assertIn('actor-scoped', delegation['reason'])
+        tiers = self.registry.lookup('policy.native.role_wide_delegations', 'recorded_date', '2026-12-13', 'native_role_wide_delegation_snapshot')['value']
+        self.assertEqual([(r['delegation_id'], r['max_exposure'], r['weakest_risk_rating']) for r in tiers],
+                         [('DEL-LO', '250000.00', '6'), ('DEL-UW', '1000000.00', '8')])
+        self.assertTrue(all(r['actor_scope'] == 'role_wide' and r['can_approve_exceptions'] == 'false' for r in tiers))
+        anchors = self.registry.lookup('policy.native.retention_class_anchors', 'recorded_date', '2026-12-13', 'native_policy_retention_class_snapshot')['value']
+        self.assertEqual({r['record_type']: r['runtime_anchor'] for r in anchors},
+                         {'credit_review_file': 'committee_decision_made', 'appraisal_exemption': 'loan_ownership_ended', 'origination_snapshot': 'loan_ownership_ended'})
+        closures = self.registry.lookup('policy.native.office_closures', 'recorded_date', '2026-12-13', 'native_office_closure_snapshot')
+        self.assertEqual(closures['value'], [])
+        self.assertEqual(self.registry.lookup('policy.native.office_closures', 'recorded_date', '2026-12-14', 'native_office_closure_snapshot')['status'], 'review_required')
 
     def test_historical_auditor_and_atr_values_match_archived_pack(self):
         index = json.loads((ROOT / 'authorities/index.json').read_text())
@@ -114,6 +138,13 @@ class PolicyTests(unittest.TestCase):
             raw = (ROOT / 'authorities/objects' / record['sha256']).read_bytes()
             self.assertEqual(hashlib.sha256(raw).hexdigest(), record['sha256'])
             return yaml.safe_load(raw)
+        for source_id, path in (('pack-auditor-audit-policy', 'compliance_mcp/auditor/pack/audit-policy.yaml:'),
+                                ('institution-ybs-pilot-policy', 'compliance_mcp/ybs/pack/entity_policy.yaml:'),
+                                ('pack-trid-calendar', 'compliance_mcp/trid/pack/calendar.yaml:')):
+            source(source_id)
+            replay = [r for r in self.policy if r['kind'] == 'pack_site' and r['native_path'].startswith(path) and r['disposition'] == 'immutable_reference']
+            self.assertTrue(replay)
+            self.assertTrue(all(source_id in r['reason'] and 'not an institution adoption' in r['reason'] for r in replay))
         atr = source('pack-atr-thresholds')
         ybs = source('institution-ybs-pilot-thresholds')['records'][0]
         for native, key, operator in (('young_age_limit', 'policy.native.ybs_young_max_age', 'le'),
