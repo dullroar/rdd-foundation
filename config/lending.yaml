@@ -7242,6 +7242,81 @@ settings:
       owner: fictional_lender
       decisions:
       - D23
+  - key: atr.qm.portfolio.maximum_term_months
+    kind: law
+    type: integer
+    unit: month
+    selector: event_date
+    scope: atr_small_creditor_portfolio_qm
+    reference: ecfr-12-cfr-1026-43-2026-12-07
+    consumers: [los, compliance]
+    tests: [reader-atr-qm-source]
+    operator: le
+    rows:
+    - id: atr-qm-term-reader-snapshot
+      start: '2026-12-07'
+      end: '2026-12-08'
+      status: known
+      value: '360'
+      rationale: The thirty-year limit is represented as 360 months for the native term field. The cited cross-reference and other QM conditions remain separate.
+      review: Source snapshot only; verify the event and exact term convention before use.
+      predecessor: ''
+  - key: atr.qm.small_creditor.transfer_count
+    kind: law
+    type: integer
+    unit: count
+    selector: event_date
+    scope: atr_small_creditor_transfer_count
+    reference: ecfr-12-cfr-1026-35-2026-10-07
+    consumers: [los, compliance]
+    tests: [reader-atr-qm-source]
+    operator: le
+    rows:
+    - id: atr-qm-transfer-reader-snapshot
+      start: '2026-10-07'
+      end: '2026-10-08'
+      status: known
+      value: '2000'
+      rationale: Covered first-lien transfers and acquisition commitments require the specified affiliate and preceding-year tests, including the qualifying pre-April alternative.
+      review: Source snapshot only; compare the native eligible-year branch and facts before use.
+      predecessor: ''
+  - key: atr.qm.small_creditor.higher_priced_spread
+    kind: law
+    type: decimal
+    unit: percentage_point
+    selector: rate_set_date
+    scope: atr_small_creditor_higher_priced
+    reference: ecfr-12-cfr-1026-43-2026-12-07
+    consumers: [los, compliance]
+    tests: [reader-atr-qm-source]
+    operator: ge
+    rows:
+    - id: atr-qm-spread-reader-snapshot
+      start: '2026-12-07'
+      end: '2026-12-08'
+      status: known
+      value: '3.5'
+      rationale: The listed small-creditor and balloon QM or subordinate-lien cases compare APR to comparable APOR as of rate set; ordinary first-lien scope is separate.
+      review: Source snapshot only; native product and lien branches need separate proof.
+      predecessor: ''
+  - key: llim.transition.pre_effective_commitment
+    kind: law
+    type: text
+    unit: none
+    selector: event_date
+    scope: fca_lending_limit_transition
+    reference: ecfr-12-cfr-614-4361-2026-12-10
+    consumers: [compliance]
+    tests: [reader-llim-transition-source]
+    rows:
+    - id: llim-transition-reader-snapshot
+      start: '2026-12-10'
+      end: '2026-12-11'
+      status: known
+      value: '2012-07-01'
+      rationale: Existing loans and qualifying pre-effective commitments have separate conditions; final rule effective date is recorded in fr-77-39387. Funding cannot exceed a lawful commitment and section 614.4360 governs applicable above-limit advances.
+      review: Preserve unchanged terms, original legality and funding evidence; the native cutoff alone cannot establish the exception.
+      predecessor: ''
   - key: lender.d24.own_method_not_relied_on
     kind: policy
     type: text

@@ -668,6 +668,119 @@ def require_single_editable_registry(root):
         raise ValueError('exactly one editable lending YAML is required')
 
 
+def validate_reader_sources(settings):
+    """Keep the four newly sourced reader snapshots and their legal scope intact."""
+    import hashlib
+    import json
+    names = {'atr.qm.portfolio.maximum_term_months', 'atr.qm.small_creditor.transfer_count',
+             'atr.qm.small_creditor.higher_priced_spread', 'llim.transition.pre_effective_commitment'}
+    fields = ('key', 'kind', 'type', 'unit', 'selector', 'scope', 'reference', 'operator', 'rows')
+    if not names <= set(settings):
+        raise ValueError('reader legal source snapshot is missing')
+    selected = [{key: settings[name].get(key) for key in fields} for name in sorted(names)]
+    digest = hashlib.sha256(json.dumps(selected, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()
+    if digest != '3f5b6c1f4add8189e28dccd0e191bb1b2d4139a633ea658ba1d4a1d5ed2dd684':
+        raise ValueError('reader legal source snapshot changed')
+
+
+def validate_reader_boundaries(candidates_path, policy_path, dispositions_path):
+    """Reject omissions and drift in the independently inventoried native reader inputs.
+
+    The 205 entries cover 113 LOS parameter values, ten annual values, one
+    symbolic deadline, 45 pack aliases, and 36 field leads. The 45 pack-file
+    cohorts account for 8,711 frozen fields. A file being loaded does not
+    prove that each field is used. The field leads still need a call-graph
+    trace. The remaining 114,188 sites stay in 4,954 review cohorts. Actor
+    identity, original flood note and term, effective periods, and future
+    consumer projections need separate evidence. A hold is not a legal pass.
+    """
+    import csv
+    import hashlib
+    import json
+    from collections import defaultdict
+
+    def read(path):
+        with open(path, newline='', encoding='utf-8') as stream:
+            return list(csv.DictReader(stream))
+
+    candidates = {r['site_id']: r for r in read(candidates_path)}
+    ledger = {r['site_id']: r for r in read(dispositions_path)}
+    policy_rows = read(policy_path)
+    boundaries = [r for r in policy_rows if r['kind'] == 'reader_boundary']
+    policy_sites = {r['site_id']: r for r in policy_rows if r['site_id']}
+    from pathlib import Path
+    regulatory = {r['site_id']: r for r in read(Path(candidates_path).parent / 'regulatory.csv')}
+    ids = set()
+    for row in boundaries:
+        try:
+            group, site = row['id'].split(':', 1)
+        except ValueError:
+            raise ValueError('reader boundary lacks group and site') from None
+        if group not in {'pack_alias', 'pack_field_lead', 'los_parameter', 'los_annual', 'los_symbolic_deadline'}:
+            raise ValueError('unknown reader boundary group')
+        if row['id'] in ids or site not in candidates or site not in ledger:
+            raise ValueError('duplicate or missing reader site')
+        ids.add(row['id'])
+        if row['value_sha256'] != candidates[site]['value_sha256'] or row['value_sha256'] != ledger[site]['value_sha256']:
+            raise ValueError('stale reader value digest')
+        if not all(row.get(k) for k in ('native_path', 'reader', 'disposition', 'reason', 'test')):
+            raise ValueError('unbound reader or unexplained exclusion')
+        if ledger[site]['disposition'] not in {'policy_record', 'regulatory_record', 'review_required'}:
+            raise ValueError('unsupported reader exclusion')
+        status = ledger[site]['disposition']
+        record = policy_sites.get(site) if status == 'policy_record' else regulatory.get(site) if status == 'regulatory_record' else None
+        if status != 'review_required' and record is None:
+            raise ValueError('reader site has no underlying disposition')
+        expected_key = record['key'] if record else ''
+        if row['key'] != expected_key:
+            raise ValueError('reader target does not match its disposition')
+    frozen = sorted(tuple(r[k] for k in ('id', 'value_sha256', 'native_path', 'reader', 'disposition', 'reason', 'test', 'key'))
+                    for r in boundaries)
+    digest = hashlib.sha256(json.dumps(frozen, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
+    if digest != '57822ff7b53c6dd83b5bd6bef10ca11242857da6b6e1e5110859a5e975f99dbd':
+        raise ValueError('native reader inventory is incomplete or changed')
+    pack_files = [r for r in policy_rows if r['kind'] == 'reader_pack_file']
+    file_sites = defaultdict(list)
+    for site, row in candidates.items():
+        if row['repository'] == 'compliance':
+            file_sites[row['path']].append((site, row['value_sha256']))
+    for row in pack_files:
+        sites = sorted(file_sites[row['native_path']])
+        digest = hashlib.sha256(json.dumps(sites, separators=(',', ':')).encode()).hexdigest()
+        if not sites or row['value_sha256'] != digest:
+            raise ValueError('pack field cohort is missing or stale')
+    packed = sorted(tuple(r[k] for k in ('id', 'value_sha256', 'native_path', 'reader', 'disposition', 'reason', 'test'))
+                    for r in pack_files)
+    digest = hashlib.sha256(json.dumps(packed, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
+    if digest != '8487328aa4a6b38e395725b7cfb4907e8ac55474e274cb7fef097466d0925930':
+        raise ValueError('pack field cohort inventory is incomplete or changed')
+    # Review cohorts account for every remaining held site without classifying
+    # its meaning. The native path and owner are copied from the frozen census.
+    pending = {site for site, row in ledger.items() if row['disposition'] == 'review_required'}
+    groups = defaultdict(list)
+    for site in pending:
+        row = candidates[site]
+        group = (row['repository'], row['path'], row['kind'], row['owner'])
+        groups[group].append((site, row['value_sha256']))
+    cohorts = [r for r in policy_rows if r['kind'] == 'reader_review_cohort']
+    by_id = {r['id']: r for r in cohorts}
+    if len(cohorts) != len(by_id) or len(by_id) != len(groups):
+        raise ValueError('reader review cohort is missing or duplicated')
+    for (repo, path, kind, owner), sites in groups.items():
+        group = (repo, path, kind, owner)
+        identity = hashlib.sha256(json.dumps(group, separators=(',', ':')).encode()).hexdigest()
+        expected_digest = hashlib.sha256(json.dumps(sorted(sites), separators=(',', ':')).encode()).hexdigest()
+        row = by_id.get(identity)
+        expected_reason = (f'{len(sites)} {kind} sites owned by {owner}. Per-site setting role, consumer, source '
+                           'and event evidence remain unverified; hold for review.')
+        if (not row or row['value_sha256'] != expected_digest or row['native_path'] != repo + '/' + path
+                or row['reader'] != owner + '; exact reader remains unverified'
+                or row['disposition'] != 'review_required' or row['reason'] != expected_reason
+                or row['test'] != 'reader-review-cohort-integrity'):
+            raise ValueError('reader review cohort is stale or unexplained')
+    return len(boundaries)
+
+
 def load_policy_registry(root, source_ids, decision_ids):
     """Load the sole release input after policy and census integrity checks."""
     from pathlib import Path
@@ -677,7 +790,10 @@ def load_policy_registry(root, source_ids, decision_ids):
     registry = load_registry(root / 'config/lending.yaml', source_ids, decision_ids)
     validate_policy_invariants(registry.settings, root / 'inventory/policy.csv')
     validate_lender_controls(registry.settings)
+    validate_reader_sources(registry.settings)
     reconcile_policy(root / 'inventory/candidates.csv', root / 'inventory/regulatory.csv',
                      root / 'inventory/policy.csv', root / 'inventory/dispositions.csv', registry.settings)
+    validate_reader_boundaries(root / 'inventory/candidates.csv', root / 'inventory/policy.csv',
+                               root / 'inventory/dispositions.csv')
     render_lender_register(registry.settings, root / 'inventory/policy.csv')
     return registry
