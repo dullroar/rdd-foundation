@@ -1,7 +1,7 @@
 ---
 id: 09-export
 status: pending
-depends_on: [06a-lender, 08-wire]
+depends_on: [06b-reader-coverage, 08-wire]
 touches:
   - foundation/release.py
   - foundation/reconcile.py

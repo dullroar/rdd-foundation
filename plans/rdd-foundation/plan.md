@@ -26,9 +26,10 @@ Read [the catalog and issue rules](reference/alignment.md), [the 25 lender decis
 | [05-regulatory](steps/05-regulatory.md) | Migrate values that derive from authority | 03b-dated-sources, 04a-reference-data | worker |
 | [06-policy](steps/06-policy.md) | Migrate decisions of the fictional lender | 05-regulatory | worker |
 | [06a-lender](steps/06a-lender.md) | Adopt the 25 lender decisions with dated controls | 06-policy | worker |
+| [06b-reader-coverage](steps/06b-reader-coverage.md) | Verify live setting readers against the census | 06a-lender | worker |
 | [07-crosswalk](steps/07-crosswalk.md) | Map duties and build the business directory | 03a-fca-pdfs | worker |
 | [08-wire](steps/08-wire.md) | Specify the local review exchange and independent answers | 07-crosswalk | worker |
-| [09-export](steps/09-export.md) | Build reproducible release files and drift checks | 06a-lender, 08-wire | worker |
+| [09-export](steps/09-export.md) | Build reproducible release files and drift checks | 06b-reader-coverage, 08-wire | worker |
 | [09a-issues](steps/09a-issues.md) | Freeze the issue inventory and reconciliation format | 09-export | worker |
 | [10-readers](steps/10-readers.md) | Explain who chose each rule and keep the guide current | 09a-issues | worker |
 | [11-verify](steps/11-verify.md) | Verify the complete foundation before export | 10-readers | script |
