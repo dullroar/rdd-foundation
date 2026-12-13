@@ -9,7 +9,7 @@ import sys
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import yaml
 
@@ -58,12 +58,29 @@ class CensusCommandTest(unittest.TestCase):
                                    build_census=lambda *_: ({"n": 1}, [{"site": "one"}]))
             env = {"RDD_LOS_BASE": temp, "RDD_COMPLIANCE_BASE": temp}
             with patch.dict(os.environ, env), patch.dict(sys.modules, {"foundation.census": fake}), \
-                    patch.object(rdd_census, "INVENTORY", inventory):
+                    patch.object(rdd_census, "INVENTORY", inventory), \
+                    patch.object(rdd_census.subprocess, "run", return_value=SimpleNamespace(stdout="", returncode=0)):
                 self.assertEqual(rdd_census.main(["--check"]), 1)
                 self.assertEqual(baseline.read_bytes(), b"stale\n")
                 self.assertFalse((inventory / "candidates.csv").exists())
                 self.assertEqual(rdd_census.main(["--write"]), 0)
                 self.assertEqual(rdd_census.main(["--check"]), 0)
+
+    def test_dirty_checkout_is_rejected_before_build_or_write(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            subprocess.run(["git", "init", "--quiet", str(root)], check=True)
+            (root / "untracked.txt").write_text("changed", encoding="utf-8")
+            build = Mock()
+            fake = SimpleNamespace(CANDIDATE_FIELDS=("site",), build_census=build)
+            inventory = root / "inventory"
+            env = {"RDD_LOS_BASE": temp, "RDD_COMPLIANCE_BASE": temp}
+            with patch.dict(os.environ, env), patch.dict(sys.modules, {"foundation.census": fake}), \
+                    patch.object(rdd_census, "INVENTORY", inventory):
+                self.assertEqual(rdd_census.main(["--write"]), 1)
+                self.assertEqual(rdd_census.main(["--check"]), 1)
+            build.assert_not_called()
+            self.assertFalse(inventory.exists())
 
 
 class ReconciliationTest(unittest.TestCase):
@@ -154,26 +171,18 @@ class CensusMutationTest(unittest.TestCase):
         cls.reference = Path(__file__).resolve().parents[1] / "plans/rdd-foundation/reference"
         cls.original = cls.build(cls.los, cls.compliance, cls.reference)
 
-    def assert_change_detected(self, path, change):
-        original = path.read_bytes()
-        try:
-            change(path)
-            try:
-                changed = self.build(self.los, self.compliance, self.reference)
-            except (ValueError, OSError, KeyError):
-                return
-            self.assertNotEqual(changed, self.original)
-        finally:
-            path.write_bytes(original)
-
     def test_changed_decision_body(self):
         path = self.los / "docs/institution/decisions.csv"
-        def change(target):
-            data = target.read_bytes()
+        data = path.read_bytes()
+        try:
             old = b"The fictional institution Demonstration Farm Credit ACA"
             self.assertIn(old, data)
-            target.write_bytes(data.replace(old, old + b" changed", 1))
-        self.assert_change_detected(path, change)
+            path.write_bytes(data.replace(old, old + b" changed", 1))
+            baseline, _ = self.build(self.los, self.compliance, self.reference)
+            self.assertNotEqual(baseline["decision_hashes"]["P-0"],
+                                self.original[0]["decision_hashes"]["P-0"])
+        finally:
+            path.write_bytes(data)
 
     def test_new_constant(self):
         path = self.los / "src/los/rules/ar05_hpml.py"
@@ -194,8 +203,14 @@ class CensusMutationTest(unittest.TestCase):
             path.write_bytes(original)
 
     def test_removed_table(self):
-        self.assert_change_detected(self.los / "data/reference/parameters/base.csv",
-                                    lambda path: path.unlink())
+        path = self.los / "data/reference/parameters/base.csv"
+        original = path.read_bytes()
+        try:
+            path.unlink()
+            with self.assertRaisesRegex(ValueError, "LOS parameter seed differs from native rows"):
+                self.build(self.los, self.compliance, self.reference)
+        finally:
+            path.write_bytes(original)
 
 
 if __name__ == "__main__":

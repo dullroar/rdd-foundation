@@ -10,6 +10,7 @@ import io
 import json
 import os
 from pathlib import Path
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,6 +65,16 @@ def main(argv=None):
     # Direct execution puts scripts/, rather than the repository root, on sys.path.
     sys.path.insert(0, str(ROOT))
     try:
+        for variable, path in zip(("RDD_LOS_BASE", "RDD_COMPLIANCE_BASE"), roots):
+            status = subprocess.run(["git", "-C", str(path), "status", "--porcelain",
+                                     "--untracked-files=all"],
+                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+            if status.returncode:
+                raise ValueError(f"{variable} must name a readable Git checkout; "
+                                 "stage a clean checkout of the pinned revision")
+            if status.stdout:
+                raise ValueError(f"{variable} has uncommitted or untracked files; "
+                                 "stage a clean checkout of the pinned revision")
         from foundation.census import CANDIDATE_FIELDS, build_census
 
         baseline, candidates = build_census(*roots, REFERENCE)
