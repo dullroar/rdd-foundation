@@ -15,7 +15,7 @@ hpml-2026,acquired,ccd480378bfa861522310aa0ffc584418121453945f1021778dfdcee919b7
 hpml-2027,acquired,073bbe0fdc1e305252910ed16eb1c23d1ec514dc62071f524e00883254272c93,,
 hpml-appendix-o,acquired,36c57f2360d1641a3be19962ade420bd2ebf96373b468f47839b5cb2074d15cf,,
 hvcre-faq,acquired,48d590710765a54df25c48a582fbcc032b8e950a0d872cdab266972b88a0c4d0,,
-hvcre-memo,unavailable,,The FCA public PDF endpoint timed out on repeated HTTPS requests. The FCA FAQ is archived as a separate source.,"Acquire the original FCA PDF, verify the date and bytes, then revisit the affected D25 reading."
+hvcre-memo,acquired,ca038b2165257323e5f60dcc8013ecae42a6897076478d4a970d3c61b0b8c5be,,
 llim-614-4150,acquired,9a2d47a251d923a4fb2e3d322531e8fc1991faeb81648611dfc06682fe19091e,,
 nfip-61-6,acquired,da5ce1caff9b57d244483efa8f86aec8ae48b8f79cb581cd096b45fb66a20767,,
 nfip-lii-example,unsupported,,The historical LOS citation points to a third-party copy with no reuse decision. The same provision is separately archived from the official eCFR source.,Use the official edition for the regulatory reading. Review additional rights only if the historical copy is needed.
@@ -26,5 +26,5 @@ trid-37-interpretations,acquired,6a03b654e380409b49d848165dbe445194e06190bf4c797
 trid-38-interpretations,acquired,3a29460ce42eb5effb59abfe71f35e4ebcd3795325834ea462e24302b17b988d,,
 trid-appendix-d,acquired,8a9549edd1845f64eb0aa233effd3bd08f27dc88079e57242f73d0034cda83f6,,
 trid-appendix-j,acquired,c816d356b7f41e4abc966adf05c05635ef0f1464bf596878e4ee93fce6759529,,
-ybs-bl-040,unavailable,,The FCA public PDF endpoint timed out. The prior audit recorded its SHA-256 but the exact bytes were absent from the available baselines and local history.,"Acquire the original revised BL-040 PDF, match the prior digest and recheck the affected D06 reading."
+ybs-bl-040,acquired,9a68c1731d85c208bc9e2bec1f438e3e3336478285f442ec213f61d403a02ced,,
 ybs-faq,acquired,722c532a6f7a334b44c2f074afc7453548141782c4e29ecf697c0c4b9306cb1a,,
