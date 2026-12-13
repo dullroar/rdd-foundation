@@ -1,6 +1,6 @@
 ---
 id: 08-wire
-status: pending
+status: done
 depends_on: [07-crosswalk]
 touches:
   - contracts/**
@@ -10,9 +10,9 @@ touches:
 lane: none
 gate: PYTHONPATH=tests python3 -m unittest -v test_contract
 requirements: [R3]
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: codex gpt-6.1-terra
+claimed_at: "2026-12-13T19:43:26Z"
+evidence: gate passed 2026-12-13 (driver-verified)
 ---
 
 # Specify the local review exchange and independent answers
