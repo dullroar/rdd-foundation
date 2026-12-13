@@ -39,4 +39,13 @@ The exact Bash gate is in the header. Use isolated temporary files and synthetic
 
 ## Resume notes
 
-None yet.
+The lead independently ran the unchanged gate on worker commit
+`d3e2c69ce7f98d3cfb9199595d52890678e67ae0`. Eight reader tests passed.
+The offline directory, local link, index and context checks also passed.
+
+The root README and detailed guide each show the 18 headings, expansions
+and primary links. Each includes the separate policy auditor and explains
+the umbrella role of TILA. The guide connects the checked source examples to
+the sealed objects. The reader checks preserve the current unresolved
+crosswalk and issue evidence. Link availability can change. Consumer
+artifacts and the joined workflow require the later consumer checks.
