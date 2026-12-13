@@ -1,0 +1,35 @@
+id: esign
+version: 0.1.8
+status: draft_engineering_review
+git_revision: uncommitted
+effective_date: '2026-12-09'
+files:
+  authorities: authorities.yaml
+  thresholds: thresholds.yaml
+  input_schema: input.schema.json
+  decision_record_schema: decision-record.schema.json
+sources:
+- id: usc-15-7001-2024
+  type: regulatory
+  citation: 15 U.S.C. 7001
+  url: https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap96-subchapI-sec7001.htm
+  retrieved_date: '2026-12-09'
+  issue_date: 2024 edition of the United States Code
+  local_path: compliance_mcp/esign/pack/sources/15-usc-7001.htm
+  sha256: f66b287d3f8b919a1b60083ec2aa76b593b51c0a4dbd3f1d30fd9d907e9754db
+- id: usc-15-7006
+  type: regulatory
+  citation: 15 U.S.C. 7006
+  url: https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap96-subchapI-sec7006.htm
+  retrieved_date: '2026-12-12'
+  issue_date: 2024 edition of the United States Code
+  local_path: compliance_mcp/esign/pack/sources/15-usc-7006.htm
+  sha256: b5a001f58747ff2488915834f23034361173173380190bd73d9cc175ed48bd1c
+- id: ecfr-12-cfr-1002-4-2026-12-10
+  type: regulatory
+  citation: 12 CFR 1002.4
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1002&section=1002.4
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/esign/pack/sources/12-cfr-1002-4.xml
+  sha256: 4b928a032518f5ff2953cccf3514cb19b1053b0142c8f639d9a99d02cc4ebecc

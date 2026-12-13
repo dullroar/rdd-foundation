@@ -1,0 +1,2 @@
+parameter,scope,value,type,unit,effective_from,effective_to,mark,source,decision
+institution_address,institution,"1204 S Duff Ave, Ames, IA 50010",Text,,2025-01-01,,P,Invented address of the fictional institution,P-0

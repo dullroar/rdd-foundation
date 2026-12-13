@@ -1,0 +1,123 @@
+id: mla
+version: 0.1.11
+status: draft_engineering_review
+git_revision: uncommitted
+effective_date: '2026-12-09'
+files:
+  authorities: authorities.yaml
+  thresholds: thresholds.yaml
+  input_schema: input.schema.json
+  decision_record_schema: decision-record.schema.json
+sources:
+- id: ecfr-32-cfr-232-1-2026-12-07
+  type: regulatory
+  citation: 32 CFR 232.1
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-32.xml?part=232&section=232.1
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/mla/pack/sources/32-cfr-232-1.xml
+  sha256: 9095fedf49d988a5bb62571e2a783da4381d36b2f5d26d7016ef42e84744d175
+- id: ecfr-32-cfr-232-2-2026-12-07
+  type: regulatory
+  citation: 32 CFR 232.2
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-32.xml?part=232&section=232.2
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/mla/pack/sources/32-cfr-232-2.xml
+  sha256: 57a252f1b524d33ffbfbf94e038e6a16a1f2d9ef280d117eccfa57023ff45238
+- id: ecfr-32-cfr-232-3-2026-12-07
+  type: regulatory
+  citation: 32 CFR 232.3
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-32.xml?part=232&section=232.3
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/mla/pack/sources/32-cfr-232-3.xml
+  sha256: 697f6cf8aad8a4d44c0f84793458a6f24f1c7c11ce06f970f8fc1715f3ce71d5
+- id: ecfr-32-cfr-232-4-2026-12-07
+  type: regulatory
+  citation: 32 CFR 232.4
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-32.xml?part=232&section=232.4
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/mla/pack/sources/32-cfr-232-4.xml
+  sha256: ee979d32d3b4c05587bf0f792e8bb106266d24fdeea4a6e7067297267b612696
+- id: ecfr-32-cfr-232-5-2026-12-07
+  type: regulatory
+  citation: 32 CFR 232.5
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-32.xml?part=232&section=232.5
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/mla/pack/sources/32-cfr-232-5.xml
+  sha256: face90c2c5ecb5b464e59c4730f90b5fa9ee7e2583ddb41729253f55c2c3341f
+- id: ecfr-32-cfr-232-6-2026-12-07
+  type: regulatory
+  citation: 32 CFR 232.6
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-32.xml?part=232&section=232.6
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/mla/pack/sources/32-cfr-232-6.xml
+  sha256: 981af9d36a747b62b33090f0376a087e32ebba95a434414a2e40d99ec54ba2c1
+- id: ecfr-32-cfr-232-7-2026-12-07
+  type: regulatory
+  citation: 32 CFR 232.7
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-32.xml?part=232&section=232.7
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/mla/pack/sources/32-cfr-232-7.xml
+  sha256: e88c2050ffb22f9d85945874c0c899d5a52c2bc44abbd742038e12f328daa16e
+- id: ecfr-32-cfr-232-8-2026-12-07
+  type: regulatory
+  citation: 32 CFR 232.8
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-32.xml?part=232&section=232.8
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/mla/pack/sources/32-cfr-232-8.xml
+  sha256: 5da1e6b0132c0ac7bb2236a065e3aad64a52a79375c66465999804dc296331b6
+- id: usc-10-987-2024
+  type: regulatory
+  citation: 10 U.S.C. 987
+  url: https://www.govinfo.gov/content/pkg/USCODE-2024-title10/html/USCODE-2024-title10-subtitleA-partII-chap49-sec987.htm
+  retrieved_date: '2026-12-09'
+  issue_date: 2024 edition of the United States Code
+  local_path: compliance_mcp/mla/pack/sources/10-usc-987.htm
+  sha256: 3002a24732c9549782462aceccd9a2631a7d99c591d5592bce9c106751d8720d
+- id: ecfr-32-cfr-232-12-2026-12-10
+  type: regulatory
+  citation: 32 CFR 232.12
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-32.xml?part=232&section=232.12
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/mla/pack/sources/32-cfr-232-12.xml
+  sha256: 54fbd04454b83c551d1b8bff6af5b1e76d5a827f035804b30c4f30d6a2ea6263
+- id: ecfr-32-cfr-232-13-2026-12-10
+  type: regulatory
+  citation: 32 CFR 232.13
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-32.xml?part=232&section=232.13
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/mla/pack/sources/32-cfr-232-13.xml
+  sha256: ceec1b75165e7500639cd927794e7e4ccf7dc9a9a878be22febf199cdc2219f4
+- id: fr-81-58840
+  type: regulatory
+  citation: 81 FR 58840
+  url: https://www.govinfo.gov/content/pkg/FR-2016-08-26/html/2016-20486.htm
+  retrieved_date: '2026-12-12'
+  issue_date: '2016-08-26'
+  local_path: compliance_mcp/mla/pack/sources/81-fr-58840.htm
+  sha256: da2a6e323a79eb5c791656068bbca67a35175f40eef35d858447857f7d0fa492
+- id: fr-82-58739
+  type: regulatory
+  citation: 82 FR 58739
+  url: https://www.govinfo.gov/content/pkg/FR-2017-12-14/html/2017-26974.htm
+  retrieved_date: '2026-12-12'
+  issue_date: '2017-12-14'
+  local_path: compliance_mcp/mla/pack/sources/82-fr-58739.htm
+  sha256: c1d8a02351eeca137f1dadae30f5c9ba55745adc988c754e0a8903ca937b7dc7
+- id: fr-85-11842
+  type: regulatory
+  citation: 85 FR 11842
+  url: https://www.govinfo.gov/content/pkg/FR-2020-02-28/html/2020-04041.htm
+  retrieved_date: '2026-12-12'
+  issue_date: '2020-02-28'
+  local_path: compliance_mcp/mla/pack/sources/85-fr-11842.htm
+  sha256: c6b96bc7de1b341c4da1d5528bf55bf9446f1e163ad5b7824ef70bec255ac11e

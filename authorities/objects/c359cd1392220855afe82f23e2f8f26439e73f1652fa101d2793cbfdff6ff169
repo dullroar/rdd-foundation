@@ -1,0 +1,179 @@
+id: brr
+version: 0.1.9
+status: draft_engineering_review
+git_revision: uncommitted
+effective_date: '2026-12-09'
+files:
+  authorities: authorities.yaml
+  thresholds: thresholds.yaml
+  input_schema: input.schema.json
+  decision_record_schema: decision-record.schema.json
+sources:
+- id: ecfr-12-cfr-617-7000-2026-12-07
+  type: regulatory
+  citation: 12 CFR 617.7000
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7000
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/brr/pack/sources/12-cfr-617-7000.xml
+  sha256: 51339af30a76ad4a4d42438b0052b8f1b96d74a724b6670565a20ac86197f986
+- id: ecfr-12-cfr-617-7005-2026-12-07
+  type: regulatory
+  citation: 12 CFR 617.7005
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7005
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/brr/pack/sources/12-cfr-617-7005.xml
+  sha256: 76c7614a91f8c44325b83671af2eb1fbd29fe792e7bd13652b671a4b76a2424e
+- id: ecfr-12-cfr-617-7010-2026-12-07
+  type: regulatory
+  citation: 12 CFR 617.7010
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7010
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/brr/pack/sources/12-cfr-617-7010.xml
+  sha256: 9706f59d5b17cda0f1298651fecefdb8378207c3f80aaefb7162aaa3a4c0798e
+- id: ecfr-12-cfr-617-7100-2026-12-07
+  type: regulatory
+  citation: 12 CFR 617.7100
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7100
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/brr/pack/sources/12-cfr-617-7100.xml
+  sha256: 91ffd5b85022c0fed3234528ec6d164185ce0e199f1575be9a50aa7504172a57
+- id: ecfr-12-cfr-617-7105-2026-12-07
+  type: regulatory
+  citation: 12 CFR 617.7105
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7105
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/brr/pack/sources/12-cfr-617-7105.xml
+  sha256: 69964e50d32a6115bac6f11b0a8b396c388cb67f3725509346f88be1c68de335
+- id: ecfr-12-cfr-617-7110-2026-12-07
+  type: regulatory
+  citation: 12 CFR 617.7110
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7110
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/brr/pack/sources/12-cfr-617-7110.xml
+  sha256: af9b1574343fc46c72ab79dd2184df6d29f9cb4142e5d9e6313fefce077b362c
+- id: ecfr-12-cfr-617-7115-2026-12-07
+  type: regulatory
+  citation: 12 CFR 617.7115
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7115
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/brr/pack/sources/12-cfr-617-7115.xml
+  sha256: 3c6c05a8ce69dbd5c1e460399e4bdbb68852b425f5cfa679992704ff56c9068c
+- id: ecfr-12-cfr-617-7120-2026-12-07
+  type: regulatory
+  citation: 12 CFR 617.7120
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7120
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/brr/pack/sources/12-cfr-617-7120.xml
+  sha256: 995b037d078a3dc8a686e4679ddef3360782e50d1c5c2247e9449176fe417545
+- id: ecfr-12-cfr-617-7125-2026-12-07
+  type: regulatory
+  citation: 12 CFR 617.7125
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7125
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/brr/pack/sources/12-cfr-617-7125.xml
+  sha256: 9d5b96f33d3de15f9830e48b57f3f4a2543f7e5ebf49a4c51fda1dd2843b1d9e
+- id: ecfr-12-cfr-617-7130-2026-12-07
+  type: regulatory
+  citation: 12 CFR 617.7130
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7130
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/brr/pack/sources/12-cfr-617-7130.xml
+  sha256: 6def0837876b72498e9971ae44bba65b184bb9bc1b8ce4c63116676a0fb0731e
+- id: ecfr-12-cfr-617-7200-2026-12-07
+  type: regulatory
+  citation: 12 CFR 617.7200
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7200
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/brr/pack/sources/12-cfr-617-7200.xml
+  sha256: 86bc69139fe80eae3fe3f90ef90a0407ce593bdff1770b6da358bfb4d63494d5
+- id: ecfr-12-cfr-617-7300-2026-12-07
+  type: regulatory
+  citation: 12 CFR 617.7300
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7300
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/brr/pack/sources/12-cfr-617-7300.xml
+  sha256: 8ba24ed118a9f0e1a9f20777ec88915f527efd05ec61cffe779331c181a51ff3
+- id: ecfr-12-cfr-617-7305-2026-12-07
+  type: regulatory
+  citation: 12 CFR 617.7305
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7305
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/brr/pack/sources/12-cfr-617-7305.xml
+  sha256: 3b8c8c0d52401f8ad01af167bfba3bbd01625c61fe3cd5c4b8fe38f882d8d33a
+- id: ecfr-12-cfr-617-7310-2026-12-07
+  type: regulatory
+  citation: 12 CFR 617.7310
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7310
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/brr/pack/sources/12-cfr-617-7310.xml
+  sha256: f82e0421cef05ac9505a28f4c12351c33418f277fdf877c6a7a9e9452ede7628
+- id: ecfr-12-cfr-617-7315-2026-12-07
+  type: regulatory
+  citation: 12 CFR 617.7315
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=617&section=617.7315
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/brr/pack/sources/12-cfr-617-7315.xml
+  sha256: 76be61454087d05c629af15bf0cf28b0c4b0084095ce69f524973661501e7555
+- id: ecfr-12-cfr-617-7015-2026-12-10
+  type: regulatory
+  citation: 12 CFR 617.7015
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=617&section=617.7015
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/brr/pack/sources/12-cfr-617-7015.xml
+  sha256: 1befa7755216737fe7de40720409e561f3d99db6c8e827fd41900020f4c79569
+- id: ecfr-12-cfr-617-7135-2026-12-10
+  type: regulatory
+  citation: 12 CFR 617.7135
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=617&section=617.7135
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/brr/pack/sources/12-cfr-617-7135.xml
+  sha256: abc5901890c5d51be94de96c87793e65f2d5a060b36f141bd2a9db1919c5579f
+- id: usc-12-2199
+  type: regulatory
+  citation: 12 U.S.C. 2199
+  url: https://www.govinfo.gov/content/pkg/USCODE-2023-title12/html/USCODE-2023-title12-chap23-subchapIV-partC-sec2199.htm
+  retrieved_date: '2026-12-12'
+  issue_date: ''
+  local_path: compliance_mcp/brr/pack/sources/12-usc-2199.htm
+  sha256: 11685c8883aacc8bd12692a5faa88c52df9044a1a0143c5c15a92593077db1b4
+- id: usc-12-2200
+  type: regulatory
+  citation: 12 U.S.C. 2200
+  url: https://www.govinfo.gov/content/pkg/USCODE-2023-title12/html/USCODE-2023-title12-chap23-subchapIV-partC-sec2200.htm
+  retrieved_date: '2026-12-12'
+  issue_date: ''
+  local_path: compliance_mcp/brr/pack/sources/12-usc-2200.htm
+  sha256: 14aec95b64abd9d8aa68ceab2ab4af59ad2c9c71b8e04f2434bcf771c8d9a5fb
+- id: usc-12-2202
+  type: regulatory
+  citation: 12 U.S.C. 2202
+  url: https://www.govinfo.gov/content/pkg/USCODE-2023-title12/html/USCODE-2023-title12-chap23-subchapIV-partC-sec2202.htm
+  retrieved_date: '2026-12-12'
+  issue_date: ''
+  local_path: compliance_mcp/brr/pack/sources/12-usc-2202.htm
+  sha256: 179f0603399b3bbdfec3911baaf77a4fd0642bb20b39b0dcb2740f124e29d034
+- id: fr-69-16455
+  type: regulatory
+  citation: 69 FR 16455 (Mar. 30, 2004), final rule on effective interest rate disclosure
+  url: https://www.govinfo.gov/content/pkg/FR-2004-03-30/html/04-6968.htm
+  retrieved_date: '2026-12-12'
+  issue_date: ''
+  local_path: compliance_mcp/brr/pack/sources/fr-69-16455.htm
+  sha256: 718dc311a5e3e8be2ac666b47adcbf0263ca336d1f33820d7c895a63e647ac25

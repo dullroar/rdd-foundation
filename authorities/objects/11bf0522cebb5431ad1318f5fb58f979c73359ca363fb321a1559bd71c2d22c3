@@ -1,0 +1,17 @@
+registry_id: ybs-threshold-registry
+registry_version: 0.2.0
+authority_note: >-
+  The numeric thresholds and comparison operators follow FCA Bookletter BL-040
+  (revised 2023-12-29). The institution adopts them as its policy.  12 CFR 614.4165
+  requires a YBS program but does not itself supply these numeric thresholds.
+records:
+  - id: ybs-fca-2024
+    effective_start: "2024-01-01"
+    effective_end: null
+    young_age_limit: 35
+    young_operator: lte
+    beginning_years_limit: 10
+    beginning_operator: lte
+    small_farmer_income_limit: 350000
+    small_operator: lt
+    authority_reference: "FCA Bookletter BL-040 (revised 2023-12-29), adopted as institution policy"

@@ -32,4 +32,27 @@ The exact Bash gate is in the header. Use isolated temporary files and synthetic
 
 ## Resume notes
 
-None yet.
+On 2026-12-13 the operator imported the exact staged bytes and checked the
+archive offline. The archive has 218 objects. It preserves 178 native source
+mappings, including 158 raw paths with 143 distinct byte digests and 20
+additional pack inputs. The original manifests, the builder records and the
+LOS source tables remain separately addressable. The archive index SHA-256 is
+`f57be11897ae80453e4bf47870106a9255d38effc97c40aa5e9e1cb9c96edeb7`.
+
+Of 29 acquisition requests, 24 have verified local bytes. They include the
+Regulation B valuation-copy text and interpretations, the dated 2026 and 2027
+HPML rules, FHFA national and 2027 county limits, and the 2026 and 2027 filing
+guides. The new records carry a local archive and verification reuse decision.
+
+Two FCA PDF requests remain unavailable. Keep open the affected parts of D06
+and D25 until the original revised BL-040 and HVCRE memorandum can be verified.
+The archive contains the FCA FAQs as separate sources. February 2027 APOR
+observations remain unsupported until published. The legacy APOR tables and
+secondary Cornell copy have unresolved reuse rights. The acquisition ledger
+records each reason and follow-up. Keep these limits visible in derived data.
+
+Git reports original whitespace in the source objects. Their byte digests
+verify against the source records. The authored index, ledger and step text
+pass the whitespace check. The staged secret guard found zero findings and
+reported eleven objects as binary. The offline archive check rehashed all
+eleven objects.

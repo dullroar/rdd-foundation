@@ -1,0 +1,11 @@
+table_name,year,key,value,source
+conforming_limit,2026,baseline_1_unit,832750.00,https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-values-for-2026
+conforming_limit,2027,baseline_1_unit,855400.00,https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-for-2027
+hpml_appraisal_exemption,2026,amount,34200.00,https://public-inspection.federalregister.gov/2025-22875.pdf
+hpml_appraisal_exemption,2027,amount,35500.00,https://www.govinfo.gov/content/pkg/FR-2026-11-30/pdf/2026-24344.pdf
+nfip_limit,2026,residential_1_4_building,250000.00,https://www.law.cornell.edu/cfr/text/44/61.6
+nfip_limit,2026,other_residential_building,500000.00,https://www.law.cornell.edu/cfr/text/44/61.6
+nfip_limit,2026,non_residential_building,500000.00,https://www.law.cornell.edu/cfr/text/44/61.6
+nfip_limit,2027,residential_1_4_building,250000.00,https://www.law.cornell.edu/cfr/text/44/61.6
+nfip_limit,2027,other_residential_building,500000.00,https://www.law.cornell.edu/cfr/text/44/61.6
+nfip_limit,2027,non_residential_building,500000.00,https://www.law.cornell.edu/cfr/text/44/61.6

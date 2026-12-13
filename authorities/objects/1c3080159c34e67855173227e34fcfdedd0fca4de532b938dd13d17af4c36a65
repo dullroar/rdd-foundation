@@ -1,0 +1,17 @@
+authority_note: Values from the HVCRE exposure definition in 12 CFR 628.2 (eCFR issued 2026-10-07) and Table A of
+  Appendix A to 12 CFR part 628 (eCFR issued 2026-12-10). Date - paragraph (3). Capital fraction - paragraph (2)(iv)(B).
+  Loan limit - paragraph (2)(v). Dwelling share - paragraph (2)(i)(A). Loan-to-value limits (percent) - paragraph
+  (2)(iv)(A) and Table A.
+citation: HVCRE pack numbers of 12 CFR 628.2 paragraphs (2)(i)(A), (2)(iv)(B), (2)(v) and (3), and Table A of Appendix A to part 628
+source_type: reference_data
+applies_to_loans_made_on_or_after: '2025-01-01'
+minimum_capital_fraction: 0.15
+small_loan_limit: 500000
+dwelling_minimum_percent: 50
+appendix_a_ltv_limits:
+  raw_land: 65
+  land_development: 75
+  construction_commercial: 80
+  construction_residential: 85
+  improved_property: 85
+  owner_occupied_residential: 85

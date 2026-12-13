@@ -1,0 +1,20 @@
+citation: LLIM pack percentages, periods and effective date (12 CFR 614.4353, 614.4359 and 614.4360, and 77 FR 39387)
+source_type: reference_data
+authority_note: The effective start is the effective date of the 15 percent limit in 77 FR 39387.
+  The other numeric limits and periods were already in effect. The evaluator has no threshold
+  record for a loan made before this date.
+records:
+- effective_start: '2012-07-01'
+  sources:
+  - ecfr-12-cfr-614-4353-2026-12-07
+  - ecfr-12-cfr-614-4359-2026-12-07
+  - ecfr-12-cfr-614-4360-2026-12-07
+  - fr-77-39387
+  limit_percent: 15
+  control_stock_percent: 50
+  control_voting_percent: 25
+  interdependence_receipts_percent: 50
+  merger_period_years: 1
+  merger_advance_percent: 110
+  transition_effective_date: '2012-07-01'
+  violation_plan_days: 90

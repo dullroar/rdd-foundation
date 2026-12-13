@@ -1,0 +1,3 @@
+parameter,scope,value,type,unit,effective_from,effective_to,mark,source,decision
+qm_portfolio_max_term_months,regulatory,360,Int,months,2026-01-01,,V,12 CFR 1026.43(e)(2)(ii) and (e)(5)(i)(B)(1),
+qm_portfolio_hpct_spread,regulatory,3.5,Decimal,percentage points,2026-01-01,,V,12 CFR 1026.43(b)(4) and (e)(1),

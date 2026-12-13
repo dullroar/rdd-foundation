@@ -1,0 +1,21 @@
+id: auditor
+version: 0.3.10
+status: draft_engineering_review
+git_revision: uncommitted
+effective_date: '2026-10-09'
+files:
+  input_schema: input.schema.json
+  decision_record_schema: decision-record.schema.json
+  thresholds: thresholds.yaml
+  authorities: authorities.yaml
+sources:
+- id: pack-auditor-thresholds
+  type: institution_policy
+  citation: 'Auditor pack: expected agents'
+  local_path: compliance_mcp/auditor/pack/thresholds.yaml
+  sha256: 35280c8d1d886e7731d65c91a43a41de192d4d9ca8b0c9777fe227953ccf080d
+- id: pack-auditor-audit-policy
+  type: institution_policy
+  citation: Institution audit policy
+  local_path: compliance_mcp/auditor/pack/audit-policy.yaml
+  sha256: 937132dd391617c55f5029fc90d4d7c120fcadd7c55894ddc236aa910aec26c2

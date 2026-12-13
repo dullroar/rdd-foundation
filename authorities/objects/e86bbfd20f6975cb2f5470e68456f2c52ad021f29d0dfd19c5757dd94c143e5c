@@ -1,0 +1,81 @@
+id: hvcre
+version: 0.9.0
+status: draft_engineering_review
+git_revision: uncommitted
+effective_date: '2026-10-09'
+files:
+  input_schema: input.schema.json
+  decision_record_schema: decision-record.schema.json
+  thresholds: thresholds.yaml
+  authorities: authorities.yaml
+  policy: policy.yaml
+sources:
+- id: ecfr-12-cfr-628-2-2026-10-07
+  type: regulatory
+  citation: 12 CFR 628.2
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=628&section=628.2
+  retrieved_date: '2026-10-09'
+  issue_date: '2026-10-07'
+  local_path: compliance_mcp/hvcre/pack/sources/12-cfr-628-2.xml
+  sha256: 1c4edaa62bdd73ced66c9ff7abe0cce55e396c6270cd76a0e91fceea7076c156
+  excerpt:
+    start: High volatility commercial real estate (HVCRE) exposure means
+    end: Home country means
+- id: pack-hvcre-thresholds
+  type: reference_data
+  citation: HVCRE pack numbers of 12 CFR 628.2 paragraphs (2)(i)(A), (2)(iv)(B), (2)(v) and (3), and Table A of Appendix A to part 628
+  local_path: compliance_mcp/hvcre/pack/thresholds.yaml
+  sha256: 1c3080159c34e67855173227e34fcfdedd0fca4de532b938dd13d17af4c36a65
+- id: pack-hvcre-policy
+  type: institution_policy
+  citation: HVCRE pack policy (FCA implementation date)
+  local_path: compliance_mcp/hvcre/pack/policy.yaml
+  sha256: 4a87ff2eeb014567a8ec700774d8aeb87b0af493135ecd568aa8df9af0b8ea21
+- id: ecfr-12-cfr-628-appendix-a-2026-12-10
+  type: regulatory
+  citation: Appendix A to 12 CFR part 628
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=628&appendix=Appendix%20A%20to%20Part%20628
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/hvcre/pack/sources/12-cfr-628-appendix-a.xml
+  sha256: ca69f650c850856ed87e0ea709f77b7adf133265186931491df56a221766d3cc
+- id: ecfr-12-cfr-619-9025-2026-12-10
+  type: regulatory
+  citation: 12 CFR 619.9025
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=619&section=619.9025
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/hvcre/pack/sources/12-cfr-619-9025.xml
+  sha256: 3c982c2ca7b06dd1e3805e267cca7f1b8022eae6c0786a2129fc7721b32015e5
+- id: ecfr-12-cfr-613-3000-2026-12-10
+  type: regulatory
+  citation: 12 CFR 613.3000
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=613&section=613.3000
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/hvcre/pack/sources/12-cfr-613-3000.xml
+  sha256: 528ae40c1abc4cd266ac605c464009777df3989ec2b70dec15c6b09450696bc5
+- id: ecfr-12-cfr-614-4260-2026-12-10
+  type: regulatory
+  citation: 12 CFR 614.4260
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=614&section=614.4260
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/hvcre/pack/sources/12-cfr-614-4260.xml
+  sha256: f1f253d18f2e08e2f1beb1376559c88c4e8d16040b5d83932f7734b33bdffc79
+- id: fr-89-25117
+  type: regulatory
+  citation: 89 FR 25117
+  url: https://www.govinfo.gov/content/pkg/FR-2024-04-10/html/2024-07060.htm
+  retrieved_date: '2026-12-12'
+  issue_date: '2024-04-10'
+  local_path: compliance_mcp/hvcre/pack/sources/89-fr-25117.htm
+  sha256: bde7d8dc505b8974b73327eccf92772fd1881073ec2a380fa7b2585f11463d61
+- id: fca-hvcre-faq
+  type: institution_policy
+  citation: FCA examination guidance, questions and answers on risk-weighting HVCRE exposures (page updated 2026-03-05)
+  url: https://www.fca.gov/bank-oversight/guidance-faqs/risk-weighting-hvcre-exposures
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-03-05'
+  local_path: compliance_mcp/hvcre/pack/sources/fca-hvcre-faq.html
+  sha256: 10b6059111c7533d8d1a0258768783821e14b7c562503dc6a2c55dfcd5466de7

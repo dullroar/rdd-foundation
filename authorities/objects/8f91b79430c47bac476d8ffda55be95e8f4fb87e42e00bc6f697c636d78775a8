@@ -1,0 +1,60 @@
+id: hpml
+version: 0.3.6
+status: draft_engineering_review
+git_revision: uncommitted
+effective_date: "2026-10-07"
+files:
+  authorities: authorities.yaml
+  thresholds: thresholds.yaml
+  conforming_limits: conforming_limits.yaml
+  appraisal_exemption_amounts: appraisal_exemption_amounts.yaml
+  input_schema: input.schema.json
+  decision_record_schema: decision-record.schema.json
+sources:
+  - id: ecfr-12-cfr-1026-35-2026-10-07
+    type: regulatory
+    citation: "12 CFR 1026.35"
+    url: "https://www.ecfr.gov/api/versioner/v1/full/2026-10-07/title-12.xml?part=1026&section=1026.35"
+    retrieved_date: "2026-10-08"
+    issue_date: "2026-10-07"
+    local_path: "compliance_mcp/hpml/pack/sources/12-cfr-1026-35.xml"
+    sha256: aff13c044dacce6294921ab4c80d1383a3a7471ebde23d55086ce7856e88b0f2
+  - id: fhfa-2026-cll-release
+    type: regulatory
+    citation: "FHFA announces conforming loan limit values for 2026"
+    url: "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-values-for-2026"
+    retrieved_date: "2026-10-08"
+    issue_date: "2025-11-25"
+    local_path: "compliance_mcp/hpml/pack/sources/fhfa-2026-cll-release.html"
+    sha256: 7114490b083c3f9609f24b37081bc55f8a1398c8dfb623fb8879f00c8a16af7f
+  - id: pack-hpml-thresholds
+    type: institution_policy
+    citation: "HPML pack threshold window and spread schedule"
+    local_path: "compliance_mcp/hpml/pack/thresholds.yaml"
+    sha256: 47f3b4ef1171fd84b2391f7b6dacca3c9e2a8ad1f9c0c369b571b1020897c9b4
+  - id: pack-hpml-conforming-limits
+    type: reference_data
+    citation: "HPML pack conforming-limit baselines"
+    local_path: "compliance_mcp/hpml/pack/conforming_limits.yaml"
+    sha256: 4eafdf563b38912ca8bf4d2356d63f25fcaf9d32ea7a7fe716da764fe635316e
+  - id: pack-hpml-appraisal-exemption-amounts
+    type: reference_data
+    citation: "HPML pack small credit amount thresholds by year"
+    local_path: "compliance_mcp/hpml/pack/appraisal_exemption_amounts.yaml"
+    sha256: ad2dff0ec6b16d06e22f9215b5b2f507b30e87624de5e6d4d4818a06ab6981af
+  - id: ecfr-12-cfr-1026-supplement-i-2026-12-10
+    type: regulatory
+    citation: Supplement I to 12 CFR part 1026
+    url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1026&appendix=Supplement%20I%20to%20Part%201026
+    retrieved_date: '2026-12-12'
+    issue_date: '2026-12-10'
+    local_path: compliance_mcp/hpml/pack/sources/12-cfr-1026-supplement-i.xml
+    sha256: 1cb0c0e53e1d2d5b3a77f9b4f9c06e6a864ffbf1829b050e88f612148fa8d748
+  - id: ecfr-12-cfr-1026-2-2026-12-10
+    type: regulatory
+    citation: 12 CFR 1026.2
+    url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=1026&section=1026.2
+    retrieved_date: '2026-12-12'
+    issue_date: '2026-12-10'
+    local_path: compliance_mcp/hpml/pack/sources/12-cfr-1026-2.xml
+    sha256: 1c945d2eb7e2d7a9306a39a3aee99e639714d0be3ae91ac22090988ea0581b7e

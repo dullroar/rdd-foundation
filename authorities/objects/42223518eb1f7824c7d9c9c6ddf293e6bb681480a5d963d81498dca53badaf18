@@ -1,0 +1,26 @@
+policy_id: ybs-entity-attribution-policy
+policy_version: 0.2.0
+status: draft_engineering_review
+authority_note: >-
+  This is an explicit institution policy. It follows FCA FAQ question 4 of the
+  pinned FCA YBS FAQ (fca-ybs-faq). The FAQ leaves the criteria for a closely
+  held entity and for a material ownership interest to the institution. The
+  institution records them as the facts closely_held and
+  material_ownership_interest. Counsel must confirm this policy before a
+  production determination is relied upon.
+attribution:
+  required_roles:
+    - owner
+    - managing_member
+    - general_partner
+    - trustee
+    - operator
+    - controlling_person
+  entity_category_rule: one_owner_with_material_interest_qualifies
+  closely_held_rule: entity_that_is_not_closely_held_is_not_eligible
+  entity_income_rule: small_uses_the_gross_cash_farm_income_of_the_entity
+  primary_obligor_rule: loan_is_classified_from_its_primary_obligors
+  conflict_handling: review_required
+  documentation_handling: review_required_when_attribution_documentation_is_absent_or_insufficient
+  successor_and_reorganization_handling: review_required_unless_documented_attribution_is_supplied
+  trust_handling: trustee_and_controlling_person_must_be_explicitly_represented

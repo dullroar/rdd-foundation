@@ -1,0 +1,131 @@
+id: elig
+version: 0.1.7
+status: draft_engineering_review
+git_revision: uncommitted
+effective_date: '2026-12-09'
+files:
+  authorities: authorities.yaml
+  thresholds: thresholds.yaml
+  input_schema: input.schema.json
+  decision_record_schema: decision-record.schema.json
+sources:
+- id: ecfr-12-cfr-613-3000-2026-12-07
+  type: regulatory
+  citation: 12 CFR 613.3000
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=613&section=613.3000
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/elig/pack/sources/12-cfr-613-3000.xml
+  sha256: 528ae40c1abc4cd266ac605c464009777df3989ec2b70dec15c6b09450696bc5
+- id: ecfr-12-cfr-613-3005-2026-12-07
+  type: regulatory
+  citation: 12 CFR 613.3005
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=613&section=613.3005
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/elig/pack/sources/12-cfr-613-3005.xml
+  sha256: 69fd1583bc4dfd7064d1c26bb1c9c349b7f8698a55371ea23e79a596ab956d82
+- id: ecfr-12-cfr-613-3010-2026-12-07
+  type: regulatory
+  citation: 12 CFR 613.3010
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=613&section=613.3010
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/elig/pack/sources/12-cfr-613-3010.xml
+  sha256: 25675f6f64f489d035902e31b94b9092b5ea3527d432968186c12bf7f51c0322
+- id: ecfr-12-cfr-613-3020-2026-12-07
+  type: regulatory
+  citation: 12 CFR 613.3020
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=613&section=613.3020
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/elig/pack/sources/12-cfr-613-3020.xml
+  sha256: 8b3a47f8cb4c5877ae01b24aec3a5a51ace19d8faa85f2ccffe137009061e389
+- id: ecfr-12-cfr-613-3030-2026-12-07
+  type: regulatory
+  citation: 12 CFR 613.3030
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=613&section=613.3030
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/elig/pack/sources/12-cfr-613-3030.xml
+  sha256: 0ac596fc25c1c44a3244cb15bfbfcdecffb4d093344d520d633118151ae69f0b
+- id: ecfr-12-cfr-619-9025-2026-12-10
+  type: regulatory
+  citation: 12 CFR 619.9025
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=619&section=619.9025
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/elig/pack/sources/12-cfr-619-9025.xml
+  sha256: 3c982c2ca7b06dd1e3805e267cca7f1b8022eae6c0786a2129fc7721b32015e5
+- id: ecfr-12-cfr-619-9050-2026-12-10
+  type: regulatory
+  citation: 12 CFR 619.9050
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=619&section=619.9050
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/elig/pack/sources/12-cfr-619-9050.xml
+  sha256: 118b1771f64f97b9bd1eaa3f370d26224f24107fc4144403ce36d405e9bb5c93
+- id: ecfr-12-cfr-619-9060-2026-12-10
+  type: regulatory
+  citation: 12 CFR 619.9060
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=619&section=619.9060
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/elig/pack/sources/12-cfr-619-9060.xml
+  sha256: b2c776d17f6452e58b68c5dd397303cd591b09f7f19b8920084667a31cad379e
+- id: ecfr-12-cfr-619-9140-2026-12-10
+  type: regulatory
+  citation: 12 CFR 619.9140
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=619&section=619.9140
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/elig/pack/sources/12-cfr-619-9140.xml
+  sha256: fccd4dae1af859403592ab58ea761807b8173a78262f0f5326b6cf9b6e840fe4
+- id: ecfr-12-cfr-619-9020-2026-12-10
+  type: regulatory
+  citation: 12 CFR 619.9020
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=619&section=619.9020
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/elig/pack/sources/12-cfr-619-9020.xml
+  sha256: f56b30172210b88dc4a55d4dd282562a43878592adb615b13e392c21faaee98d
+- id: ecfr-12-cfr-614-4050-2026-12-10
+  type: regulatory
+  citation: 12 CFR 614.4050
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=614&section=614.4050
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/elig/pack/sources/12-cfr-614-4050.xml
+  sha256: 519cc3878323176db479491520c49ee191ac2592179c1cbc24f831751ed3e661
+- id: fr-62-4429
+  type: regulatory
+  citation: 62 FR 4429 (Jan. 30, 1997)
+  url: https://www.govinfo.gov/content/pkg/FR-1997-01-30/html/97-2058.htm
+  retrieved_date: '2026-12-12'
+  issue_date: ''
+  local_path: compliance_mcp/elig/pack/sources/62-fr-4429.htm
+  sha256: cd410f52610ba37d683a4ac68f867a42549eb195ab9e2d7dff8b85163dba519f
+- id: fr-73-30460
+  type: regulatory
+  citation: 73 FR 30460 (May 28, 2008)
+  url: https://www.govinfo.gov/content/pkg/FR-2008-05-28/html/E8-11742.htm
+  retrieved_date: '2026-12-12'
+  issue_date: ''
+  local_path: compliance_mcp/elig/pack/sources/73-fr-30460.htm
+  sha256: d219ba46d41803a4fb9fcfd0272e3864936922a9a79f21834b0792d2e649d62f
+- id: fr-66-28641
+  type: regulatory
+  citation: 66 FR 28641 (May 24, 2001)
+  url: https://www.govinfo.gov/content/pkg/FR-2001-05-24/html/01-13132.htm
+  retrieved_date: '2026-12-12'
+  issue_date: ''
+  local_path: compliance_mcp/elig/pack/sources/66-fr-28641.htm
+  sha256: b75f24f5b301ea9d786367d649fc90bf1252bb7defd42643da63e7fe796e141c
+- id: usc-12-2019
+  type: regulatory
+  citation: 12 U.S.C. 2019
+  url: https://www.govinfo.gov/content/pkg/USCODE-2024-title12/html/USCODE-2024-title12-chap23-subchapI-sec2019.htm
+  retrieved_date: '2026-12-12'
+  issue_date: ''
+  local_path: compliance_mcp/elig/pack/sources/12-usc-2019.htm
+  sha256: d7e67a4e0371fb3069c3702c5f503d6f9b920a1a93c7ad88102a50d88ab3cb57

@@ -1,0 +1,26 @@
+id: terr
+version: 0.4.0
+status: draft_engineering_review
+git_revision: uncommitted
+effective_date: '2026-12-09'
+files:
+  authorities: authorities.yaml
+  input_schema: input.schema.json
+  decision_record_schema: decision-record.schema.json
+sources:
+- id: ecfr-12-cfr-614-4070-2026-12-07
+  type: regulatory
+  citation: 12 CFR 614.4070
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-07/title-12.xml?part=614&section=614.4070
+  retrieved_date: '2026-12-09'
+  issue_date: '2026-12-07'
+  local_path: compliance_mcp/terr/pack/sources/12-cfr-614-4070.xml
+  sha256: 18de26a52638015223ac8a49bfd613dc4fccc36532f8214a5930195dcae8292e
+- id: ecfr-12-cfr-616-6200-2026-12-10
+  type: regulatory
+  citation: 12 CFR 616.6200
+  url: https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-12.xml?part=616&section=616.6200
+  retrieved_date: '2026-12-12'
+  issue_date: '2026-12-10'
+  local_path: compliance_mcp/terr/pack/sources/12-cfr-616-6200.xml
+  sha256: 1d3c6bbd6a5d9fdbbaff190cc2ae4ff81521ae9a529f9fcf5aed659c67940680

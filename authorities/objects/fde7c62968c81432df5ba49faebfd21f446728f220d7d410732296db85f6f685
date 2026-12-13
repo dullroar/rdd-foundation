@@ -1,0 +1,4 @@
+parameter,scope,value,type,unit,effective_from,effective_to,mark,source,decision
+pm_majority_ownership_pct,regulatory,50,Decimal,percent,2026-01-01,,V,12 CFR 613.3010(a); specification AR-10 (eligible borrowers own more than 50 percent),
+pm_minority_ownership_pct,regulatory,25,Decimal,percent,2026-01-01,,V,12 CFR 613.3010(a); specification AR-10 (eligible borrowers own at least 25 percent),
+pm_minority_throughput_pct,regulatory,20,Decimal,percent,2026-01-01,,V,12 CFR 613.3010(a); specification AR-10 (eligible owners supply 20 percent or more of throughput),
