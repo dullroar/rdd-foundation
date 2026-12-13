@@ -15,7 +15,7 @@ hmda-fig-2026,yes,reference,2026 HMDA filing instructions,https://ffiec.cfpb.gov
 hmda-fig-2027,yes,reference,2027 HMDA filing instructions,https://ffiec.cfpb.gov/documentation/fig/2027/overview,2027 instructions and code lists
 nfip-61-6,yes,authority,44 CFR 61.6,https://www.ecfr.gov/api/versioner/v1/full/2026-12-10/title-44.xml?section=61.6,Flood limits and scope
 apor-2027-02,no,reference,February 2027 APOR table,https://www.ffiec.gov/ratespread/aportables.htm,Future data; unsupported until acquired and rights reviewed
-apor-methodology,yes,reference,FFIEC rate spread methodology,https://ffiec.cfpb.gov/tools/rate-spread/methodology,Methodology is not a dated APOR table
+apor-methodology,yes,reference,CFPB APOR methodology April 2023,https://files.consumerfinance.gov/f/documents/cfpb_methodology-for-determining-average-prime-offer-rates_2023-04.pdf,Methodology is not weekly observations or a grant of survey reuse rights
 apor-legacy,no,reference,FFIEC legacy APOR tables,https://www.ffiec.gov/ratespread/aportables.htm,Manual builder source; rights and historical coverage need review
 rate-spread-api,no,reference,CFPB FFIEC rate spread API,https://ffiec.cfpb.gov/documentation/api/rate-spread/,Manual builder source; API documentation is not the dated table
 fhfa-national-2026,no,reference,FHFA 2026 national limit release,https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-values-for-2026,LOS annual table source; Compliance historical snapshot is preserved
