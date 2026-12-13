@@ -1,6 +1,6 @@
 ---
 id: 03b-dated-sources
-status: pending
+status: done
 depends_on: [03a-fca-pdfs]
 touches:
   - authorities/**
@@ -10,9 +10,9 @@ lane: none
 gate: python3 scripts/rdd_sources.py --check && python3 -c 'import json; from pathlib import Path; ids = set(row["request_id"] for row in json.loads(Path("authorities/index.json").read_bytes())["requests"] if row["status"] == "acquired"); assert {"fhfa-county-2026", "hmda-1003-5", "hmda-1003-5-interpretations", "federal-holidays-6103", "hvcre-ltv-correction-2026"} <= ids'
 requirements: [R1]
 agent: operator
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: operator
+claimed_at: "2026-12-13T19:36:09Z"
+evidence: gate passed 2026-12-13 (operator step, driver-verified)
 ---
 
 # Add dated limit and reporting sources
