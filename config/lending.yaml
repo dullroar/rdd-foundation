@@ -12,6 +12,105 @@ settings:
     operator: le
     minimum: "0"
     rows:
+      - id: hpml-appraisal-2015
+        start: "2015-01-01"
+        end: "2016-01-01"
+        reference: ecfr-12-cfr-1026-supplement-i-2026-12-10
+        status: known
+        value: "25500"
+        rationale: "12 CFR 1026.35(c)(2)(ii), comment 3; historical annual amount."
+        review: "source checked; counsel review required"
+        predecessor: ""
+      - id: hpml-appraisal-2016
+        start: "2016-01-01"
+        end: "2017-01-01"
+        reference: ecfr-12-cfr-1026-supplement-i-2026-12-10
+        status: known
+        value: "25500"
+        rationale: "12 CFR 1026.35(c)(2)(ii), comment 3; historical annual amount."
+        review: "source checked; counsel review required"
+        predecessor: "hpml-appraisal-2015"
+      - id: hpml-appraisal-2017
+        start: "2017-01-01"
+        end: "2018-01-01"
+        reference: ecfr-12-cfr-1026-supplement-i-2026-12-10
+        status: known
+        value: "25500"
+        rationale: "12 CFR 1026.35(c)(2)(ii), comment 3; historical annual amount."
+        review: "source checked; counsel review required"
+        predecessor: "hpml-appraisal-2016"
+      - id: hpml-appraisal-2018
+        start: "2018-01-01"
+        end: "2019-01-01"
+        reference: ecfr-12-cfr-1026-supplement-i-2026-12-10
+        status: known
+        value: "26000"
+        rationale: "12 CFR 1026.35(c)(2)(ii), comment 3; historical annual amount."
+        review: "source checked; counsel review required"
+        predecessor: "hpml-appraisal-2017"
+      - id: hpml-appraisal-2019
+        start: "2019-01-01"
+        end: "2020-01-01"
+        reference: ecfr-12-cfr-1026-supplement-i-2026-12-10
+        status: known
+        value: "26700"
+        rationale: "12 CFR 1026.35(c)(2)(ii), comment 3; historical annual amount."
+        review: "source checked; counsel review required"
+        predecessor: "hpml-appraisal-2018"
+      - id: hpml-appraisal-2020
+        start: "2020-01-01"
+        end: "2021-01-01"
+        reference: ecfr-12-cfr-1026-supplement-i-2026-12-10
+        status: known
+        value: "27200"
+        rationale: "12 CFR 1026.35(c)(2)(ii), comment 3; historical annual amount."
+        review: "source checked; counsel review required"
+        predecessor: "hpml-appraisal-2019"
+      - id: hpml-appraisal-2021
+        start: "2021-01-01"
+        end: "2022-01-01"
+        reference: ecfr-12-cfr-1026-supplement-i-2026-12-10
+        status: known
+        value: "27200"
+        rationale: "12 CFR 1026.35(c)(2)(ii), comment 3; historical annual amount."
+        review: "source checked; counsel review required"
+        predecessor: "hpml-appraisal-2020"
+      - id: hpml-appraisal-2022
+        start: "2022-01-01"
+        end: "2023-01-01"
+        reference: ecfr-12-cfr-1026-supplement-i-2026-12-10
+        status: known
+        value: "28500"
+        rationale: "12 CFR 1026.35(c)(2)(ii), comment 3; historical annual amount."
+        review: "source checked; counsel review required"
+        predecessor: "hpml-appraisal-2021"
+      - id: hpml-appraisal-2023
+        start: "2023-01-01"
+        end: "2024-01-01"
+        reference: ecfr-12-cfr-1026-supplement-i-2026-12-10
+        status: known
+        value: "31000"
+        rationale: "12 CFR 1026.35(c)(2)(ii), comment 3; historical annual amount."
+        review: "source checked; counsel review required"
+        predecessor: "hpml-appraisal-2022"
+      - id: hpml-appraisal-2024
+        start: "2024-01-01"
+        end: "2025-01-01"
+        reference: ecfr-12-cfr-1026-supplement-i-2026-12-10
+        status: known
+        value: "32400"
+        rationale: "12 CFR 1026.35(c)(2)(ii), comment 3; historical annual amount."
+        review: "source checked; counsel review required"
+        predecessor: "hpml-appraisal-2023"
+      - id: hpml-appraisal-2025
+        start: "2025-01-01"
+        end: "2026-01-01"
+        reference: ecfr-12-cfr-1026-supplement-i-2026-12-10
+        status: known
+        value: "33500"
+        rationale: "12 CFR 1026.35(c)(2)(ii), comment 3; historical annual amount."
+        review: "source checked; counsel review required"
+        predecessor: "hpml-appraisal-2024"
       - id: hpml-appraisal-2026
         start: "2026-01-01"
         end: "2027-01-01"
@@ -19,7 +118,7 @@ settings:
         value: "34200"
         rationale: "12 CFR 1026.35(c)(2)(ii), comment 3.xiii. Use amount at consummation."
         review: "source checked; counsel review required"
-        predecessor: ""
+        predecessor: hpml-appraisal-2025
       - id: hpml-appraisal-2027
         start: "2027-01-01"
         end: "2028-01-01"
@@ -169,6 +268,26 @@ settings:
         status: known
         value: {first_lien_at_or_below_limit: "1.5", first_lien_above_limit: "2.5", subordinate_lien: "3.5", unit: percentage_point, operator: ge}
         rationale: "12 CFR 1026.35(a)(1). Compare APR with APOR as of rate set; compare principal at consummation with the applicable Freddie Mac limit in effect when the rate is set. The archive confirms this snapshot date only."
+        review: "source checked; counsel review required"
+        predecessor: ""
+  - key: hpml.resale_appraisal_conditions
+    kind: law
+    type: table
+    unit: none
+    selector: event_date
+    scope: hpml_resale_appraisal
+    reference: ecfr-12-cfr-1026-35-2026-10-07
+    consumers: [los, compliance]
+    tests: [hpml-resale-appraisal-boundaries]
+    rows:
+      - id: hpml-resale-snapshot
+        start: "2026-10-07"
+        end: "2026-10-08"
+        status: known
+        value:
+          - {days_min: "0", days_max: "90", increase_percent: "10", increase_operator: gt}
+          - {days_min: "91", days_max: "180", increase_percent: "20", increase_operator: gt}
+        rationale: "12 CFR 1026.35(c)(4)(i). Compare the seller acquisition and consumer agreement dates and the two actual prices. Other conditions and proof requirements remain separate. The archive proves this snapshot date only."
         review: "source checked; counsel review required"
         predecessor: ""
   - key: hpml.fhfa.national_one_unit
@@ -325,4 +444,544 @@ settings:
           - {property: nonresidential, coverage: contents, maximum_usd: "500000"}
         rationale: "44 CFR 61.6(a), Table 1. This is the Regular Program only. Table notes and aggregation rules also apply. The archive confirms this snapshot date only."
         review: "source checked; counsel review required"
+        predecessor: ""
+  - key: ybs.fca.small_income_guidance
+    kind: guidance
+    type: object
+    unit: none
+    selector: origination_date
+    scope: ybs_small
+    reference: ybs-bl-040
+    consumers: [los, compliance]
+    tests: [ybs-guidance-income-boundary]
+    rows:
+      - id: ybs-guidance-2024
+        start: "2024-01-01"
+        end: "2025-01-01"
+        status: known
+        value: {amount_usd: "350000", operator: lt, measure: gross_cash_farm_income, accrual_fallback: "when cash basis information is unavailable"}
+        rationale: "FCA BL-040 revised 2023-12-29, YBS definitions and footnote 2. From 2024 the measure changes from gross sales to gross cash farm income. This bounded record does not establish later amendments."
+        review: "source checked; lender adoption and counsel review are separate"
+        predecessor: ""
+  - key: hvcre.fca.implementation_guidance
+    kind: guidance
+    type: object
+    unit: none
+    selector: origination_date
+    scope: hvcre_fca_implementation
+    reference: hvcre-memo
+    consumers: [los, compliance]
+    tests: [hvcre-guidance-implementation]
+    rows:
+      - id: hvcre-fca-guidance-2026
+        start: "2026-01-01"
+        end: "2027-01-01"
+        status: known
+        value: {implementation_date: "2026-01-01", prior_loans: "not subject to HVCRE risk weight", material_change: "reevaluate as new exposure when conditions in footnote 1 apply"}
+        rationale: "FCA informational memorandum 2024-10-16, page 1 and footnote 1. Retain the separate 2025 rule exclusion. The statement on changes after the implementation date requires exact-day review."
+        review: "source checked; lender adoption and counsel review are separate"
+        predecessor: ""
+  - key: hvcre.definition.conditions
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: hvcre_definition
+    reference: ecfr-12-cfr-628-2-2026-10-07
+    consumers: [los, compliance]
+    tests: [hvcre-definition-boundaries]
+    rows:
+      - id: hvcre-definition-snapshot
+        start: "2026-10-07"
+        end: "2026-10-08"
+        status: known
+        value: {small_loan_usd: "500000", small_loan_operator: lt, contributed_capital_percent: "15", contributed_capital_operator: ge, dwelling_share_percent: "50", dwelling_share_operator: ge, origination_exclusion_before: "2025-01-01"}
+        rationale: "12 CFR 628.2 HVCRE definition (2)(i), (2)(iv), (2)(v), and (3). Capital must satisfy the timing, source and retention conditions. The archive proves this snapshot only. The separate FCA memorandum has an implementation date and a material-change condition."
+        review: "source checked; counsel review required"
+        predecessor: ""
+  - key: hvcre.appendix_a.credit_enhancement
+    kind: law
+    type: object
+    unit: none
+    selector: origination_date
+    scope: hvcre_owner_occupied_home_equity
+    reference: ecfr-12-cfr-628-appendix-a-2026-12-10
+    consumers: [compliance]
+    tests: [hvcre-ltv-credit-enhancement]
+    rows:
+      - id: hvcre-credit-enhancement-snapshot
+        start: "2026-12-10"
+        end: "2026-12-11"
+        status: known
+        value: {base_ltv_percent: "85", private_mortgage_insurance: "amount above 85 percent must be covered", government_guarantee_ltv_percent: "97"}
+        rationale: "12 CFR part 628 Appendix A Table A footnote 2. Apply only to the owner-occupied one-to-four family and home-equity row and check the terms of the insurance or guarantee. Archive proves this snapshot date only."
+        review: "source checked; counsel review required"
+        predecessor: ""
+  - key: llim.exposure_and_base
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: fca_lending_limit
+    reference: ecfr-12-cfr-614-4353-2026-12-07
+    consumers: [los, compliance]
+    tests: [llim-exposure-and-base]
+    rows:
+      - id: llim-exposure-snapshot
+        start: "2026-12-07"
+        end: "2026-12-08"
+        status: known
+        value: {exposure: "consolidated outstanding loans and undisbursed commitments", base: "monthly lending and leasing limit base at preceding month end", operator: gt, percent: "15"}
+        rationale: "12 CFR 614.4353(a) and 614.4351(a)-(b). Attribution and exceptions require separate facts. See also source ecfr-12-cfr-614-4351-2026-12-07. Archive proves this snapshot date only."
+        review: "source checked; counsel review required"
+        predecessor: ""
+  - key: fzd.coverage_minimum
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: fca_flood_coverage
+    reference: ecfr-12-cfr-614-4930-2026-10-07
+    consumers: [los, compliance]
+    tests: [fzd-coverage-minimum]
+    rows:
+      - id: fzd-coverage-snapshot
+        start: "2026-10-07"
+        end: "2026-10-08"
+        status: known
+        value: {amount: "lesser of outstanding principal and maximum available NFIP coverage for the particular property", condition: "covered building or mobile home in a special flood hazard area where flood insurance is available"}
+        rationale: "12 CFR 614.4930(a). Check covered property and applicable coverage separately. Do not infer a negative fact from missing insurance data. The archive proves this snapshot date only."
+        review: "source checked; counsel review required"
+        predecessor: ""
+  - key: ecoa.valuation_copy_requirements
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: ecoa_first_lien_dwelling
+    reference: reg-b-1002-14
+    consumers: [los, compliance]
+    tests: [ecoa-valuation-copy-timing]
+    rows:
+      - id: ecoa-valuation-snapshot
+        start: "2026-12-10"
+        end: "2026-12-11"
+        status: known
+        value: {notice_business_days: "3", delivery: "promptly on completion or three business days before consummation or account opening whichever is earlier", waiver: "timing waiver subject to paragraph (a)(1), including clerical revision exception", waived_no_closing_days: "30", waived_no_closing_trigger: "creditor determines consummation or account opening will not occur"}
+        rationale: "12 CFR 1002.14(a)(1), (2), and (4). Requirements apply to incomplete, withdrawn or denied applications. The 30-day clause in (a)(1) expressly addresses a waived transaction that does not close. This does not replace prompt delivery. Archive proves this snapshot only."
+        review: "source checked; compare notice clock scope and seek counsel review"
+        predecessor: ""
+  - key: trid.loan_estimate_timing
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: trid_loan_estimate
+    reference: ecfr-12-cfr-1026-19-2026-10-07
+    consumers: [los, compliance]
+    tests: [trid-loan-estimate-timing]
+    rows:
+      - id: trid-loan-estimate-snapshot
+        start: "2026-10-07"
+        end: "2026-10-08"
+        status: known
+        value: {application_notice_business_days: "3", application_calendar: creditor_open_for_substantially_all_business, before_consummation_business_days: "7", before_consummation_calendar: precise, act: deliver_or_place_in_mail}
+        rationale: "12 CFR 1026.19(e)(1)(iii)(A) and (B), and 1026.2(a)(6). Applicability and exceptions are separate. Sending or mailing does not establish receipt. The archive proves this snapshot date only."
+        review: "source checked; counsel review required"
+        predecessor: ""
+  - key: ecoa.action_notice_timing
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: ecoa_action_notice
+    reference: ecfr-12-cfr-1002-9-2026-10-07
+    consumers: [los, compliance]
+    tests: [ecoa-action-notice-timing]
+    rows:
+      - id: ecoa-action-notice-snapshot
+        start: "2026-10-07"
+        end: "2026-10-08"
+        status: known
+        value: {completed_application_days: "30", completed_application_trigger: receipt_of_completed_application, counteroffer_days: "90", counteroffer_trigger: notification_of_counteroffer, counteroffer_condition: not_expressly_accepted_or_used, unit: calendar_day}
+        rationale: "12 CFR 1002.9(a)(1)(i) and (iv). Other application states and business-credit exceptions require their own assessment. The archive proves this snapshot date only."
+        review: "source checked; counsel review required"
+        predecessor: ""
+  - key: deadline.dl_04.row_4
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: native_deadline
+    reference: ecfr-12-cfr-1026-19-2026-10-07
+    consumers: [los]
+    tests: [deadline-source-crosswalk]
+    rows:
+      - id: dl_04-row-4-snapshot
+        start: "2026-10-07"
+        end: "2026-10-08"
+        status: known
+        value: {native_id: "DL-04", clock: "3 business days", legal_event: "sufficient information establishing a permissible revision reason", condition: "Applies when revised estimate is used for good-faith analysis; revised Closing Disclosure can be used subject to timing."}
+        rationale: "12 CFR 1026.19(e)(4)(i)-(ii); DIV8/P[65], DIV8/P[66]. Applies when revised estimate is used for good-faith analysis; revised Closing Disclosure can be used subject to timing. Archive proves this snapshot date only."
+        review: "source checked; consumer event and calendar need review"
+        predecessor: ""
+  - key: deadline.dl_04_receipt.row_5
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: native_deadline
+    reference: ecfr-12-cfr-1026-19-2026-10-07
+    consumers: [los]
+    tests: [deadline-source-crosswalk]
+    rows:
+      - id: dl_04_receipt-row-5-snapshot
+        start: "2026-10-07"
+        end: "2026-10-08"
+        status: known
+        value: {native_id: "DL-04 receipt", clock: "4 business days", legal_event: "receipt before consummation", condition: "Revised Loan Estimate cannot be provided on or after Closing Disclosure; receipt presumption is separate."}
+        rationale: "12 CFR 1026.19(e)(4)(ii); DIV8/P[66]. Revised Loan Estimate cannot be provided on or after Closing Disclosure; receipt presumption is separate. Archive proves this snapshot date only."
+        review: "source checked; consumer event and calendar need review"
+        predecessor: ""
+  - key: deadline.dl_05.row_6
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: native_deadline
+    reference: ecfr-12-cfr-1026-19-2026-10-07
+    consumers: [los]
+    tests: [deadline-source-crosswalk]
+    rows:
+      - id: dl_05-row-6-snapshot
+        start: "2026-10-07"
+        end: "2026-10-08"
+        status: known
+        value: {native_id: "DL-05", clock: "3 business days", legal_event: "consumer receipt before consummation", condition: "Exceptions and the business-day definition remain material."}
+        rationale: "12 CFR 1026.19(f)(1)(ii)(A); DIV8/P[68]. Exceptions and the business-day definition remain material. Archive proves this snapshot date only."
+        review: "source checked; consumer event and calendar need review"
+        predecessor: ""
+  - key: deadline.dl_06.row_7
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: native_deadline
+    reference: ecfr-12-cfr-1026-19-2026-10-07
+    consumers: [los]
+    tests: [deadline-source-crosswalk]
+    rows:
+      - id: dl_06-row-7-snapshot
+        start: "2026-10-07"
+        end: "2026-10-08"
+        status: known
+        value: {native_id: "DL-06", clock: "3 business days", legal_event: "consumer receipt before consummation", condition: "Only listed inaccurate APR, product or added prepayment penalty changes restart the wait."}
+        rationale: "12 CFR 1026.19(f)(2)(ii); DIV8/P[74], DIV8/P[75], DIV8/P[76], DIV8/P[77], DIV8/P[68]. Only listed inaccurate APR, product or added prepayment penalty changes restart the wait. Archive proves this snapshot date only."
+        review: "source checked; consumer event and calendar need review"
+        predecessor: ""
+  - key: deadline.dl_07a.row_8
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: native_deadline
+    reference: ecfr-12-cfr-1026-19-2026-10-07
+    consumers: [los]
+    tests: [deadline-source-crosswalk]
+    rows:
+      - id: dl_07a-row-8-snapshot
+        start: "2026-10-07"
+        end: "2026-10-08"
+        status: known
+        value: {native_id: "DL-07a", clock: "60 calendar days", legal_event: "consummation", condition: "Refund excess and deliver or mail correction; keep both acts distinct."}
+        rationale: "12 CFR 1026.19(f)(2)(v); DIV8/P[80]. Refund excess and deliver or mail correction; keep both acts distinct. Archive proves this snapshot date only."
+        review: "source checked; consumer event and calendar need review"
+        predecessor: ""
+  - key: deadline.dl_07b.row_9
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: native_deadline
+    reference: ecfr-12-cfr-1026-19-2026-10-07
+    consumers: [los]
+    tests: [deadline-source-crosswalk]
+    rows:
+      - id: dl_07b-row-9-snapshot
+        start: "2026-10-07"
+        end: "2026-10-08"
+        status: known
+        value: {native_id: "DL-07b", clock: "30 days", legal_event: "receipt of sufficient information about qualifying event", condition: "Event must occur during 30 days after consummation and change amount actually paid."}
+        rationale: "12 CFR 1026.19(f)(2)(iii); DIV8/P[78]. Event must occur during 30 days after consummation and change amount actually paid. Archive proves this snapshot date only."
+        review: "source checked; consumer event and calendar need review"
+        predecessor: ""
+  - key: deadline.dl_09.row_4
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: native_deadline
+    reference: ecfr-12-cfr-1002-9-2026-10-07
+    consumers: [los]
+    tests: [deadline-source-crosswalk]
+    rows:
+      - id: dl_09-row-4-snapshot
+        start: "2026-10-07"
+        end: "2026-10-08"
+        status: known
+        value: {native_id: "DL-09", clock: "30 days", legal_event: "receipt of incomplete application", condition: "Only matters applicant can complete; notice of action or incompleteness is an alternative."}
+        rationale: "12 CFR 1002.9(c)(1); DIV8/P[19], DIV8/P[20], DIV8/P[21]. Only matters applicant can complete; notice of action or incompleteness is an alternative. Archive proves this snapshot date only."
+        review: "source checked; consumer event and calendar need review"
+        predecessor: ""
+  - key: deadline.dl_09a.row_5
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: native_deadline
+    reference: ecfr-12-cfr-1002-9-2026-10-07
+    consumers: [los]
+    tests: [deadline-source-crosswalk]
+    rows:
+      - id: dl_09a-row-5-snapshot
+        start: "2026-10-07"
+        end: "2026-10-08"
+        status: known
+        value: {native_id: "DL-09a", clock: "reasonable period", legal_event: "notice specifies missing information", condition: "The regulation does not set one numeric period; a fixed number requires separate policy."}
+        rationale: "12 CFR 1002.9(c)(2); DIV8/P[22]. The regulation does not set one numeric period; a fixed number requires separate policy. Archive proves this snapshot date only."
+        review: "source checked; consumer event and calendar need review"
+        predecessor: ""
+  - key: deadline.dl_09a.row_6
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: native_deadline
+    reference: ecfr-12-cfr-1002-9-2026-10-07
+    consumers: [los]
+    tests: [deadline-source-crosswalk]
+    rows:
+      - id: dl_09a-row-6-snapshot
+        start: "2026-10-07"
+        end: "2026-10-08"
+        status: known
+        value: {native_id: "DL-09a", clock: "reasonable period", legal_event: "notice specifies missing information", condition: "This is the alternate native trigger for the same duty; avoid double-counting."}
+        rationale: "12 CFR 1002.9(c)(2); DIV8/P[22]. This is the alternate native trigger for the same duty; avoid double-counting. Archive proves this snapshot date only."
+        review: "source checked; consumer event and calendar need review"
+        predecessor: ""
+  - key: deadline.dl_11.row_8
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: native_deadline
+    reference: ecfr-12-cfr-1002-9-2026-10-07
+    consumers: [los]
+    tests: [deadline-source-crosswalk]
+    rows:
+      - id: dl_11-row-8-snapshot
+        start: "2026-10-07"
+        end: "2026-10-08"
+        status: known
+        value: {native_id: "DL-11", clock: "30 days", legal_event: "request for reasons", condition: "Applicant must request within 60 days of notification; oral and written confirmation duties differ."}
+        rationale: "12 CFR 1002.9(a)(2)(ii); DIV8/P[8]. Applicant must request within 60 days of notification; oral and written confirmation duties differ. Archive proves this snapshot date only."
+        review: "source checked; consumer event and calendar need review"
+        predecessor: ""
+  - key: deadline.dl_15.row_16
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: native_deadline
+    reference: ecfr-12-cfr-1026-35-2026-10-07
+    consumers: [los]
+    tests: [deadline-source-crosswalk]
+    rows:
+      - id: dl_15-row-16-snapshot
+        start: "2026-10-07"
+        end: "2026-10-08"
+        status: known
+        value: {native_id: "DL-15", clock: "3 business days", legal_event: "application receipt or later determination of HPML subject to appraisal rules", condition: "The later-determination legal trigger is distinct from the native EV-03 fallback."}
+        rationale: "12 CFR 1026.35(c)(5)(i)-(ii); DIV8/P[102], DIV8/P[103]. The later-determination legal trigger is distinct from the native EV-03 fallback. Archive proves this snapshot date only."
+        review: "source checked; consumer event and calendar need review"
+        predecessor: ""
+  - key: deadline.dl_16.row_17
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: native_deadline
+    reference: ecfr-12-cfr-1026-35-2026-10-07
+    consumers: [los]
+    tests: [deadline-source-crosswalk]
+    rows:
+      - id: dl_16-row-17-snapshot
+        start: "2026-10-07"
+        end: "2026-10-08"
+        status: known
+        value: {native_id: "DL-16", clock: "3 business days or 30 days", legal_event: "before consummation or after determination no consummation", condition: "Subject to appraisal rule and exceptions; a Regulation B waiver does not itself waive this duty."}
+        rationale: "12 CFR 1026.35(c)(6); DIV8/P[104], DIV8/P[105], DIV8/P[106], DIV8/P[107]. Subject to appraisal rule and exceptions; a Regulation B waiver does not itself waive this duty. Archive proves this snapshot date only."
+        review: "source checked; consumer event and calendar need review"
+        predecessor: ""
+  - key: deadline.dl_16_waiting.row_18
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: native_deadline
+    reference: ecfr-12-cfr-1026-35-2026-10-07
+    consumers: [los]
+    tests: [deadline-source-crosswalk]
+    rows:
+      - id: dl_16_waiting-row-18-snapshot
+        start: "2026-10-07"
+        end: "2026-10-08"
+        status: known
+        value: {native_id: "DL-16 waiting", clock: "3 business days", legal_event: "before consummation", condition: "Determine applicable legal definition of business day independently of native BD-G label."}
+        rationale: "12 CFR 1026.35(c)(6)(ii)(A); DIV8/P[104], DIV8/P[105], DIV8/P[106]. Determine applicable legal definition of business day independently of native BD-G label. Archive proves this snapshot date only."
+        review: "source checked; consumer event and calendar need review"
+        predecessor: ""
+  - key: deadline.dl_16_not_closed.row_19
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: native_deadline
+    reference: ecfr-12-cfr-1026-35-2026-10-07
+    consumers: [los]
+    tests: [deadline-source-crosswalk]
+    rows:
+      - id: dl_16_not_closed-row-19-snapshot
+        start: "2026-10-07"
+        end: "2026-10-08"
+        status: known
+        value: {native_id: "DL-16 not closed", clock: "30 days", legal_event: "creditor determination no consummation", condition: "Confirm native event is the actual determination event."}
+        rationale: "12 CFR 1026.35(c)(6)(ii)(B); DIV8/P[104], DIV8/P[105], DIV8/P[107]. Confirm native event is the actual determination event. Archive proves this snapshot date only."
+        review: "source checked; consumer event and calendar need review"
+        predecessor: ""
+  - key: deadline.dl_18.row_20
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: native_deadline
+    reference: ecfr-12-cfr-617-7300-2026-12-07
+    consumers: [los]
+    tests: [deadline-source-crosswalk]
+    rows:
+      - id: dl_18-row-20-snapshot
+        start: "2026-12-07"
+        end: "2026-12-08"
+        status: known
+        value: {native_id: "DL-18", clock: "prompt", legal_event: "decision on application", condition: "Source does not supply a fixed number; lender target is separate from legal promptness."}
+        rationale: "12 CFR 617.7300; DIV8/P[1]. Source does not supply a fixed number; lender target is separate from legal promptness. Archive proves this snapshot date only."
+        review: "source checked; consumer event and calendar need review"
+        predecessor: ""
+  - key: deadline.dl_19.row_21
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: native_deadline
+    reference: ecfr-12-cfr-617-7300-2026-12-07
+    consumers: [los]
+    tests: [deadline-source-crosswalk]
+    rows:
+      - id: dl_19-row-21-snapshot
+        start: "2026-12-07"
+        end: "2026-12-08"
+        status: known
+        value: {native_id: "DL-19", clock: "30 days", legal_event: "applicant receives lender notice", condition: "Source text describes notice of applicant request deadline; actual receipt evidence matters."}
+        rationale: "12 CFR 617.7300(c); DIV8/P[4]. Source text describes notice of applicant request deadline; actual receipt evidence matters. Archive proves this snapshot date only."
+        review: "source checked; consumer event and calendar need review"
+        predecessor: ""
+  - key: deadline.dl_20.row_22
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: native_deadline
+    reference: ecfr-12-cfr-617-7310-2026-12-07
+    consumers: [los]
+    tests: [deadline-source-crosswalk]
+    rows:
+      - id: dl_20-row-22-snapshot
+        start: "2026-12-07"
+        end: "2026-12-08"
+        status: known
+        value: {native_id: "DL-20", clock: "15 days", legal_event: "before committee meeting", condition: "Native trigger is scheduling, but due date is relative to the meeting; do not substitute days after scheduling."}
+        rationale: "12 CFR 617.7310(a); DIV8/P[1]. Native trigger is scheduling, but due date is relative to the meeting; do not substitute days after scheduling. Archive proves this snapshot date only."
+        review: "source checked; consumer event and calendar need review"
+        predecessor: ""
+  - key: deadline.dl_21.row_23
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: native_deadline
+    reference: ecfr-12-cfr-617-7310-2026-12-07
+    consumers: [los]
+    tests: [deadline-source-crosswalk]
+    rows:
+      - id: dl_21-row-23-snapshot
+        start: "2026-12-07"
+        end: "2026-12-08"
+        status: known
+        value: {native_id: "DL-21", clock: "30 days", legal_event: "after the meeting", condition: "Native scheduling trigger must not replace the actual meeting date; written notice must be prompt."}
+        rationale: "12 CFR 617.7310(e); DIV8/P[8]. Native scheduling trigger must not replace the actual meeting date; written notice must be prompt. Archive proves this snapshot date only."
+        review: "source checked; consumer event and calendar need review"
+        predecessor: ""
+  - key: deadline.dl_22.row_24
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: native_deadline
+    reference: ecfr-12-cfr-617-7310-2026-12-07
+    consumers: [los]
+    tests: [deadline-source-crosswalk]
+    rows:
+      - id: dl_22-row-24-snapshot
+        start: "2026-12-07"
+        end: "2026-12-08"
+        status: known
+        value: {native_id: "DL-22", clock: "30 days", legal_event: "request for independent collateral evaluation", condition: "Three approved independent evaluators; other appraisal standards apply."}
+        rationale: "12 CFR 617.7310(d)(1); DIV8/P[5]. Three approved independent evaluators; other appraisal standards apply. Archive proves this snapshot date only."
+        review: "source checked; consumer event and calendar need review"
+        predecessor: ""
+  - key: deadline.dl_23.row_25
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: native_deadline
+    reference: ecfr-12-cfr-617-7310-2026-12-07
+    consumers: [los]
+    tests: [deadline-source-crosswalk]
+    rows:
+      - id: dl_23-row-25-snapshot
+        start: "2026-12-07"
+        end: "2026-12-08"
+        status: known
+        value: {native_id: "DL-23", clock: "30 days", legal_event: "receipt of approved evaluator names", condition: "Written contract for services; completion within reasonable time."}
+        rationale: "12 CFR 617.7310(d)(2); DIV8/P[6]. Written contract for services; completion within reasonable time. Archive proves this snapshot date only."
+        review: "source checked; consumer event and calendar need review"
+        predecessor: ""
+  - key: deadline.dl_31.row_26
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: native_deadline
+    reference: ecfr-12-cfr-1003-4-2026-10-07
+    consumers: [los]
+    tests: [deadline-source-crosswalk]
+    rows:
+      - id: dl_31-row-26-snapshot
+        start: "2026-10-07"
+        end: "2026-10-08"
+        status: known
+        value: {native_id: "DL-31", clock: "30 calendar days", legal_event: "end of calendar quarter of final action", condition: "Native final-action trigger must use the end of its quarter, not 30 days from action."}
+        rationale: "12 CFR 1003.4(f); DIV8/P[84]. Native final-action trigger must use the end of its quarter, not 30 days from action. Archive proves this snapshot date only."
+        review: "source checked; consumer event and calendar need review"
         predecessor: ""

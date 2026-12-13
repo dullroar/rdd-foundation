@@ -33,29 +33,32 @@ The exact Bash gate is in the header. Use isolated temporary files and synthetic
 
 ## Resume notes
 
-Partial work only. The registry has initial HPML, ATR, TRID calendar, FHFA,
-FCA lending limit, flood, NFIP and HVCRE records. Snapshot records cover only
-the captured day when legal effective dates are not proved. The FHFA county
-record points to the 2027 archived object and requires an area and unit count.
-The general creditor-office calendar is not a legal-holiday calendar. APOR
-observations remain unsupported. D06 and D25 still need the missing original
-FCA documents. Counsel must review legal readings and calendar windows.
+Partial work only. The predecessor schema supports `reference_data`. Both FCA
+PDF requests are acquired. The registry separates FCA guidance from lender
+adoption and retains the material-change condition. A source snapshot alone
+does not establish a full legal effective period. Counsel must review scope,
+dates and calendar choices. APOR observations remain unsupported.
 
-The census has 146,528 sites. Only two HPML annual table amount cells have
-explicit dispositions. All other sites remain unreviewed. `reconcile.py`
-reports them; it does not classify them by hash or path. Continue with the
-native readers, structured data, code, comparisons, fallback and prose. Extend
-the crosswalk, source checks and boundary tests. Do not treat the partial tests
-as proof of the acceptance requirements.
+The selected review boundary is documented in `foundation/reconcile.py` and
+checked against the frozen census. It includes 63 LOS regulatory seed values,
+533 Compliance seed leaves, 55 annual cells, 102 holiday cells, 649 deadline
+cells and nine named HPML code sites. Of 1,411 sites, 158 map to settings, 144
+are for policy review, 379 are metadata and 730 remain unresolved. The full
+census has 146,528 sites; the rest are not silently classified as regulatory
+or nonregulatory. In particular, other HPML and HVCRE code, Compliance rule
+implementations and native reference tables need review. The gate detects a
+missing selected site, stale value digest and a source not named by its mapped
+setting. It does not prove that all regulatory candidates are selected.
 
-The registry schema has no `reference_data` kind. FHFA reference data must not
-be labelled guidance. The lead will repair the predecessor schema and loader.
-Further substantive work remains after that repair. Tests before the schema
-change passed six partial cases, but the final seven-case gate fails at setup.
+The acquired 2027 FHFA county workbook is indexed by area and unit count.
+Historic HPML appraisal amounts cover 2015 through 2027; unsupported years
+require review. The Reg B 30-day no-closing clause is conditional on a waiver.
+DL-20 and DL-21 refer to the meeting, not the scheduling date. The archive did
+not locate 12 CFR 1003.5 for DL-32. LOS annual NFIP 2027 values and historical
+application of snapshot rules need dated evidence. Complete the HMDA layout and
+Appendix B dispositions, remaining deadline duties, reader traces and source
+checks before calling the step complete.
 
-- Failing command: `PYTHONPATH=tests python3 -m unittest -v test_regulatory` (exit 1; `/settings/6/kind: 'reference_data' is not one of` the schema kinds).
-- Working revision: `60d571eb4658a3ff09549691822cab99c44edcad`
-- Observed phase: gate
-- Saved work: `config/lending.yaml`, `foundation/reconcile.py`, `inventory/regulatory.csv`, `tests/test_regulatory.py`
-- Missing permission or path: predecessor schema and loader need `reference_data` support; they are outside this step's touches.
-- Next verification: repair the predecessor, then run `PYTHONPATH=tests python3 -m unittest -v test_regulatory` and continue the census review.
+The exact gate passed 16 tests on this partial work. Continue implementation,
+then rerun `PYTHONPATH=tests python3 -m unittest -v test_regulatory`. A passing
+partial gate does not establish the step's full acceptance.
