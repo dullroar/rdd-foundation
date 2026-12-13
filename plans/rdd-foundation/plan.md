@@ -19,11 +19,13 @@ Read [the catalog and issue rules](reference/alignment.md), [the 25 lender decis
 | [01-census](steps/01-census.md) | Freeze the comparison and discover configuration | start | worker |
 | [02-sources](steps/02-sources.md) | Build the content-addressed authority archive | 01-census | worker |
 | [03-pin](steps/03-pin.md) | Stage and verify actual sources and dated reference files | 02-sources | operator |
+| [03a-fca-pdfs](steps/03a-fca-pdfs.md) | Add the recovered FCA memorandum and revised bookletter | 03-pin | operator |
 | [04-registry](steps/04-registry.md) | Type and validate the single YAML | 01-census | worker |
-| [05-regulatory](steps/05-regulatory.md) | Migrate values that derive from authority | 03-pin, 04-registry | worker |
+| [04a-reference-data](steps/04a-reference-data.md) | Validate published reference data as its own value kind | 04-registry | worker |
+| [05-regulatory](steps/05-regulatory.md) | Migrate values that derive from authority | 03a-fca-pdfs, 04a-reference-data | worker |
 | [06-policy](steps/06-policy.md) | Migrate decisions of the fictional lender | 05-regulatory | worker |
 | [06a-lender](steps/06a-lender.md) | Adopt the 25 lender decisions with dated controls | 06-policy | worker |
-| [07-crosswalk](steps/07-crosswalk.md) | Map duties and build the business directory | 03-pin | worker |
+| [07-crosswalk](steps/07-crosswalk.md) | Map duties and build the business directory | 03a-fca-pdfs | worker |
 | [08-wire](steps/08-wire.md) | Specify the local review exchange and independent answers | 07-crosswalk | worker |
 | [09-export](steps/09-export.md) | Build reproducible release files and drift checks | 06a-lender, 08-wire | worker |
 | [09a-issues](steps/09a-issues.md) | Freeze the issue inventory and reconciliation format | 09-export | worker |

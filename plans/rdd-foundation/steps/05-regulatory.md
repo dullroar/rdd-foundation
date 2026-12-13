@@ -1,7 +1,7 @@
 ---
 id: 05-regulatory
 status: pending
-depends_on: [03-pin, 04-registry]
+depends_on: [03a-fca-pdfs, 04a-reference-data]
 touches:
   - config/lending.yaml
   - inventory/regulatory.csv
