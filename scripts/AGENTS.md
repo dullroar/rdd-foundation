@@ -45,6 +45,8 @@ Read the list. Run only the scripts whose "Run me when" line matches your task.
   Run me when: never directly. The prit-*.sh scripts source it.
 * [rdd_census.py](./rdd_census.py)
   Run me when: I need to generate or check the RDD foundation census.
+* [rdd_release.py](./rdd_release.py)
+  Run me when: I build, verify or reproduce an offline RDD foundation release.
 * [rdd_sources.py](./rdd_sources.py)
   Run me when: I stage or verify the RDD authority archive.
 * [secret_guard.py](./secret_guard.py)

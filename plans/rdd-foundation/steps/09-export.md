@@ -1,6 +1,6 @@
 ---
 id: 09-export
-status: pending
+status: done
 depends_on: [06b-reader-coverage, 08-wire]
 touches:
   - foundation/release.py
@@ -14,9 +14,9 @@ touches:
 lane: none
 gate: PYTHONPATH=tests python3 -m unittest -v test_release && python3 scripts/rdd_release.py --check
 requirements: [R2]
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: codex gpt-6.1-terra
+claimed_at: "2026-12-13T21:59:03Z"
+evidence: gate passed 2026-12-13 (driver-verified)
 ---
 
 # Build reproducible release files and drift checks
@@ -37,4 +37,20 @@ The exact Bash gate is in the header. Use isolated temporary files and synthetic
 
 ## Resume notes
 
-None yet.
+The lead independently ran the exact nine-test gate and double-build
+check on clean worker commit `ef3163aa3af2db659cfbf5876f027078cab33ee5`.
+The two builds used this revision and produced the same bytes. The lead
+also verified the candidate with both consumer checkout variables
+unset. Context and whitespace checks passed.
+
+The candidate has 630 listed payload files. These include 86 sealed
+LOS reference CSVs and 262 sealed Compliance pack files. An explicit
+path and hash inventory accounts for 170 excluded LOS CSVs. It preserves
+the delegation evidence without releasing actor-specific identifiers.
+The candidate lock SHA-256 is
+`c26f9cb9660a5e2a69c9eec847c5d5db8285c29cde7bdd86bd2cad321059562b`.
+
+The D07 fixture changes one value in both generated projection specs.
+Its native reader remains a review hold. Step 09a adds the frozen issue
+package. The final clean revision needs its own two-build check and
+external digest record.

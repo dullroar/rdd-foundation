@@ -645,7 +645,7 @@ def validate_policy_invariants(settings, policy_path, archive_root=None):
             raise ValueError('mixed native pack snapshot differs from its source')
 
 
-def require_single_editable_registry(root):
+def require_single_editable_registry(root, *, sealed_native=False):
     """Reject additional editable YAML outside plans and immutable archives."""
     import os
     from pathlib import Path
@@ -660,6 +660,8 @@ def require_single_editable_registry(root):
     for directory, names, filenames in os.walk(path, followlinks=False):
         here = Path(directory)
         names[:] = [name for name in names if name not in ignored and not (here / name / 'pyvenv.cfg').is_file()]
+        if sealed_native and here == path:
+            names[:] = [name for name in names if name != 'native']
         for name in filenames:
             item = here / name
             if item.is_file() and item.suffix.lower() in {'.yaml', '.yml'}:
@@ -781,12 +783,12 @@ def validate_reader_boundaries(candidates_path, policy_path, dispositions_path):
     return len(boundaries)
 
 
-def load_policy_registry(root, source_ids, decision_ids):
+def load_policy_registry(root, source_ids, decision_ids, *, sealed_native=False):
     """Load the sole release input after policy and census integrity checks."""
     from pathlib import Path
     from foundation.settings import load_registry
     root = Path(root)
-    require_single_editable_registry(root)
+    require_single_editable_registry(root, sealed_native=sealed_native)
     registry = load_registry(root / 'config/lending.yaml', source_ids, decision_ids)
     validate_policy_invariants(registry.settings, root / 'inventory/policy.csv')
     validate_lender_controls(registry.settings)
