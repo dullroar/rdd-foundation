@@ -1,0 +1,11 @@
+# Run settings for the plan-preflight plan. Sonnet at medium effort.
+jobs: 2
+max_attempts: 4
+max_step_usd: 10
+max_usd: 40
+step_timeout_minutes: 60
+gate_timeout_minutes: 20
+claude_model_standard: sonnet
+claude_model_light: sonnet
+claude_effort_standard: medium
+claude_effort_light: medium
