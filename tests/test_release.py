@@ -246,6 +246,24 @@ class ReleaseTests(unittest.TestCase):
                     validate_lender_controls(changed)
 
 
+    def test_issue_ledger_and_schema_are_sealed_without_plan_files(self):
+        payload = self.a / 'suite_data'
+        from foundation.issues import SEED_SHA256, SCHEMA_SHA256
+        self.assertEqual(release.sha((payload / 'inventory/issues.csv').read_bytes()), SEED_SHA256)
+        self.assertEqual(release.sha((payload / 'contracts/issue-disposition.json').read_bytes()), SCHEMA_SHA256)
+        self.assertFalse((payload / 'plans').exists())
+        release.verify_bundle(self.a, self.anchor_a)
+        for name in ('inventory/issues.csv', 'contracts/issue-disposition.json'):
+            with tempfile.TemporaryDirectory() as directory:
+                target = Path(directory) / 'copy'
+                shutil.copytree(self.a, target)
+                path = target / 'suite_data' / name
+                path.write_bytes(path.read_bytes() + b' ')
+                rebind(target)
+                with self.subTest(name=name), self.assertRaises(ValueError):
+                    release.verify_bundle(target)
+
+
 class ReleaseFormatTests(unittest.TestCase):
     def test_canonical_json_and_portable_paths(self):
         self.assertEqual(release.canonical({'b': '2', 'a': '1'}), b'{"a":"1","b":"2"}\n')

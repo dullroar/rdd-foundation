@@ -29,10 +29,16 @@ An operator records the full revision and SHA-256 of the exact lock bytes throug
 
 The 25 `vectors/lender-mutations.json` entries name the decision, exact key and row, effective selector, proposed change and expected outcome. Rejected changes protect mandatory evidence and safeguards. The D07 10-to-11 change is a fixed synthetic baseline-to-changed scenario, not a statement that 10 is the current value in every later release. Its current value is selected from that release's registry. The vectors specify future consumer proof; they do not claim that proof ran. The original independent native domain cases are unchanged.
 
+## Issue ledger
+
+The release includes `inventory/issues.csv` and `contracts/issue-disposition.json`. The ledger preserves 386 original issue identities and planned routes. A planned route is not a completed result. The builder checks the 126 decision links and the pinned native issue census. A sealed bundle checks the ledger and schema without the active plan or native checkouts.
+
+Results can contain child findings and new deltas without changing the baseline count. Closure requires independently verified native status and scoped regression evidence. A lender implementation claim also needs reader-mutation evidence. The caller must supply evidence from an independent verifier. An evidence reference alone is not proof. The 25 mutation vectors are future consumer proof obligations. They do not claim that native tests ran. This release does not close the issues.
+
 ## Rotation, drift and rollback
 
 Review a change by key, dated row, unit, selector, source, native field and consumer. Resolve each newly found reader or keep a named review hold. Run the source, registry, reader, contract and release checks against the new clean revision. Build twice and compare the complete files. Pin the new revision and lock digest in both consumers through their import steps. A locally changed policy requires an explicit mismatch until both consumers use the same approved release.
 
 Keep the prior bundle and its independently recorded lock digest. Restore its matching lock, payload and consumer projections together. Verify the restored digest and replay the historical row; do not rewrite booked decisions or locked reports. A failed verification must not silently fall back to a previous bundle.
 
-The archive retains unknown historical rights and explicit unsupported requests, including the future APOR observation. It grants no publication rights. Source acquisition and matching hashes do not settle legal applicability, the HVCRE exact-day question or counsel review. The reader census still has held cohorts, and the 126 seed assignments need independent issue-to-control semantic review. Step 09a adds the frozen issue ledger and disposition schema; this release alone does not close those issues.
+The archive retains unknown historical rights and explicit unsupported requests, including the future APOR observation. It grants no publication rights. Source acquisition and matching hashes do not settle legal applicability, the HVCRE exact-day question or counsel review. The reader census still has held cohorts, and the 126 seed assignments need independent issue-to-control semantic review.

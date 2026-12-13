@@ -1,6 +1,6 @@
 ---
 id: 09a-issues
-status: pending
+status: done
 depends_on: [09-export]
 touches:
   - inventory/issues.csv
@@ -14,9 +14,9 @@ touches:
 lane: none
 gate: PYTHONPATH=tests python3 -m unittest -v test_issues && PYTHONPATH=tests python3 -m unittest -v test_release && python3 scripts/rdd_release.py --check
 requirements: [R5]
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: codex gpt-6.1-terra
+claimed_at: "2026-12-13T22:14:58Z"
+evidence: gate passed 2026-12-13 (driver-verified)
 ---
 
 # Freeze the issue inventory and reconciliation format
@@ -37,4 +37,15 @@ The exact Bash gate is in the header. Use isolated temporary files and synthetic
 
 ## Resume notes
 
-None yet.
+The lead independently checked all eight issue tests on worker commit
+`166fee5c1525dd5f5de0fa5526b0ad5bbedfb5a9` and exported that clean
+revision. The exported lock matched the worker's separate double-build
+check. Offline verification with both native checkout paths unset
+checked all 632 payload files.
+
+The frozen CSV matches the original seed bytes. All 386 original
+entries, 126 linked decisions and 85 Decision routes remain intact.
+The disposition schema requires independently verified evidence for
+closure, boundary and implemented-policy claims. The 25 mutation
+vectors specify proof for the consumer reader steps. The Foundation
+release does not assign downstream results.

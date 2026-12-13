@@ -147,6 +147,8 @@ def load_inputs(root, *, sealed_native=False):
         if contract['properties']['version'].get('const') != CONTRACT_VERSION:
             raise ValueError(f'unsupported {name} contract version')
     check_mutation_vectors(root, registry)
+    from foundation.issues import validate_ledger
+    validate_ledger(root, registry, native=not sealed_native)
     return index, baseline, registry, normalized_lock(root, index)
 
 

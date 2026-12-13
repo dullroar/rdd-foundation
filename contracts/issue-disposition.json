@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RDD issue disposition results",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "repository", "baseline_sha256", "records"],
+  "properties": {
+    "version": {"const": "1"},
+    "repository": {"enum": ["reg-driven-los-poc", "compliance_poc"]},
+    "baseline_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "seed_id", "repository", "domain", "native_identity", "locator", "owner", "reading", "planned_route", "status", "native_status", "native_revision", "decision_ids", "authority_refs", "configuration_keys", "evidence_refs", "residual_gap", "scope", "lender_choice_implemented"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "kind": {"enum": ["seed", "child", "delta"]},
+          "seed_id": {"type": ["string", "null"]},
+          "repository": {"enum": ["reg-driven-los-poc", "compliance_poc"]},
+          "domain": {"type": "string", "minLength": 1},
+          "native_identity": {"type": "string", "minLength": 1},
+          "locator": {"type": "string", "minLength": 1},
+          "owner": {"type": "string", "minLength": 1},
+          "reading": {"type": "string", "minLength": 1},
+          "planned_route": {"enum": ["Proof", "Decision", "Trace", "Build", "Authority", "Boundary", "delta"]},
+          "status": {"enum": ["open", "deferred", "resolved", "out_of_scope"]},
+          "native_status": {"enum": ["open", "deferred", "closed", "unknown"]},
+          "native_revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+          "decision_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^D(0[1-9]|1[0-9]|2[0-5])$"}},
+          "authority_refs": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "configuration_keys": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "evidence_refs": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "residual_gap": {"type": "string"},
+          "scope": {"type": "string", "minLength": 1},
+          "lender_choice_implemented": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}
