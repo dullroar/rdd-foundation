@@ -13,6 +13,8 @@ further regulatory readers or comparisons.
 """
 
 import csv
+import hashlib
+import json
 import re
 
 
@@ -137,3 +139,203 @@ def reconcile(candidates_path, dispositions_path, settings, source_ids=None):
             'unreviewed': sorted(id_set - seen),
             'selected': {key: sorted(value) for key, value in selected.items()},
             'review_cohorts': ordered}
+
+
+def reconcile_policy(candidates_path, regulatory_path, policy_path, dispositions_path, settings):
+    """Check every frozen ID and digest without treating pending review as exclusion."""
+    def rows(path):
+        with open(path, newline='', encoding='utf-8') as stream:
+            return list(csv.DictReader(stream))
+
+    candidates = rows(candidates_path)
+    expected = {item['site_id']: item for item in candidates}
+    if len(expected) != len(candidates):
+        raise ValueError('duplicate candidate site')
+    regulatory = {item['site_id']: item for item in rows(regulatory_path)}
+    policy = {}
+    for item in rows(policy_path):
+        site = item['site_id']
+        if not site:
+            continue
+        if site in policy or site not in expected:
+            raise ValueError('duplicate or unknown policy site')
+        if item['value_sha256'] != expected[site]['value_sha256']:
+            raise ValueError('stale policy value digest')
+        if not all(item.get(key) for key in ('reader', 'native_path', 'reason', 'test', 'disposition')):
+            raise ValueError('policy site lacks reader, reason or test')
+        if item['key'] and item['key'] not in settings:
+            raise ValueError('policy site names unknown key')
+        policy[site] = item
+    seen = set()
+    counts = {}
+    for item in rows(dispositions_path):
+        site = item['site_id']
+        if site in seen or site not in expected:
+            raise ValueError('duplicate or unknown census disposition')
+        seen.add(site)
+        if item['value_sha256'] != expected[site]['value_sha256']:
+            raise ValueError('stale census disposition digest')
+        candidate = expected[site]
+        if not all(candidate.get(key) for key in ('repository', 'path', 'locator', 'kind', 'owner')):
+            raise ValueError('census site lacks owner or exact native locator')
+        disposition = item['disposition']
+        if disposition == 'policy_record':
+            if site not in policy or item['reference'] != policy[site]['key']:
+                raise ValueError('policy record is not evidenced')
+        elif disposition == 'regulatory_record':
+            if site not in regulatory or item['reference'] != site:
+                raise ValueError('regulatory record is not evidenced')
+        elif disposition == 'review_required':
+            if item['reference'] or site in policy or site in regulatory:
+                raise ValueError('unexplained pending disposition')
+        else:
+            raise ValueError('unexplained exclusion or invalid disposition')
+        counts[disposition] = counts.get(disposition, 0) + 1
+    if seen != set(expected):
+        raise ValueError('missing census disposition')
+    return counts
+
+
+def validate_policy_invariants(settings, policy_path, archive_root=None):
+    """Keep native safeguards and the retained committee decision clock."""
+    with open(policy_path, newline='', encoding='utf-8') as stream:
+        evidence = list(csv.DictReader(stream))
+    controls = {row['id']: row for row in evidence if row['kind'] == 'invariant'}
+    for control in ('MI-2', 'IC-2', 'IC-7', 'DL-21'):
+        row = controls.get(control)
+        if not row or row['disposition'] != 'code_invariant' or not all(row.get(k) for k in ('native_path', 'reader', 'reason', 'test')):
+            raise ValueError('required control proof is missing')
+    for key in ('control.mi2', 'control.dual_control', 'control.legal_deadlines'):
+        if key in settings:
+            item = settings[key]
+            if item['type'] != 'boolean' or any(row['status'] != 'known' or row['value'] != 'true' for row in item['rows']):
+                raise ValueError('required control cannot be disabled')
+    from foundation.catalog import DOMAINS
+    expected_agents = settings.get('reference.audit.native_expected_agents')
+    if expected_agents is None:
+        raise ValueError('native expected-domain proof is missing')
+    known = [row for row in expected_agents['rows'] if row['id'] == 'reference-audit-native_expected_agents-snapshot']
+    if len(known) != 1 or known[0]['status'] != 'known':
+        raise ValueError('native expected-domain snapshot is missing')
+    agents = [item['value'] for item in known[0]['value']]
+    if len(agents) != len(DOMAINS) or set(agents) != {domain.key for domain in DOMAINS}:
+        raise ValueError('required auditor domains cannot be removed')
+    key = 'deadline.dl_21.row_23'
+    item = settings.get(key)
+    if not item or item['kind'] != 'law':
+        raise ValueError('committee decision legal clock is missing')
+    retained = [row for row in item['rows'] if row['id'] == 'dl_21-row-23-snapshot']
+    if len(retained) != 1 or retained[0].get('value', {}).get('clock') != '30 days':
+        raise ValueError('committee decision legal clock cannot be waived')
+    floors = [row for row in evidence if row['kind'] == 'law_floor']
+    identifiers = [row['id'] for row in floors]
+    evidence_values = sorted('|'.join((row['id'], row['reader'], row['value_sha256'])) for row in floors)
+    expected = 'ce4bd5c41c83f24d786f642fe52a3397372d3df5751270cc544637e5351dea18'
+    if len(set(identifiers)) != len(identifiers) or hashlib.sha256('\n'.join(evidence_values).encode()).hexdigest() != expected:
+        raise ValueError('retained legal row proofs are missing or changed')
+    for evidence_row in floors:
+        setting_key, row_id = evidence_row['id'].split('|', 1)
+        setting = settings.get(setting_key)
+        if setting is None:
+            raise ValueError('retained legal setting is missing')
+        signature = '|'.join(setting[k] for k in ('kind', 'type', 'unit', 'selector', 'scope', 'reference'))
+        matching = [row for row in setting['rows'] if row['id'] == row_id]
+        if signature != evidence_row['reader'] or len(matching) != 1:
+            raise ValueError('retained legal selection semantics changed')
+        digest = hashlib.sha256(json.dumps(matching[0], sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()
+        if digest != evidence_row['value_sha256']:
+            raise ValueError('retained legal row changed')
+    from decimal import Decimal
+    from pathlib import Path
+    import yaml
+    root = Path(archive_root) if archive_root else Path(policy_path).resolve().parent.parent
+    index = json.loads((root / 'authorities/index.json').read_text(encoding='utf-8'))
+    def pack(source_id):
+        record = next((item for item in index['records'] if item.get('source', {}).get('id') == source_id), None)
+        if record is None:
+            raise ValueError('native source record is missing')
+        raw = (root / 'authorities/objects' / record['sha256']).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != record['sha256']:
+            raise ValueError('native source digest changed')
+        return yaml.safe_load(raw)
+    atr = pack('pack-atr-thresholds')
+    for key, field, row_id in (
+        ('reference.atr.native_dti_agreement_tolerance_points', 'dti_agreement_tolerance_points', 'policy-atr-dti-agreement-tolerance-points'),
+        ('reference.atr.native_residual_agreement_tolerance_dollars', 'residual_agreement_tolerance_dollars', 'policy-atr-residual-agreement-tolerance-dollars'),
+    ):
+        setting = settings.get(key)
+        matching = [] if setting is None else [row for row in setting['rows'] if row['id'] == row_id]
+        if (setting is None or setting['kind'] != 'reference_data' or setting['reference'] != 'pack-atr-thresholds'
+                or len(matching) != 1 or matching[0]['status'] != 'known'
+                or matching[0]['start'] != '2026-12-09' or matching[0]['end'] != '2026-12-10'
+                or Decimal(matching[0]['value']) != Decimal(str(atr[field]))):
+            raise ValueError('native ATR snapshot differs from its source')
+    thresholds = pack('pack-auditor-thresholds')
+    if agents != thresholds['expected_agents']:
+        raise ValueError('native auditor agent snapshot differs from its source')
+    audit = pack('pack-auditor-audit-policy')
+    lender = audit['related_facts']['lender_kind']
+    expected_lender = {(f'related_facts.lender_kind.{case}.{branch}.{i}', str(value))
+                       for case, branches in lender.items() if case.endswith(('.lender_kind', '.lender_is_system_institution'))
+                       for branch, values in branches.items() for i, value in enumerate(values)}
+    expected_regz = {(f'related_facts.regulation_z_coverage.covered_classifications.{i}', str(value))
+                     for i, value in enumerate(audit['related_facts']['regulation_z_coverage']['covered_classifications'])}
+    for key, expected in (('reference.audit.native_lender_kind', expected_lender),
+                          ('reference.audit.native_regz_categories', expected_regz)):
+        setting = settings.get(key)
+        snapshot = [] if setting is None else [row for row in setting['rows'] if row['id'] == key.replace('.', '-') + '-snapshot']
+        if (setting is None or setting['kind'] != 'reference_data' or setting['reference'] != 'pack-auditor-audit-policy'
+                or len(snapshot) != 1 or snapshot[0]['status'] != 'known'
+                or {(item['field'], item['value']) for item in snapshot[0]['value']} != expected
+                or len(snapshot[0]['value']) != len(expected)):
+            raise ValueError('native auditor comparison snapshot differs from its source')
+    mixed = (
+        ('reference.fzd.native_notice_lead_days', 'pack-fzd-thresholds', lambda raw: str(raw['notice_days_before_transaction'])),
+        ('reference.hvcre.native_implementation_date', 'pack-hvcre-policy', lambda raw: str(raw['implementation_date'])),
+        ('reference.trid.native_creditor_open_weekdays', 'pack-trid-thresholds', lambda raw: [{'day': day} for day in raw['records'][0]['default_creditor_open_days']]),
+    )
+    for key, source_id, extract in mixed:
+        setting = settings.get(key)
+        row_id = key.replace('.', '-') + '-snapshot'
+        matching = [] if setting is None else [row for row in setting['rows'] if row['id'] == row_id]
+        if (setting is None or setting['kind'] != 'reference_data' or setting['reference'] != source_id
+                or len(matching) != 1 or matching[0]['status'] != 'known'
+                or matching[0]['start'] != '2026-12-13' or matching[0]['end'] != '2026-12-14'
+                or matching[0]['value'] != extract(pack(source_id))):
+            raise ValueError('mixed native pack snapshot differs from its source')
+
+
+def require_single_editable_registry(root):
+    """Reject additional editable YAML outside plans and immutable archives."""
+    import os
+    from pathlib import Path
+    path = Path(root)
+    config = path / 'config'
+    registry = config / 'lending.yaml'
+    if config.is_symlink() or registry.is_symlink() or not registry.is_file():
+        raise ValueError('the lending registry must be a real file')
+    ignored = {'plans', 'authorities', '.github', '.git', '.venv', 'venv', 'node_modules',
+               '__pycache__', '.pytest_cache', '.mypy_cache', '.ruff_cache', '.cache'}
+    files = set()
+    for directory, names, filenames in os.walk(path, followlinks=False):
+        here = Path(directory)
+        names[:] = [name for name in names if name not in ignored and not (here / name / 'pyvenv.cfg').is_file()]
+        for name in filenames:
+            item = here / name
+            if item.is_file() and item.suffix.lower() in {'.yaml', '.yml'}:
+                files.add(item.relative_to(path).as_posix())
+    if files != {'config/lending.yaml'}:
+        raise ValueError('exactly one editable lending YAML is required')
+
+
+def load_policy_registry(root, source_ids, decision_ids):
+    """Load the sole release input after policy and census integrity checks."""
+    from pathlib import Path
+    from foundation.settings import load_registry
+    root = Path(root)
+    require_single_editable_registry(root)
+    registry = load_registry(root / 'config/lending.yaml', source_ids, decision_ids)
+    validate_policy_invariants(registry.settings, root / 'inventory/policy.csv')
+    reconcile_policy(root / 'inventory/candidates.csv', root / 'inventory/regulatory.csv',
+                     root / 'inventory/policy.csv', root / 'inventory/dispositions.csv', registry.settings)
+    return registry
