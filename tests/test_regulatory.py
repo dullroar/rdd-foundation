@@ -25,7 +25,28 @@ class RegulatoryTests(unittest.TestCase):
         sources = {x['request_id'] for x in index['requests'] if x['status'] == 'acquired'}
         sources.update(x['source']['id'] for x in index['records'] if x.get('source', {}).get('id'))
         self.sources = sources
-        self.registry = load_registry(ROOT / 'config/lending.yaml', sources, set())
+        decisions = set(json.loads((ROOT / 'inventory/baseline.json').read_text())['decision_hashes'])
+        self.assertEqual(len(decisions), 35)
+        decisions.update(f'D{i:02d}' for i in range(1, 26))
+        self.decisions = decisions
+        self.registry = load_registry(ROOT / 'config/lending.yaml', sources, decisions)
+
+    def test_policy_hook_uses_independent_decision_inventory(self):
+        data = self.registry.data
+        data['settings'].append({'key': 'test.policy.hook', 'kind': 'policy', 'type': 'integer',
+                                 'unit': 'count', 'selector': 'event_date', 'scope': 'test',
+                                 'reference': 'D01', 'consumers': ['test'], 'tests': ['hook'],
+                                 'rows': [{'id': 'hook', 'start': '2026-01-01', 'end': '2027-01-01',
+                                           'status': 'known', 'value': '1', 'rationale': 'Synthetic',
+                                           'review': 'test', 'predecessor': ''}]})
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'lending.yaml'
+            path.write_text(yaml.safe_dump(data, sort_keys=False), encoding='utf-8')
+            self.assertIn('test.policy.hook', load_registry(path, self.sources, self.decisions).settings)
+            data['settings'][-1]['reference'] = 'D99'
+            path.write_text(yaml.safe_dump(data, sort_keys=False), encoding='utf-8')
+            with self.assertRaises(RegistryError):
+                load_registry(path, self.sources, self.decisions)
 
     def test_appraisal_threshold_and_clock(self):
         key = 'hpml.appraisal.small_loan_exemption'
@@ -144,6 +165,8 @@ class RegulatoryTests(unittest.TestCase):
             self.assertTrue(row['native_path'].startswith(candidate['repository'] + '/' + candidate['path'] + ':'))
             if row['disposition'] == 'mapped':
                 self.assertTrue(row['source'])
+                self.assertIn(self.registry.settings[row['key']]['kind'],
+                              {'law', 'interpretation', 'guidance', 'reference_data'})
         annual = [x for x in census if x['repository'] == 'los' and x['path'] == 'data/reference/annual_tables.csv']
         self.assertEqual(len(annual), 55)
         self.assertTrue({x['site_id'] for x in annual} <= by_site.keys())
@@ -163,6 +186,11 @@ class RegulatoryTests(unittest.TestCase):
         embedded = {x['site_id'] for x in census if embedded_rule_candidate(x)}
         self.assertEqual(len(embedded), 26847)
         self.assertTrue(embedded <= by_site.keys())
+        self.assertEqual(sum('AST role:' in by_site[site]['reason'] for site in embedded), 9374)
+        null_check = by_site['953dcf45881343917f9bd14a84f4196b6bb322a887d1ba170eefef7a754c6221']
+        self.assertEqual(null_check['disposition'], 'unresolved')
+        self.assertIn('null_presence_comparison', null_check['reason'])
+        self.assertIn('not settle regulatory meaning', null_check['reason'])
         for site, key in {
             'dab4460515fbac1469c2c463ac11ad1f339134413ba323d2594c301be47bc287': 'llim.borrower.maximum_fraction',
             '4909fcec3151fc3833521f6495abbc52c7241d19e2babb98c571570c6393acb5': 'fzd.small_loan.original_principal',
@@ -174,6 +202,16 @@ class RegulatoryTests(unittest.TestCase):
             self.assertEqual((by_site[site]['disposition'], by_site[site]['key']), ('mapped', key))
         self.assertEqual(by_site['35989b925033a321a1de92ff18a13cc7ed82d4c70f8c97abeba64f9c48482b75']['disposition'], 'policy_review')
         self.assertEqual(by_site['ca10c65c790000eef0c26b1a22bfddedcb30aafa05920ee5de1826af380ac501']['disposition'], 'unresolved')
+        for site, key in {
+            '8d896374f1d291e9710f5c03ecc5ec566ef4e4646dbb113ab991dc142942f4a2': 'mla.mapr.maximum',
+            '075b50dbe7201d1cbec1844fe7049f194fdd604266683a1cf0c3331672eca5e3': 'vmi.dwelling.maximum_units',
+            '57112d2b890088302fffb1cf2fb08f90b9eb2f049c1812b82e9342bd8df649bd': 'fcra.information_request.timing',
+            'c7c9e5549202c2881f458cec9168c3a4d9452fd94ee8f50c031b2317c5159bf9': 'respa.counseling_list.maximum_age',
+            'd66bc6cf47186d824643bd384ecd5e783fe87bdcd679fe460708d10ab9b7d0c9': 'esign.prior_consent.exception',
+            '233c2fd6ab1913bbc5e81ef0b8b5bb72f63a6659b3251d79b2da4f3aa799eec6': 'elig.processing_marketing.ownership',
+            'b52a68a19ef57fba375aefb70c69c065dd9282a80d85d32ec946eebaed45354e': 'cev.fca.appraisal_thresholds',
+        }.items():
+            self.assertEqual((by_site[site]['disposition'], by_site[site]['key']), ('mapped', key))
         for locator, raw, selected_key in [('row:3:column:4', '855400.00', 'hpml.fhfa.national_one_unit'),
                                            ('row:4:column:4', '34200.00', 'hpml.appraisal.small_loan_exemption'),
                                            ('row:5:column:4', '35500.00', 'hpml.appraisal.small_loan_exemption')]:
@@ -251,6 +289,10 @@ class RegulatoryTests(unittest.TestCase):
         days = self.registry.lookup(key, 'event_date', '2026-07-03', 'trid_precise_business_day')['value']
         self.assertIn('2026-07-04', days)
         self.assertNotIn('2026-07-03', days)
+        holiday_source = (ROOT / 'authorities/objects/6909183aef19c2e16b1540ff3058f3a1bbb2c5ca13f249dee494f059604ea28f').read_bytes()
+        self.assertEqual(hashlib.sha256(holiday_source).hexdigest(), '6909183aef19c2e16b1540ff3058f3a1bbb2c5ca13f249dee494f059604ea28f')
+        self.assertIn(b'Juneteenth National Independence Day, June 19', holiday_source)
+        self.assertIn(b'Independence Day, July 4', holiday_source)
         self.assertEqual(self.registry.lookup(key, 'event_date', '2029-01-01', 'trid_precise_business_day')['status'], 'review_required')
 
     def test_limit_flood_and_hvcre_snapshot_boundaries(self):
@@ -291,6 +333,11 @@ class RegulatoryTests(unittest.TestCase):
         self.assertEqual(spread['first_lien_above_limit'], '2.5')
         appraisal = self.registry.lookup('hpml.appraisal.small_loan_exemption', 'consummation_date', '2027-01-01', 'hpml_appraisal')
         self.assertEqual(appraisal['value'], '35500')
+        uncertain = self.registry.lookup('hpml.rate_spread_thresholds', 'rate_set_date', '2027-02-01', 'hpml')
+        self.assertEqual(uncertain['status'], 'review_required')
+        index = json.loads((ROOT / 'authorities/index.json').read_text())
+        request = next(x for x in index['requests'] if x['request_id'] == 'apor-2027-02')
+        self.assertEqual(request['status'], 'unsupported')
 
     def test_2026_fhfa_county_reference_is_available(self):
         index = json.loads((ROOT / 'authorities/index.json').read_text())
@@ -320,9 +367,9 @@ class RegulatoryTests(unittest.TestCase):
                 areas[(cells['A'], cells['B'])] = cells
         autauga, aleutians = areas[('01', '001')], areas[('02', '013')]
         self.assertEqual(Decimal(autauga['F']), Decimal('832750'))
-        self.assertGreater(Decimal(autauga['I']), Decimal(autauga['F']))
-        self.assertGreater(Decimal(aleutians['F']), Decimal(autauga['F']))
-        self.assertGreater(Decimal(aleutians['I']), Decimal(aleutians['F']))
+        self.assertEqual(Decimal(autauga['I']), Decimal('1601750'))
+        self.assertEqual(Decimal(aleutians['F']), Decimal('1249125'))
+        self.assertEqual(Decimal(aleutians['I']), Decimal('2402625'))
 
     def test_fhfa_county_unit_data_from_pinned_workbook(self):
         digest = 'e51647a55f183588a8c6848daf6e25affb0b36f9d9695ebe9efad51573e5398c'
@@ -369,6 +416,88 @@ class RegulatoryTests(unittest.TestCase):
             self.assertIn(year.encode(), raw)
         self.assertEqual(self.registry.lookup('hmda.fig.overview_by_reporting_year', 'event_date', '2028-01-01', 'hmda_reporting_year')['status'], 'review_required')
 
+    def test_other_domain_thresholds_and_source_scope(self):
+        def lookup(key, selector, date, scope):
+            result = self.registry.lookup(key, selector, date, scope)
+            self.assertEqual(result['status'], 'known', key)
+            return result['value']
+        cap = Decimal(lookup('mla.mapr.maximum', 'event_date', '2026-12-07', 'mla_covered_credit'))
+        self.assertTrue(Decimal('36') <= cap)
+        self.assertFalse(Decimal('36.01') <= cap)
+        safe = lookup('mla.covered_borrower.safe_harbor_timing', 'event_date', '2026-12-07', 'mla_covered_borrower_check')
+        self.assertEqual((safe['before_initiation_or_application_days'], safe['firm_offer_response_days']), ('30', '60'))
+        units = int(lookup('vmi.dwelling.maximum_units', 'application_date', '2026-10-07', 'regulation_b_monitoring_dwelling'))
+        self.assertTrue(1 <= 4 <= units)
+        self.assertFalse(1 <= 5 <= units)
+        ownership = lookup('elig.processing_marketing.ownership', 'event_date', '2026-12-07', 'fca_processing_marketing')
+        self.assertFalse(Decimal('50') > Decimal(ownership['majority_percent']))
+        self.assertTrue(Decimal('50.01') > Decimal(ownership['majority_percent']))
+        self.assertTrue(Decimal('25') >= Decimal(ownership['minority_min_percent']))
+        self.assertTrue(Decimal('20') >= Decimal(ownership['minority_throughput_percent']))
+        self.assertFalse(Decimal('19.99') >= Decimal(ownership['minority_throughput_percent']))
+        appraisal = lookup('cev.fca.appraisal_thresholds', 'event_date', '2026-12-07', 'fca_real_estate_appraisal')
+        self.assertFalse(Decimal('250000') > Decimal(appraisal['licensed_above_usd']))
+        self.assertTrue(Decimal('250000.01') > Decimal(appraisal['licensed_above_usd']))
+        self.assertFalse(Decimal('1000000') > Decimal(appraisal['certified_above_usd']))
+        self.assertTrue(Decimal('1000000.01') > Decimal(appraisal['certified_above_usd']))
+        fcra = lookup('fcra.information_request.timing', 'event_date', '2025-01-06', 'fcra_information_requests')
+        self.assertEqual((fcra['third_party_request_days'], fcra['affiliate_request_days'], fcra['affiliate_disclosure_days']), ('60', '60', '30'))
+        self.assertNotEqual(fcra['third_party_start'], fcra['affiliate_start'])
+        self.assertEqual(fcra['third_party_disclosure'], 'reasonable_period')
+        escrow = lookup('respa.initial_escrow_statement.timing', 'event_date', '2026-12-07', 'respa_initial_escrow')
+        self.assertEqual(escrow['days'], '45')
+        self.assertNotEqual(escrow['loan_condition_account_trigger'], escrow['later_account_trigger'])
+        self.assertEqual(lookup('respa.counseling_list.maximum_age', 'event_date', '2026-12-07', 'respa_counseling_list'), '30')
+        esign = lookup('esign.prior_consent.exception', 'event_date', '2025-01-06', 'esign_prior_consent')
+        self.assertEqual((esign['before'], esign['operator']), ('2000-10-01', 'lt'))
+        self.assertIn('permitted by applicable law', esign['condition'])
+        self.assertEqual(self.registry.lookup('fcra.information_request.timing', 'event_date', '2026-01-01', 'fcra_information_requests')['status'], 'review_required')
+        pricing = lookup('fcra.risk_pricing.notice_timing', 'event_date', '2026-12-07', 'risk_based_pricing_notice')
+        self.assertEqual((pricing['earliest'], pricing['closed_end_latest'], pricing['open_end_latest']),
+                         ('approval_communicated', 'before_consummation', 'before_first_transaction'))
+        recipients = lookup('fcra.multiple_consumers.notice', 'event_date', '2026-12-07', 'risk_pricing_multiple_consumers')
+        self.assertEqual(recipients['score_exception_notice'], 'separate_notice_each_consumer')
+        self.assertEqual(recipients['score_content'], 'recipient_score_only')
+        territory = lookup('terr.chartered_territory.conditions', 'event_date', '2026-12-07', 'fca_chartered_territory')
+        self.assertIn('notice', territory['headquarters_and_operations_inside_partial_outside'])
+        self.assertIn('concurrence', territory['headquarters_outside_partial_inside'])
+
+    def test_hvcre_technical_correction_and_effective_window(self):
+        key = 'hvcre.appendix_a.ltv_limits'
+        self.assertEqual(self.registry.lookup(key, 'origination_date', '2026-02-24', 'hvcre_ltv')['status'], 'review_required')
+        row = self.registry.lookup(key, 'origination_date', '2026-02-25', 'hvcre_ltv')
+        self.assertEqual(row['reference'], 'hvcre-ltv-correction-2026')
+        self.assertEqual({x['category']: x['percent'] for x in row['value']}['raw_land'], '65')
+        self.assertEqual({x['category']: x['percent'] for x in row['value']}['land_development'], '75')
+
+    def test_other_regulatory_boundaries_and_denominators(self):
+        def get(key, date, scope):
+            result = self.registry.lookup(key, 'event_date', date, scope)
+            self.assertEqual(result['status'], 'known', key)
+            return result['value']
+        revenue = Decimal(get('ecoa.business_notice.revenue_boundary', '2026-10-07', 'ecoa_business_notice'))
+        self.assertTrue(Decimal('1000000') <= revenue)
+        self.assertFalse(Decimal('1000000.01') <= revenue)
+        minimum = Decimal(get('hmda.excluded.small_amount', '2026-10-07', 'hmda_transaction'))
+        self.assertTrue(Decimal('499.99') < minimum)
+        self.assertFalse(Decimal('500') < minimum)
+        institution = get('hmda.institution.origination_thresholds', '2026-10-07', 'hmda_institution')
+        self.assertEqual((institution['closed_end_count'], institution['open_end_count'], institution['period']),
+                         ('25', '200', 'each_of_two_preceding_calendar_years'))
+        self.assertEqual(get('trid.estimated_charges.aggregate_tolerance', '2026-10-07', 'trid_aggregate_charges'), '10')
+        attribution = get('llim.related_borrower.attribution', '2026-12-07', 'fca_related_borrower')
+        self.assertEqual((attribution['stock_percent'], attribution['voting_percent'], attribution['receipts_percent']), ('50', '25', '50'))
+        self.assertIn('debt service', attribution['receipts_condition'])
+        self.assertIn('control conditions', attribution['voting_condition'])
+        rural = int(get('elig.rural_area.population', '2026-12-07', 'fca_rural_area'))
+        self.assertTrue(2500 <= rural)
+        self.assertFalse(2501 <= rural)
+        services = Decimal(get('elig.farm_related_service.income_share', '2026-12-07', 'fca_farm_related_service'))
+        self.assertFalse(Decimal('50') > services)
+        self.assertTrue(Decimal('50.01') > services)
+        direct = get('elig.processing_marketing.direct_extension', '2026-12-07', 'fca_processing_marketing_extension')
+        self.assertEqual((direct['entity_throughput_percent'], direct['borrower_output_percent'], direct['operator']), ('20', '50', 'ge'))
+
     def test_resale_days_and_increase_are_separate_boundaries(self):
         rows = self.registry.lookup('hpml.resale_appraisal_conditions', 'event_date', '2026-10-07', 'hpml_resale_appraisal')['value']
         def threshold(days):
@@ -395,7 +524,7 @@ class RegulatoryTests(unittest.TestCase):
         self.assertNotEqual(trid['application_calendar'], trid['before_consummation_calendar'])
         self.assertEqual(trid['act'], 'deliver_or_place_in_mail')
 
-    def test_reviewed_deadline_rows_and_missing_hmda_source(self):
+    def test_reviewed_deadline_rows_and_hmda_annual_source(self):
         expected = {
             'dl_04.row_4', 'dl_04_receipt.row_5', 'dl_05.row_6', 'dl_06.row_7',
             'dl_07a.row_8', 'dl_07b.row_9', 'dl_09.row_4', 'dl_09a.row_5',
@@ -415,3 +544,7 @@ class RegulatoryTests(unittest.TestCase):
             dl32 = [r for r in csv.DictReader(stream) if 'Deadline DL-32: days =' in r['reason']]
         self.assertTrue(dl32)
         self.assertTrue(all(r['disposition'] == 'unresolved' for r in dl32))
+        self.assertTrue(all(r['source'] == 'hmda-1003-5' for r in dl32))
+        annual = self.registry.lookup('hmda.annual_reporting', 'event_date', '2026-12-10', 'hmda_annual_reporting')
+        self.assertEqual((annual['reference'], annual['value']['month_day'], annual['value']['weekend']),
+                         ('hmda-1003-5', '03-01', 'next_monday'))

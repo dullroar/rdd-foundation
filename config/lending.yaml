@@ -233,7 +233,7 @@ settings:
         end: "2027-01-01"
         status: known
         value: ["2026-01-01", "2026-01-19", "2026-02-16", "2026-05-25", "2026-06-19", "2026-07-04", "2026-09-07", "2026-10-12", "2026-11-11", "2026-11-26", "2026-12-25"]
-        rationale: "12 CFR 1026.2(a)(6), comment 2(a)(6)-2. These are legal dates, not observed office closures. Sundays are a separate exclusion."
+        rationale: "12 CFR 1026.2(a)(6), comment 2(a)(6)-2, and 5 USC 6103(a) (federal-holidays-6103). These are legal dates, not observed office closures. Sundays are a separate exclusion."
         review: "source checked; counsel review required"
         predecessor: ""
       - id: trid-holidays-2027
@@ -241,7 +241,7 @@ settings:
         end: "2028-01-01"
         status: known
         value: ["2027-01-01", "2027-01-18", "2027-02-15", "2027-05-31", "2027-06-19", "2027-07-04", "2027-09-06", "2027-10-11", "2027-11-11", "2027-11-25", "2027-12-25"]
-        rationale: "12 CFR 1026.2(a)(6), comment 2(a)(6)-2. These are legal dates, not observed office closures. Sundays are a separate exclusion."
+        rationale: "12 CFR 1026.2(a)(6), comment 2(a)(6)-2, and 5 USC 6103(a) (federal-holidays-6103). These are legal dates, not observed office closures. Sundays are a separate exclusion."
         review: "source checked; counsel review required"
         predecessor: trid-holidays-2026
       - id: trid-holidays-2028
@@ -249,7 +249,7 @@ settings:
         end: "2029-01-01"
         status: known
         value: ["2028-01-01", "2028-01-17", "2028-02-21", "2028-05-29", "2028-06-19", "2028-07-04", "2028-09-04", "2028-10-09", "2028-11-11", "2028-11-23", "2028-12-25"]
-        rationale: "12 CFR 1026.2(a)(6), comment 2(a)(6)-2. These are legal dates, not observed office closures. Sundays are a separate exclusion."
+        rationale: "12 CFR 1026.2(a)(6), comment 2(a)(6)-2, and 5 USC 6103(a) (federal-holidays-6103). These are legal dates, not observed office closures. Sundays are a separate exclusion."
         review: "source checked; counsel review required"
         predecessor: trid-holidays-2027
   - key: hpml.rate_spread_thresholds
@@ -328,6 +328,15 @@ settings:
     consumers: [los, compliance]
     tests: [fhfa-county-and-unit-selection]
     rows:
+      - id: fhfa-county-2026
+        start: "2026-01-01"
+        end: "2027-01-01"
+        reference: fhfa-county-2026
+        status: known
+        value: {sha256: "37bcc60143ee4f58ea2be1f6467122a99df7ba4ef71a11ff3c1cfe1fa81f2fd6", format: xlsx, sheet: first, area_keys: "state FIPS and county FIPS", unit_columns: "one, two, three and four units", unsupported: "unknown area, unit count or product"}
+        rationale: "FHFA 2026 county table. Select the actual county and property unit count. A national baseline is not a universal county limit."
+        review: "source checked; counsel review required"
+        predecessor: ""
       - id: fhfa-county-2027
         start: "2027-01-01"
         end: "2028-01-01"
@@ -335,7 +344,7 @@ settings:
         value: {sha256: e51647a55f183588a8c6848daf6e25affb0b36f9d9695ebe9efad51573e5398c, format: xlsx, sheet: first, area_keys: "state FIPS and county FIPS", unit_columns: "one, two, three and four units", unsupported: "unknown area, unit count or product"}
         rationale: "FHFA 2027 county table. Select the actual county and property unit count. A national baseline is not a universal county limit."
         review: "source checked; counsel review required"
-        predecessor: ""
+        predecessor: fhfa-county-2026
   - key: llim.borrower.maximum_fraction
     kind: law
     type: decimal
@@ -407,8 +416,9 @@ settings:
     tests: [hvcre-ltv-categories]
     rows:
       - id: hvcre-ltv-snapshot
-        start: "2026-12-10"
+        start: "2026-02-25"
         end: "2026-12-11"
+        reference: hvcre-ltv-correction-2026
         status: known
         value:
           - {category: raw_land, percent: "65"}
@@ -417,8 +427,8 @@ settings:
           - {category: one_to_four_family_residential_construction, percent: "85"}
           - {category: improved_property, percent: "85"}
           - {category: owner_occupied_one_to_four_family_and_home_equity, percent: "85"}
-        rationale: "12 CFR part 628 Appendix A Table A, including footnotes. Owner occupied and home equity above 85 percent require the specified credit enhancement. Project phase and cross-collateralization conditions also apply. The archive confirms this snapshot date only."
-        review: "source checked; counsel review required; D25 memorandum unavailable"
+        rationale: "12 CFR part 628 Appendix A Table A, including footnotes and 91 FR 3027 technical correction. Owner occupied and home equity above 85 percent require the specified credit enhancement. Project phase and cross-collateralization conditions also apply."
+        review: "source checked; counsel review required; D25 exact-day and material-change scope remain separate"
         predecessor: ""
   - key: fzd.nfip.regular_program_maxima
     kind: law
@@ -580,6 +590,24 @@ settings:
         rationale: "2027 FFIEC filing guide capture. Select by reporting year. The capture includes inline layout and item sections. Code-list parity needs separate verification."
         review: "source checked; detailed code parity needs review"
         predecessor: hmda-fig-overview-2026
+  - key: hmda.annual_reporting
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: hmda_annual_reporting
+    reference: hmda-1003-5
+    consumers: [los, compliance]
+    tests: [hmda-annual-reporting]
+    rows:
+      - id: hmda-annual-reporting-snapshot
+        start: "2026-12-10"
+        end: "2026-12-11"
+        status: known
+        value: {month_day: "03-01", year: following_reporting_year, weekend: next_monday, minimum_retention_years: "3", scope: annual_register}
+        rationale: "12 CFR 1003.5(a)(1)(i) and (iii). An authorized representative certifies the submission. Quarterly submission has distinct coverage and timing. This archive confirms only the snapshot date."
+        review: "source checked; counsel review required; filing is outside demo scope"
+        predecessor: ""
   - key: hmda.appendix_b.native_categories
     kind: reference_data
     type: object
@@ -956,7 +984,7 @@ settings:
     selector: event_date
     scope: native_deadline
     reference: ecfr-12-cfr-1026-35-2026-10-07
-    consumers: [los]
+    consumers: [los, compliance]
     tests: [deadline-source-crosswalk]
     rows:
       - id: dl_16_not_closed-row-19-snapshot
@@ -1092,4 +1120,381 @@ settings:
         value: {native_id: "DL-31", clock: "30 calendar days", legal_event: "end of calendar quarter of final action", condition: "Native final-action trigger must use the end of its quarter, not 30 days from action."}
         rationale: "12 CFR 1003.4(f); DIV8/P[84]. Native final-action trigger must use the end of its quarter, not 30 days from action. Archive proves this snapshot date only."
         review: "source checked; consumer event and calendar need review"
+        predecessor: ""
+  - key: mla.mapr.maximum
+    kind: law
+    type: decimal
+    unit: percent
+    selector: event_date
+    scope: mla_covered_credit
+    reference: ecfr-32-cfr-232-4-2026-12-07
+    consumers: [compliance]
+    tests: [mla-mapr-boundary]
+    operator: le
+    minimum: "0"
+    rows:
+      - id: mla-mapr-snapshot
+        start: "2026-12-07"
+        end: "2026-12-08"
+        status: known
+        value: "36"
+        rationale: "32 CFR 232.4(b). Apply only to covered credit and a covered borrower. MAPR includes the prescribed charges; it is not simply APR. For open-end credit test each applicable billing cycle. Snapshot only."
+        review: "source checked; covered status and charges need evidence"
+        predecessor: ""
+  - key: mla.covered_borrower.safe_harbor_timing
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: mla_covered_borrower_check
+    reference: ecfr-32-cfr-232-5-2026-12-07
+    consumers: [compliance]
+    tests: [mla-safe-harbor-timing]
+    rows:
+      - id: mla-safe-harbor-snapshot
+        start: "2026-12-07"
+        end: "2026-12-08"
+        status: known
+        value: {before_initiation_or_application_days: "30", firm_offer_response_days: "60", firm_offer_rule: "covered status used in developing or processing the offer", evidence: "per-consumer method and retained record"}
+        rationale: "32 CFR 232.5(b)(3)(i)-(iii). The 30-day period is tied to initiation or application, not a generic expiration date. Offer checks have their own conditions. Snapshot only."
+        review: "source checked; exact event sequence and person need evidence"
+        predecessor: ""
+  - key: vmi.dwelling.maximum_units
+    kind: law
+    type: integer
+    unit: count
+    selector: application_date
+    scope: regulation_b_monitoring_dwelling
+    reference: ecfr-12-cfr-1002-13-2026-10-07
+    consumers: [compliance]
+    tests: [vmi-dwelling-units]
+    operator: le
+    minimum: "1"
+    rows:
+      - id: vmi-dwelling-snapshot
+        start: "2026-10-07"
+        end: "2026-10-08"
+        status: known
+        value: "4"
+        rationale: "12 CFR 1002.13(b)(2) defines dwelling as a residential structure with one to four units. Other collection conditions and the monitoring firewall are separate. Snapshot only."
+        review: "source checked; coverage facts remain required"
+        predecessor: ""
+  - key: esign.prior_consent.exception
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: esign_prior_consent
+    reference: usc-15-7001-2024
+    consumers: [compliance]
+    tests: [esign-prior-consent]
+    rows:
+      - id: esign-prior-consent-snapshot
+        start: "2025-01-06"
+        end: "2025-01-07"
+        status: known
+        value: {before: "2000-10-01", operator: lt, condition: "prior consent to electronic records as permitted by applicable law"}
+        rationale: "15 USC 7001(c)(5) and effective-date note. The captured 2024 code states current through 2025-01-06. The date alone does not establish valid consent or withdrawal."
+        review: "source checked; consent evidence is separate"
+        predecessor: ""
+  - key: fcra.information_request.timing
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: fcra_information_requests
+    reference: usc-15-1681m-2024
+    consumers: [compliance]
+    tests: [fcra-request-timing]
+    rows:
+      - id: fcra-information-timing-snapshot
+        start: "2025-01-06"
+        end: "2025-01-07"
+        status: known
+        value: {third_party_request_days: "60", third_party_start: consumer_learns_of_action, third_party_disclosure: reasonable_period, affiliate_request_days: "60", affiliate_start: notice_transmission, affiliate_disclosure_days: "30", affiliate_disclosure_start: request_receipt}
+        rationale: "15 USC 1681m(b)(1) and (b)(2)(A)(ii). Third-party and affiliate routes use different events. The captured 2024 code states current through 2025-01-06."
+        review: "source checked; event, consumer and reasonable-time proof remain separate"
+        predecessor: ""
+  - key: fcra.risk_pricing.notice_timing
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: risk_based_pricing_notice
+    reference: ecfr-12-cfr-1022-73-2026-12-07
+    consumers: [compliance]
+    tests: [fcra-notice-events]
+    rows:
+      - id: fcra-risk-notice-snapshot
+        start: "2026-12-07"
+        end: "2026-12-08"
+        status: known
+        value: {earliest: approval_communicated, closed_end_latest: before_consummation, open_end_latest: before_first_transaction, separate_cases: account_review_and_contemporaneous_purchase}
+        rationale: "12 CFR 1022.73(c)(1) and (3). Same-day events require order evidence. Account review and contemporaneous purchase have distinct provisions. Snapshot only."
+        review: "source checked; event order and applicable branch remain required"
+        predecessor: ""
+  - key: fcra.multiple_consumers.notice
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: risk_pricing_multiple_consumers
+    reference: ecfr-12-cfr-1022-75-2026-12-07
+    consumers: [compliance]
+    tests: [fcra-individual-notices]
+    rows:
+      - id: fcra-multiple-consumers-snapshot
+        start: "2026-12-07"
+        end: "2026-12-08"
+        status: known
+        value: {risk_notice_with_score: separate_notice_each_consumer, risk_notice_without_score_same_address: joint_notice_permitted, score_exception_notice: separate_notice_each_consumer, score_content: recipient_score_only}
+        rationale: "12 CFR 1022.75(c)(1)-(2). The shared-address exception applies only to the specified no-score risk notice. The credit-score exception notices remain separate. Snapshot only."
+        review: "source checked; recipient and actual notice evidence remain required"
+        predecessor: ""
+  - key: respa.counseling_list.maximum_age
+    kind: law
+    type: integer
+    unit: day
+    selector: event_date
+    scope: respa_counseling_list
+    reference: ecfr-12-cfr-1024-20-2026-12-07
+    consumers: [compliance]
+    tests: [respa-counseling-list-age]
+    operator: le
+    minimum: "0"
+    rows:
+      - id: respa-counseling-list-snapshot
+        start: "2026-12-07"
+        end: "2026-12-08"
+        status: known
+        value: "30"
+        rationale: "12 CFR 1024.20(a)(1). The list must come from a permitted source no earlier than 30 days before it is provided. Coverage and the three-business-day delivery duty are separate. Snapshot only."
+        review: "source checked; source and delivery evidence remain required"
+        predecessor: ""
+  - key: respa.initial_escrow_statement.timing
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: respa_initial_escrow
+    reference: ecfr-12-cfr-1024-17-2026-12-07
+    consumers: [los, compliance]
+    tests: [respa-initial-escrow-timing]
+    rows:
+      - id: respa-initial-escrow-snapshot
+        start: "2026-12-07"
+        end: "2026-12-08"
+        status: known
+        value: {days: "45", unit: calendar_day, loan_condition_account_trigger: settlement, later_account_trigger: account_establishment}
+        rationale: "12 CFR 1024.17(g)(1)-(2). The triggering event differs for accounts established after settlement that are not a loan condition. Snapshot only."
+        review: "source checked; account conditions and event dates remain required"
+        predecessor: ""
+  - key: elig.processing_marketing.ownership
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: fca_processing_marketing
+    reference: ecfr-12-cfr-613-3010-2026-12-07
+    consumers: [los, compliance]
+    tests: [elig-processing-ownership]
+    rows:
+      - id: elig-processing-snapshot
+        start: "2026-12-07"
+        end: "2026-12-08"
+        status: known
+        value: {majority_percent: "50", majority_operator: gt, minority_min_percent: "25", minority_operator: ge, minority_throughput_percent: "20", throughput_operator: ge, conditions: "eligible owners, regular production and management representation as applicable"}
+        rationale: "12 CFR 613.3010(a)(2)-(4). The direct-extension alternatives in (a)(5) use distinct denominators. Ownership alone does not establish eligibility. Snapshot only."
+        review: "source checked; entity and throughput evidence remain required"
+        predecessor: ""
+  - key: elig.processing_marketing.direct_extension
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: fca_processing_marketing_extension
+    reference: ecfr-12-cfr-613-3010-2026-12-07
+    consumers: [los, compliance]
+    tests: [elig-direct-extension-denominators]
+    rows:
+      - id: elig-extension-snapshot
+        start: "2026-12-07"
+        end: "2026-12-08"
+        status: known
+        value: {entity_throughput_percent: "20", borrower_output_percent: "50", operator: ge, conditions: "direct extension, created primarily for eligible borrower throughput, support and functional integration"}
+        rationale: "12 CFR 613.3010(a)(5), including (iv)(A)-(B). The alternatives use different denominators and require the other listed conditions. Snapshot only."
+        review: "source checked; entity and throughput evidence remain required"
+        predecessor: ""
+  - key: cev.fca.appraisal_thresholds
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: fca_real_estate_appraisal
+    reference: ecfr-12-cfr-614-4260-2026-12-07
+    consumers: [los, compliance]
+    tests: [cev-appraisal-thresholds]
+    rows:
+      - id: cev-appraisal-snapshot
+        start: "2026-12-07"
+        end: "2026-12-08"
+        status: known
+        value: {licensed_above_usd: "250000", certified_above_usd: "1000000", business_loan_max_usd: "1000000", operator_for_appraiser_requirement: gt, business_loan_operator: le}
+        rationale: "12 CFR 614.4260(b)(1)-(2) and (c)(1)-(2). The business-loan exception requires its own repayment conditions. Other exemptions and stricter HPML appraisal duties remain separate. Snapshot only."
+        review: "source checked; transaction and repayment evidence remain required"
+        predecessor: ""
+  - key: terr.chartered_territory.conditions
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: fca_chartered_territory
+    reference: ecfr-12-cfr-614-4070-2026-12-07
+    consumers: [los, compliance]
+    tests: [terr-notice-concurrence]
+    rows:
+      - id: terr-conditions-snapshot
+        start: "2026-12-07"
+        end: "2026-12-08"
+        status: known
+        value: {headquarters_and_operations_inside_partial_outside: notice_to_all_similar_credit_institutions, headquarters_outside_partial_inside: concurrence_of_similar_credit_institutions, wholly_outside: "policy authorization, no significant shift, concurrence, designation and monitoring", fdic_purchase: "separate notice and subsequent financing conditions"}
+        rationale: "12 CFR 614.4070(a)-(d). Headquarters, all financed locations and relevant institutions are separate facts. An empty search does not establish a complete set or prove notice sequence. Snapshot only."
+        review: "source checked; charter and institution evidence remain required"
+        predecessor: ""
+  - key: ecoa.business_notice.revenue_boundary
+    kind: law
+    type: decimal
+    unit: USD
+    selector: event_date
+    scope: ecoa_business_notice
+    reference: ecfr-12-cfr-1002-9-2026-10-07
+    consumers: [los, compliance]
+    tests: [ecoa-business-revenue-boundary]
+    operator: le
+    minimum: "0"
+    rows:
+      - id: ecoa-business-revenue-snapshot
+        start: "2026-10-07"
+        end: "2026-10-08"
+        status: known
+        value: "1000000"
+        rationale: "12 CFR 1002.9(a)(3)(i)-(ii). Use gross revenues in the preceding fiscal year. Trade credit, factoring and similar credit have separate treatment. Farm Credit borrower-rights duties are separate. Snapshot only."
+        review: "source checked; fiscal-year evidence and credit type remain required"
+        predecessor: ""
+  - key: hmda.excluded.small_amount
+    kind: law
+    type: decimal
+    unit: USD
+    selector: event_date
+    scope: hmda_transaction
+    reference: ecfr-12-cfr-1003-3-2026-10-07
+    consumers: [los, compliance]
+    tests: [hmda-small-amount-boundary]
+    operator: lt
+    minimum: "0"
+    rows:
+      - id: hmda-small-amount-snapshot
+        start: "2026-10-07"
+        end: "2026-10-08"
+        status: known
+        value: "500"
+        rationale: "12 CFR 1003.3(c)(7). Exclusion applies when the total dollar amount is less than 500 dollars; equality does not meet this exclusion. Snapshot only."
+        review: "source checked; other coverage and exclusions remain separate"
+        predecessor: ""
+  - key: hmda.institution.origination_thresholds
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: hmda_institution
+    reference: ecfr-12-cfr-1003-2-2026-10-07
+    consumers: [compliance]
+    tests: [hmda-institution-volume]
+    rows:
+      - id: hmda-institution-volume-snapshot
+        start: "2026-10-07"
+        end: "2026-10-08"
+        status: known
+        value: {closed_end_count: "25", open_end_count: "200", operator: ge, period: each_of_two_preceding_calendar_years}
+        rationale: "12 CFR 1003.2(g)(1)(v) and (g)(2)(ii). Count only loans and lines within the cited rules; institution coverage has other criteria. The LOS reporter flags are not independent proof of the raw counts. Snapshot only."
+        review: "source checked; institutional scope and both annual counts remain required"
+        predecessor: ""
+  - key: trid.estimated_charges.aggregate_tolerance
+    kind: law
+    type: decimal
+    unit: percent
+    selector: event_date
+    scope: trid_aggregate_charges
+    reference: ecfr-12-cfr-1026-19-2026-10-07
+    consumers: [compliance]
+    tests: [trid-aggregate-tolerance]
+    operator: le
+    minimum: "0"
+    rows:
+      - id: trid-aggregate-tolerance-snapshot
+        start: "2026-10-07"
+        end: "2026-10-08"
+        status: known
+        value: "10"
+        rationale: "12 CFR 1026.19(e)(3)(ii). The test concerns the aggregate of the specified third-party services and recording fees; it is not a tolerance for all charges. Apply the conditions and permitted revisions separately. Snapshot only."
+        review: "source checked; native LOS seed has no exact parameter reader located"
+        predecessor: ""
+  - key: llim.related_borrower.attribution
+    kind: law
+    type: object
+    unit: none
+    selector: event_date
+    scope: fca_related_borrower
+    reference: ecfr-12-cfr-614-4359-2026-12-07
+    consumers: [los, compliance]
+    tests: [llim-attribution-conditions]
+    rows:
+      - id: llim-attribution-snapshot
+        start: "2026-12-07"
+        end: "2026-12-08"
+        status: known
+        value: {stock_percent: "50", voting_percent: "25", receipts_percent: "50", operator: ge, voting_condition: "one of the stated control conditions", receipts_condition: "obligation to supply receipts and debt service depends on continuing income"}
+        rationale: "12 CFR 614.4359(a)(2)-(3). A share alone does not establish every attribution path. The 50 percent receipts test also requires the specified repayment dependency. Snapshot only."
+        review: "source checked; related parties, control and income dependency remain required"
+        predecessor: ""
+  - key: elig.rural_area.population
+    kind: law
+    type: integer
+    unit: count
+    selector: event_date
+    scope: fca_rural_area
+    reference: ecfr-12-cfr-613-3030-2026-12-07
+    consumers: [los, compliance]
+    tests: [elig-rural-population]
+    operator: le
+    minimum: "0"
+    rows:
+      - id: elig-rural-population-snapshot
+        start: "2026-12-07"
+        end: "2026-12-08"
+        status: known
+        value: "2500"
+        rationale: "12 CFR 613.3030(a)(3). Rural area means open country and may include a town or village with not more than 2500 persons. Other rural-home eligibility conditions remain separate. Snapshot only."
+        review: "source checked; geography and eligibility evidence remain required"
+        predecessor: ""
+  - key: elig.farm_related_service.income_share
+    kind: law
+    type: decimal
+    unit: percent
+    selector: event_date
+    scope: fca_farm_related_service
+    reference: ecfr-12-cfr-613-3020-2026-12-07
+    consumers: [los, compliance]
+    tests: [elig-service-income-share]
+    operator: gt
+    minimum: "0"
+    maximum: "100"
+    rows:
+      - id: elig-service-income-snapshot
+        start: "2026-12-07"
+        end: "2026-12-08"
+        status: known
+        value: "50"
+        rationale: "12 CFR 613.3020(b)(1)-(2). More than 50 percent and 50 percent or less have different activity scopes; apply the consistent gross or net sales measure and other eligibility conditions. Snapshot only."
+        review: "source checked; income basis and qualifying services remain required"
         predecessor: ""
