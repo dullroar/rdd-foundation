@@ -33,7 +33,7 @@ The exact Bash gate is in the header. Use isolated temporary files and synthetic
 
 ## Resume notes
 
-Partial work only. The predecessor schema supports `reference_data`. Both FCA
+The predecessor schema supports `reference_data`. Both FCA
 PDF requests are acquired. The registry separates FCA guidance from lender
 adoption and retains the material-change condition. A source snapshot alone
 does not establish a full legal effective period. Counsel must review scope,
@@ -66,8 +66,7 @@ baseline and may substitute an unconsummated amount for HPML principal. Its
 flood comparison needs proof of original principal and the one-year term. LOS
 annual NFIP 2027 values and application of snapshot rules on other dates need
 dated evidence. The captured HMDA item and Appendix B tables are native
-engineering reference data, not proof of complete filing-guide parity. Complete
-the remaining reader, source and condition checks before calling the step done.
+engineering reference data. Filing-guide parity remains open.
 
 The exact gate passed 24 tests on the isolated preparation branch, including
 2026 area/unit selection and a policy-extension hook. The 2027-02-01 HPML
@@ -75,9 +74,7 @@ spread lookup requires review because its dated rule row and APOR observation
 are unsupported. Most code sites still have structural roles rather than a
 source-reviewed disposition. The LOS related-borrower receipts branch does not
 show the full statutory debt-service dependency. A passing gate does not
-establish that every actual regulatory site is reconciled. Continue the native
-reader, source, event and unit review; then rerun the exact gate in the driver
-worktree with both pins.
+establish that every actual regulatory site is reconciled.
 
 The previously identified 39 pack leaves now have individual dispositions.
 Seventeen remain unresolved: sixteen native replay start/end boundaries do not
@@ -98,12 +95,15 @@ false default for a missing securing-dwelling marker; the MLA draft anchors a
 30-day check to recorded receipt without proving initiation. Keep these as
 scoped review issues; do not alter consumer decisions in this step.
 
-Minimum plan amendment if this work is handed off: add one sequential step
-after 05 and before 06, with the same four data, reconciliation and test paths
-as touches. Require it to resolve the 17 explicitly bounded pack boundary/transition
-questions, then trace source-bearing duties in each named code and
-reference cohort to a setting, a documented non-setting safeguard, a policy
-owner or a specific unresolved fact/source. Its gate must retain the full
-partition and existing source/digest tests and fail on any missing identified
-site or unexplained regulatory value. Make 06 depend on that step. Do not
-treat generic AST role labels or a passing partial test as legal review.
+The lead independently ran all 24 tests in the reconciled driver worktree
+with both frozen consumer pins. The lead also replayed the native HVCRE
+owner-occupied case at 85% and 85.01%. The native result crossed the limit
+at 85.01%, and the native schema rejected a separate guarantee field.
+Keep that limitation in downstream review.
+
+The lead accepted the named source-backed values and the specific open
+dispositions for this step. Step 06 must reconcile the remaining site
+cohorts and reject unexplained exclusions before release. Keep the 17 dated
+pack and transition questions, the date and source gaps above, and the
+listed native scope differences visible. A source or reader gap stays
+review-required until the relevant evidence is available.
