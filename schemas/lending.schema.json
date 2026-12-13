@@ -19,8 +19,12 @@
         "reference": {"$ref": "#/$defs/text"},
         "status": {"enum": ["known", "unknown"]}, "value": {},
         "rationale": {"$ref": "#/$defs/text"}, "review": {"$ref": "#/$defs/text"},
-        "predecessor": {"type": "string"}
+        "predecessor": {"type": "string"},
+        "owner": {"type": "string", "pattern": "\\S"},
+        "decisions": {"type": "array", "minItems": 1, "uniqueItems": true,
+                      "items": {"type": "string", "pattern": "^D(0[1-9]|1[0-9]|2[0-5])$"}}
       },
+      "dependentRequired": {"decisions": ["owner"]},
       "allOf": [
         {"if": {"properties": {"status": {"const": "known"}}}, "then": {"required": ["value"]}, "else": {"not": {"required": ["value"]}}}
       ]
