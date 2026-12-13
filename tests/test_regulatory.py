@@ -66,6 +66,24 @@ class RegulatoryTests(unittest.TestCase):
             actual = self.registry.lookup(key, 'consummation_date', str(annual['year']) + '-12-31', 'hpml_appraisal')
             self.assertEqual(Decimal(actual['value']), Decimal(annual['threshold_amount']))
 
+    def test_small_creditor_asset_source_and_risk_weight(self):
+        raw = (ROOT / 'authorities/objects/1cb0c0e53e1d2d5b3a77f9b4f9c06e6a864ffbf1829b050e88f612148fa8d748').read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), '1cb0c0e53e1d2d5b3a77f9b4f9c06e6a864ffbf1829b050e88f612148fa8d748')
+        for text in (b'$2,717,000,000', b'$2,785,000,000', b'before April 1, 2026', b'December 31, 2025'):
+            self.assertIn(text, raw)
+        key = 'atr.qm.small_creditor.asset_threshold'
+        lookup = lambda d: self.registry.lookup(key, 'consummation_date', d, 'small_creditor_asset_test')
+        self.assertEqual(lookup('2025-12-31')['value'], '2717000000')
+        self.assertEqual(lookup('2026-01-01')['status'], 'review_required')
+        self.assertEqual(lookup('2026-01-06')['status'], 'review_required')
+        self.assertEqual(lookup('2026-01-07')['value'], '2785000000')
+        self.assertFalse(Decimal('2785000000') < Decimal(lookup('2026-01-07')['value']))
+        rule = (ROOT / 'authorities/objects/bde7d8dc505b8974b73327eccf92772fd1881073ec2a380fa7b2585f11463d61').read_bytes().replace(b'\x00', b'')
+        self.assertIn(b'assign a 150-percent risk weight to an HVCRE', rule)
+        weight = self.registry.lookup('hvcre.exposure.risk_weight', 'event_date', '2025-01-01', 'fca_hvcre_exposure')
+        self.assertEqual((weight['value'], weight['reference']), ('150', 'fr-89-25117'))
+        self.assertEqual(self.registry.lookup('hvcre.exposure.risk_weight', 'event_date', '2026-01-01', 'fca_hvcre_exposure')['status'], 'review_required')
+
     def test_qm_annual_values_and_rate_units(self):
         key = 'atr.qm.annual_amounts'
         for date, high, fee in [('2026-12-31', '137958', '4139'),

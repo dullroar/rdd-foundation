@@ -1,5 +1,53 @@
 version: "1"
 settings:
+  - key: atr.qm.small_creditor.asset_threshold
+    kind: interpretation
+    type: decimal
+    unit: USD
+    selector: consummation_date
+    scope: small_creditor_asset_test
+    reference: ecfr-12-cfr-1026-supplement-i-2026-12-10
+    consumers: [los]
+    tests: [small-creditor-asset-years]
+    operator: lt
+    minimum: "0"
+    rows:
+      - id: small-creditor-assets-2025
+        start: "2025-01-01"
+        end: "2026-01-01"
+        status: known
+        value: "2717000000"
+        rationale: "Comment 35(b)(2)(iii)-1.iii.E item 13: creditor and affiliates regularly extending covered first-lien transactions, total assets on December 31 2024 strictly less than threshold. May also apply to 2026 consummation when application was received before April 1 2026; this is an alternative, not universal grace. Other small-creditor conditions apply."
+        review: "source checked; alternative requires application date and separate assets"
+        predecessor: ""
+      - id: small-creditor-assets-2026
+        start: "2026-01-07"
+        end: "2027-01-01"
+        status: known
+        value: "2785000000"
+        rationale: "Comment 35(b)(2)(iii)-1.iii.E: creditor and affiliates regularly extending covered first-lien transactions, total assets on December 31 2025 strictly less than threshold. It also describes an alternative for a 2027 consummation with application received before April 1 2027. Annual final rule effective January 7; January 1-6 requires review."
+        review: "source checked; January 1-6 applicability and alternative selector require review"
+        predecessor: small-creditor-assets-2025
+  - key: hvcre.exposure.risk_weight
+    kind: law
+    type: decimal
+    unit: percent
+    selector: event_date
+    scope: fca_hvcre_exposure
+    reference: fr-89-25117
+    consumers: [los]
+    tests: [hvcre-risk-weight]
+    operator: eq
+    minimum: "0"
+    rows:
+      - id: hvcre-risk-weight-effective-day
+        start: "2025-01-01"
+        end: "2025-01-02"
+        status: known
+        value: "150"
+        rationale: "89 FR 25117 adds 12 CFR 628.32(j), effective January 1 2025: a System institution assigns 150 percent to an HVCRE exposure. Exposure classification, exceptions and any FCA implementation guidance remain separate. This bounded row establishes the effective day only."
+        review: "source checked; later legal continuity and native 2026 replay require review"
+        predecessor: ""
   - key: hpml.appraisal.small_loan_exemption
     kind: interpretation
     type: decimal

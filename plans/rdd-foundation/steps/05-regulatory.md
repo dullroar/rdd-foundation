@@ -44,8 +44,8 @@ checked against the frozen census. It includes 63 LOS regulatory seed values,
 533 Compliance seed leaves, 55 annual cells, 102 holiday cells, 649 deadline
 cells, 26,847 literals, comparisons and fallbacks in LOS AR/deadline and
 Compliance domain rule files, and 26 individually traced outside sites. Of
-28,275 sites, 529 map to settings, 144 are for policy review, 912 are metadata
-and 26,690 remain unresolved. The full census has 146,528 sites. The other
+28,275 sites, 533 map to settings, 144 are for policy review, 912 are metadata
+and 26,686 remain unresolved. The full census has 146,528 sites. The other
 118,253 are partitioned into 4,958 named, owned review cohorts with a path,
 site IDs and a next review action. Cohort membership does not assert that a
 site is nonregulatory. Other source paths and code outside the selected boundary
@@ -69,7 +69,7 @@ dated evidence. The captured HMDA item and Appendix B tables are native
 engineering reference data, not proof of complete filing-guide parity. Complete
 the remaining reader, source and condition checks before calling the step done.
 
-The exact gate passed 23 tests on the isolated preparation branch, including
+The exact gate passed 24 tests on the isolated preparation branch, including
 2026 area/unit selection and a policy-extension hook. The 2027-02-01 HPML
 spread lookup requires review because its dated rule row and APOR observation
 are unsupported. Most code sites still have structural roles rather than a
@@ -87,8 +87,10 @@ metadata; the 2025 national one-unit limit is derived from the archived 2026
 release and its announced increase. Native HMDA field limits remain engineering
 reference data, and the cash-out purpose requires the refinancing definition.
 The 2012-07-01 LLIM 15% effective day is sourced; later historical continuity
-is not inferred. The LOS HVCRE risk weight needs the absent section 628.32(j),
-while the small-creditor asset amounts need the separate annual escrow sources.
+is not inferred. The HVCRE risk weight is sourced to 89 FR 25117 on its 2025 effective day;
+later legal continuity and the 2026 LOS replay remain review-required. The
+small-creditor asset amounts are sourced to comment 35(b)(2)(iii)-1.iii.E;
+January 1-6, 2026 and prior-year alternative selection require review.
 The committee-decision seed has no identified raw reader; flood exemption needs
 original principal and contractual term evidence. The HVCRE native evaluator applies an absolute owner-occupied LTV cap
 without the Table A footnote 2 enhancement. The LOS ATR evidence service uses a
