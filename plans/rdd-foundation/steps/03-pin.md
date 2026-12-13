@@ -1,6 +1,6 @@
 ---
 id: 03-pin
-status: pending
+status: done
 depends_on: [02-sources]
 touches:
   - authorities/**
@@ -9,9 +9,9 @@ lane: none
 gate: python3 scripts/rdd_sources.py --check
 requirements: [R1]
 agent: operator
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: operator
+claimed_at: "2026-12-13T18:36:34Z"
+evidence: gate passed 2026-12-13 (operator step, driver-verified)
 ---
 
 # Stage and verify actual sources and dated reference files
