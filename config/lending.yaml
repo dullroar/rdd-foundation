@@ -1,0 +1,328 @@
+version: "1"
+settings:
+  - key: hpml.appraisal.small_loan_exemption
+    kind: interpretation
+    type: decimal
+    unit: USD
+    selector: consummation_date
+    scope: hpml_appraisal
+    reference: hpml-2026
+    consumers: [los, compliance]
+    tests: [hpml-appraisal-year-boundary]
+    operator: le
+    minimum: "0"
+    rows:
+      - id: hpml-appraisal-2026
+        start: "2026-01-01"
+        end: "2027-01-01"
+        status: known
+        value: "34200"
+        rationale: "12 CFR 1026.35(c)(2)(ii), comment 3.xiii. Use amount at consummation."
+        review: "source checked; counsel review required"
+        predecessor: ""
+      - id: hpml-appraisal-2027
+        start: "2027-01-01"
+        end: "2028-01-01"
+        reference: hpml-2027
+        status: known
+        value: "35500"
+        rationale: "12 CFR 1026.35(c)(2)(ii), comment 3.xiv. Use amount at consummation."
+        review: "source checked; counsel review required"
+        predecessor: hpml-appraisal-2026
+  - key: atr.qm.annual_amounts
+    kind: interpretation
+    type: object
+    unit: none
+    selector: consummation_date
+    scope: qm
+    reference: atr-qm-2027
+    consumers: [compliance]
+    tests: [atr-qm-annual-boundaries]
+    rows:
+      - id: atr-qm-2024
+        start: "2024-01-01"
+        end: "2025-01-01"
+        status: known
+        value: {high: "130461", middle: "78277", middle_fee: "3914", five_percent: "26092", low: "16308", low_fee: "1305"}
+        rationale: "12 CFR 1026.43(e)(2)(vi) and (e)(3), annual amounts printed in 91 FR 80837."
+        review: "source checked; counsel review required"
+        predecessor: ""
+      - id: atr-qm-2025
+        start: "2025-01-01"
+        end: "2026-01-01"
+        status: known
+        value: {high: "134841", middle: "80905", middle_fee: "4045", five_percent: "26968", low: "16855", low_fee: "1348"}
+        rationale: "12 CFR 1026.43(e)(2)(vi) and (e)(3), corrected annual amounts in 91 FR 80837."
+        review: "source checked; counsel review required"
+        predecessor: atr-qm-2024
+      - id: atr-qm-2026
+        start: "2026-01-01"
+        end: "2027-01-01"
+        status: known
+        value: {high: "137958", middle: "82775", middle_fee: "4139", five_percent: "27592", low: "17245", low_fee: "1380"}
+        rationale: "12 CFR 1026.43(e)(2)(vi) and (e)(3), annual amounts printed in 91 FR 80837."
+        review: "source checked; counsel review required"
+        predecessor: atr-qm-2025
+      - id: atr-qm-2027
+        start: "2027-01-01"
+        end: "2028-01-01"
+        status: known
+        value: {high: "143215", middle: "85929", middle_fee: "4296", five_percent: "28643", low: "17902", low_fee: "1432"}
+        rationale: "12 CFR 1026.43(e)(2)(vi) and (e)(3), 91 FR 80837."
+        review: "source checked; counsel review required"
+        predecessor: atr-qm-2026
+  - key: atr.qm.points_fees_tiers
+    kind: interpretation
+    type: table
+    unit: none
+    selector: consummation_date
+    scope: qm
+    reference: atr-qm-2027
+    consumers: [compliance]
+    tests: [atr-qm-fee-tier-boundaries]
+    rows:
+      - id: atr-qm-fees-2024-2027
+        start: "2024-01-01"
+        end: "2028-01-01"
+        status: known
+        value:
+          - {minimum: high, maximum: none, limit_kind: percent, limit: "3"}
+          - {minimum: middle, maximum: high, limit_kind: USD, limit: middle_fee}
+          - {minimum: five_percent, maximum: middle, limit_kind: percent, limit: "5"}
+          - {minimum: low, maximum: five_percent, limit_kind: USD, limit: low_fee}
+          - {minimum: zero, maximum: low, limit_kind: percent, limit: "8"}
+        rationale: "12 CFR 1026.43(e)(3), comments 1.x through 1.xiii in 91 FR 80837. Minimum is inclusive and maximum exclusive. Amount names refer to atr.qm.annual_amounts."
+        review: "source checked; counsel review required"
+        predecessor: ""
+  - key: atr.qm.rate_spread_tiers
+    kind: interpretation
+    type: table
+    unit: none
+    selector: consummation_date
+    scope: general_qm
+    reference: atr-qm-2027
+    consumers: [compliance]
+    tests: [atr-qm-spread-tier-boundaries]
+    rows:
+      - id: atr-qm-spreads-2024-2027
+        start: "2024-01-01"
+        end: "2028-01-01"
+        status: known
+        value:
+          - {lien: first, property: other, minimum: high, maximum: none, threshold_percentage_points: "2.25"}
+          - {lien: first, property: other, minimum: middle, maximum: high, threshold_percentage_points: "3.5"}
+          - {lien: first, property: other, minimum: zero, maximum: middle, threshold_percentage_points: "6.5"}
+          - {lien: first, property: manufactured_home, minimum: zero, maximum: high, threshold_percentage_points: "6.5"}
+          - {lien: first, property: manufactured_home, minimum: high, maximum: none, threshold_percentage_points: "2.25"}
+          - {lien: subordinate, property: any, minimum: middle, maximum: none, threshold_percentage_points: "3.5"}
+          - {lien: subordinate, property: any, minimum: zero, maximum: middle, threshold_percentage_points: "6.5"}
+        rationale: "12 CFR 1026.43(e)(2)(vi), comments 1.x through 1.xiii in 91 FR 80837. A spread at or above the threshold fails this General QM pricing condition. Minimum is inclusive and maximum exclusive. Amount names refer to atr.qm.annual_amounts."
+        review: "source checked; counsel review required"
+        predecessor: ""
+  - key: trid.precise.legal_holidays
+    kind: interpretation
+    type: calendar
+    unit: none
+    selector: event_date
+    scope: trid_precise_business_day
+    reference: ecfr-12-cfr-1026-supplement-i-2026-12-10
+    consumers: [los, compliance]
+    tests: [trid-legal-observed-holidays]
+    rows:
+      - id: trid-holidays-2026
+        start: "2026-01-01"
+        end: "2027-01-01"
+        status: known
+        value: ["2026-01-01", "2026-01-19", "2026-02-16", "2026-05-25", "2026-06-19", "2026-07-04", "2026-09-07", "2026-10-12", "2026-11-11", "2026-11-26", "2026-12-25"]
+        rationale: "12 CFR 1026.2(a)(6), comment 2(a)(6)-2. These are legal dates, not observed office closures. Sundays are a separate exclusion."
+        review: "source checked; counsel review required"
+        predecessor: ""
+      - id: trid-holidays-2027
+        start: "2027-01-01"
+        end: "2028-01-01"
+        status: known
+        value: ["2027-01-01", "2027-01-18", "2027-02-15", "2027-05-31", "2027-06-19", "2027-07-04", "2027-09-06", "2027-10-11", "2027-11-11", "2027-11-25", "2027-12-25"]
+        rationale: "12 CFR 1026.2(a)(6), comment 2(a)(6)-2. These are legal dates, not observed office closures. Sundays are a separate exclusion."
+        review: "source checked; counsel review required"
+        predecessor: trid-holidays-2026
+      - id: trid-holidays-2028
+        start: "2028-01-01"
+        end: "2029-01-01"
+        status: known
+        value: ["2028-01-01", "2028-01-17", "2028-02-21", "2028-05-29", "2028-06-19", "2028-07-04", "2028-09-04", "2028-10-09", "2028-11-11", "2028-11-23", "2028-12-25"]
+        rationale: "12 CFR 1026.2(a)(6), comment 2(a)(6)-2. These are legal dates, not observed office closures. Sundays are a separate exclusion."
+        review: "source checked; counsel review required"
+        predecessor: trid-holidays-2027
+  - key: hpml.rate_spread_thresholds
+    kind: law
+    type: object
+    unit: none
+    selector: rate_set_date
+    scope: hpml
+    reference: ecfr-12-cfr-1026-35-2026-10-07
+    consumers: [los, compliance]
+    tests: [hpml-spread-and-clocks]
+    rows:
+      - id: hpml-spreads-snapshot
+        start: "2026-10-07"
+        end: "2026-10-08"
+        status: known
+        value: {first_lien_at_or_below_limit: "1.5", first_lien_above_limit: "2.5", subordinate_lien: "3.5", unit: percentage_point, operator: ge}
+        rationale: "12 CFR 1026.35(a)(1). Compare APR with APOR as of rate set; compare principal at consummation with the applicable Freddie Mac limit in effect when the rate is set. The archive confirms this snapshot date only."
+        review: "source checked; counsel review required"
+        predecessor: ""
+  - key: hpml.fhfa.national_one_unit
+    kind: reference_data
+    type: decimal
+    unit: USD
+    selector: rate_set_date
+    scope: conforming_limit_national_one_unit
+    reference: fhfa-national-2026
+    consumers: [los, compliance]
+    tests: [fhfa-limit-year-boundary]
+    minimum: "0"
+    rows:
+      - id: fhfa-national-2026
+        start: "2026-01-01"
+        end: "2027-01-01"
+        status: known
+        value: "832750"
+        rationale: "FHFA 2026 national baseline. The applicable property limit can differ by area and unit count."
+        review: "source checked; counsel review required"
+        predecessor: ""
+      - id: fhfa-national-2027
+        start: "2027-01-01"
+        end: "2028-01-01"
+        reference: fhfa-national-2027
+        status: known
+        value: "855400"
+        rationale: "FHFA 2027 national baseline. The applicable property limit can differ by area and unit count."
+        review: "source checked; counsel review required"
+        predecessor: fhfa-national-2026
+  - key: hpml.fhfa.county_limits
+    kind: reference_data
+    type: object
+    unit: none
+    selector: rate_set_date
+    scope: conforming_limit_county
+    reference: fhfa-county-2027
+    consumers: [los, compliance]
+    tests: [fhfa-county-and-unit-selection]
+    rows:
+      - id: fhfa-county-2027
+        start: "2027-01-01"
+        end: "2028-01-01"
+        status: known
+        value: {sha256: e51647a55f183588a8c6848daf6e25affb0b36f9d9695ebe9efad51573e5398c, format: xlsx, sheet: first, area_keys: "state FIPS and county FIPS", unit_columns: "one, two, three and four units", unsupported: "unknown area, unit count or product"}
+        rationale: "FHFA 2027 county table. Select the actual county and property unit count. A national baseline is not a universal county limit."
+        review: "source checked; counsel review required"
+        predecessor: ""
+  - key: llim.borrower.maximum_fraction
+    kind: law
+    type: decimal
+    unit: percent
+    selector: event_date
+    scope: fca_lending_limit
+    reference: ecfr-12-cfr-614-4353-2026-12-07
+    consumers: [los, compliance]
+    tests: [llim-15-percent-boundary]
+    operator: le
+    minimum: "0"
+    rows:
+      - id: llim-snapshot
+        start: "2026-12-07"
+        end: "2026-12-08"
+        status: known
+        value: "15"
+        rationale: "12 CFR 614.4353(a), subject to the rule's specific exceptions. Use the prior month-end lending-limit base. The archive confirms this snapshot date only."
+        review: "source checked; counsel review required"
+        predecessor: ""
+  - key: fzd.small_loan.original_principal
+    kind: law
+    type: decimal
+    unit: USD
+    selector: origination_date
+    scope: fca_flood_exception
+    reference: ecfr-12-cfr-614-4932-2026-12-10
+    consumers: [los, compliance]
+    tests: [fzd-small-loan-conjunction]
+    operator: le
+    minimum: "0"
+    rows:
+      - id: fzd-amount-snapshot
+        start: "2026-12-10"
+        end: "2026-12-11"
+        status: known
+        value: "5000"
+        rationale: "12 CFR 614.4932(b). Both original principal and original repayment term must meet the respective limits. The archive confirms this snapshot date only."
+        review: "source checked; counsel review required"
+        predecessor: ""
+  - key: fzd.small_loan.original_term
+    kind: law
+    type: integer
+    unit: year
+    selector: origination_date
+    scope: fca_flood_exception
+    reference: ecfr-12-cfr-614-4932-2026-12-10
+    consumers: [los, compliance]
+    tests: [fzd-small-loan-conjunction]
+    operator: le
+    minimum: "0"
+    rows:
+      - id: fzd-term-snapshot
+        start: "2026-12-10"
+        end: "2026-12-11"
+        status: known
+        value: "1"
+        rationale: "12 CFR 614.4932(b). Both original principal and original repayment term must meet the respective limits. The archive confirms this snapshot date only."
+        review: "source checked; counsel review required"
+        predecessor: ""
+  - key: hvcre.appendix_a.ltv_limits
+    kind: law
+    type: table
+    unit: none
+    selector: origination_date
+    scope: hvcre_ltv
+    reference: ecfr-12-cfr-628-appendix-a-2026-12-10
+    consumers: [compliance]
+    tests: [hvcre-ltv-categories]
+    rows:
+      - id: hvcre-ltv-snapshot
+        start: "2026-12-10"
+        end: "2026-12-11"
+        status: known
+        value:
+          - {category: raw_land, percent: "65"}
+          - {category: land_development, percent: "75"}
+          - {category: commercial_multifamily_other_nonresidential_construction, percent: "80"}
+          - {category: one_to_four_family_residential_construction, percent: "85"}
+          - {category: improved_property, percent: "85"}
+          - {category: owner_occupied_one_to_four_family_and_home_equity, percent: "85"}
+        rationale: "12 CFR part 628 Appendix A Table A, including footnotes. Owner occupied and home equity above 85 percent require the specified credit enhancement. Project phase and cross-collateralization conditions also apply. The archive confirms this snapshot date only."
+        review: "source checked; counsel review required; D25 memorandum unavailable"
+        predecessor: ""
+  - key: fzd.nfip.regular_program_maxima
+    kind: law
+    type: table
+    unit: none
+    selector: event_date
+    scope: nfip_regular_program
+    reference: nfip-61-6
+    consumers: [los, compliance]
+    tests: [nfip-property-coverage]
+    rows:
+      - id: nfip-maxima-snapshot
+        start: "2026-12-10"
+        end: "2026-12-11"
+        status: known
+        value:
+          - {property: single_family, coverage: building, maximum_usd: "250000"}
+          - {property: two_to_four_family, coverage: building, maximum_usd: "250000"}
+          - {property: other_residential, coverage: building, maximum_usd: "500000"}
+          - {property: residential_condominium_building, coverage: building, maximum_usd_per_unit: "250000"}
+          - {property: nonresidential, coverage: building, maximum_usd: "500000"}
+          - {property: residential, coverage: contents, maximum_usd: "100000"}
+          - {property: nonresidential, coverage: contents, maximum_usd: "500000"}
+        rationale: "44 CFR 61.6(a), Table 1. This is the Regular Program only. Table notes and aggregation rules also apply. The archive confirms this snapshot date only."
+        review: "source checked; counsel review required"
+        predecessor: ""

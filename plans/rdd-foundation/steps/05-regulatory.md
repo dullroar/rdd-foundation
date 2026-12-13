@@ -33,4 +33,29 @@ The exact Bash gate is in the header. Use isolated temporary files and synthetic
 
 ## Resume notes
 
-None yet.
+Partial work only. The registry has initial HPML, ATR, TRID calendar, FHFA,
+FCA lending limit, flood, NFIP and HVCRE records. Snapshot records cover only
+the captured day when legal effective dates are not proved. The FHFA county
+record points to the 2027 archived object and requires an area and unit count.
+The general creditor-office calendar is not a legal-holiday calendar. APOR
+observations remain unsupported. D06 and D25 still need the missing original
+FCA documents. Counsel must review legal readings and calendar windows.
+
+The census has 146,528 sites. Only two HPML annual table amount cells have
+explicit dispositions. All other sites remain unreviewed. `reconcile.py`
+reports them; it does not classify them by hash or path. Continue with the
+native readers, structured data, code, comparisons, fallback and prose. Extend
+the crosswalk, source checks and boundary tests. Do not treat the partial tests
+as proof of the acceptance requirements.
+
+The registry schema has no `reference_data` kind. FHFA reference data must not
+be labelled guidance. The lead will repair the predecessor schema and loader.
+Further substantive work remains after that repair. Tests before the schema
+change passed six partial cases, but the final seven-case gate fails at setup.
+
+- Failing command: `PYTHONPATH=tests python3 -m unittest -v test_regulatory` (exit 1; `/settings/6/kind: 'reference_data' is not one of` the schema kinds).
+- Working revision: `60d571eb4658a3ff09549691822cab99c44edcad`
+- Observed phase: gate
+- Saved work: `config/lending.yaml`, `foundation/reconcile.py`, `inventory/regulatory.csv`, `tests/test_regulatory.py`
+- Missing permission or path: predecessor schema and loader need `reference_data` support; they are outside this step's touches.
+- Next verification: repair the predecessor, then run `PYTHONPATH=tests python3 -m unittest -v test_regulatory` and continue the census review.
