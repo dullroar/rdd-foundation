@@ -31,6 +31,8 @@ jobs:
         run: python3 -m deterministic_controls check --root . --profile ci --format json --report "$RUNNER_TEMP/controls.json"
       - name: Plan preflight
         run: python3 scripts/plan_preflight.py --all
+      - name: Install the pinned build dependencies
+        run: python3 -m pip install -r requirements-build.txt
       - name: Verify smoke test prerequisites
         run: python3 -c 'import deterministic_controls'
       - name: Run all tests
