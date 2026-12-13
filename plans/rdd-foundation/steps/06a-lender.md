@@ -37,3 +37,16 @@ The exact Bash gate is in the header. Use isolated temporary files and synthetic
 ## Resume notes
 
 The lead added the registry schema to the editable paths. Record the decision owner and applicable D01–D25 IDs on the effective YAML row so the register can be derived and a missing owner rejected. Preserve compatibility with existing source and historical rows. The gate and acceptance are unchanged.
+
+The lead independently ran 13 lender tests, 13 policy tests and the 24
+regulatory regression tests at worker commit `8c1e7ad` with both frozen
+consumer pins. Context and whitespace checks passed. The registry has
+151 atomic control references across the 25 decisions. There are 150
+owned rows and one link to the independent D25 legal source. All 126
+linked issue seeds retain their first action.
+
+The local examples check configured choices and missing evidence.
+Native reader coverage and release projections follow in steps 06b and
+09. The paired consumer workflows still require their own evidence.
+Keep the disputed D25 dates and the missing February 2027 APOR observation
+visible in review.
