@@ -40,6 +40,14 @@ or implementation leads. These labels do not prove that an unresolved row
 has no peer. The individual assessments need evidenced duty-level results.
 The historical 17-row report directory is in `catalog/legacy-reports.json`.
 
+`catalog/los-duty-facets.json` adds source-backed duty facets for the named
+HPML, YBS, Regulation B, monitoring, ATR, TRID, E-SIGN, lending-limit and
+borrower-rights paths. The AR-07 facets keep ECOA and VMI separate. Related
+native requirements are candidates, not proven equivalent obligations.
+The LOS specification identifies 94 `AT-` rows as acceptance cases; they
+are classified as tests rather than legal duties. Other unclassified LOS
+rows remain a material gap and make the directory gate fail.
+
 `catalog/assessed-gaps.json` records a separate one-sided ECOA valuation-copy
 gap with the source and its owner. `catalog/assessment-probes.json` retains
 the four assessment probes and their expected follow-up. They are historical

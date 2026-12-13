@@ -29,9 +29,11 @@ def main():
     check_pin(LOS, inventory["los_revision"])
     deferred = {r["id"].zfill(3): r["reason"] for r in json.loads((ROOT / "catalog/los-deferred.json").read_text())["rows"]}
     los = {r["id"]: r for r in inventory["los"]}
+    los_spec = (LOS / "docs/spec/regulation-driven-loan-origination-requirements.md").read_text().splitlines()
     index = json.loads((ROOT / "authorities/index.json").read_text())
     sources = {r["source"]["id"] for r in index["records"] if "id" in r.get("source", {})}
     issue_path = ROOT / "plans/rdd-foundation/reference/issues.csv"
+    facets = json.loads((ROOT / "catalog/los-duty-facets.json").read_text())
     with issue_path.open(newline="") as stream:
         issues = list(csv.DictReader(stream))
     issue_by_domain = {}
@@ -90,13 +92,22 @@ def main():
         ident = row["id"]
         links = [{"id": peer["id"], "relationship": "pinned_trace_reference", "equivalence": "unproved"} for peer in rows if peer["repository"] == "compliance" and any(link["id"] == ident for link in peer["links"])]
         peer_domains = {peer["domain"] for peer in rows if peer["repository"] == "compliance" and any(link["id"] == ident for link in peer["links"])}
+        duty_facets = [facet for facet in facets if ident in facet["ids"]]
+        if duty_facets:
+            peer_domains.update(facet["domain"] for facet in duty_facets)
         domain = next(iter(peer_domains)) if len(peer_domains) == 1 else None
         is_deferred = ident in deferred
+        facet_owners = {facet["owner"] for facet in duty_facets}
+        acceptance_line = next((i for i, line in enumerate(los_spec, 1) if line.startswith(f"| {ident} |")), None) if ident.startswith("AT-") else None
+        if ident.startswith("AT-") and acceptance_line is None:
+            raise ValueError(f"acceptance case not found in native specification: {ident}")
         rows.append({
-            "repository": "los", "id": ident, "domain": domain, "domain_assignment": "trace_reference_only" if domain else "unassigned", "kind": "native_trace_row",
+            "repository": "los", "id": ident, "domain": domain, "domain_assignment": "duty_facets" if duty_facets else ("trace_reference_only" if domain else "unassigned"), "kind": "acceptance_test" if acceptance_line else "native_trace_row",
+            "duty_facets": duty_facets,
+            "nonduty_locator": {"path": "docs/spec/regulation-driven-loan-origination-requirements.md", "line": acceptance_line} if acceptance_line else None,
             "state": "unsupported" if is_deferred else "unresolved",
-            "owner": "LOS implementation lead" if is_deferred else "LOS crosswalk lead",
-            "reason": deferred[ident] if is_deferred else "Duty, infrastructure role and peer scope require individual assessment.",
+            "owner": "LOS test lead" if acceptance_line else ("LOS implementation lead" if is_deferred else (next(iter(facet_owners)) if len(facet_owners) == 1 else "LOS crosswalk lead")),
+            "reason": "Native specification identifies this as an acceptance case, not a separate legal duty." if acceptance_line else (deferred[ident] if is_deferred else ("The native duty facets preserve scope; each comparison needs separate proof." if duty_facets else "Duty, infrastructure role and peer scope require individual assessment.")),
             "spec": {"path": "docs/traceability.md", "id": ident},
             "fact_locator": {"path": "docs/traceability.md", "id": ident},
             "timing_locator": {"path": "docs/traceability.md", "id": ident},

@@ -106,6 +106,10 @@ class DirectoryTests(unittest.TestCase):
                 if row["repository"] == "los":
                     for path in row["test_paths"] + row["code_or_data"]:
                         self.assertTrue((Path(los) / path).is_file(), path)
+                    if row["kind"] == "acceptance_test":
+                        loc = row["nonduty_locator"]
+                        line = (Path(los) / loc["path"]).read_text().splitlines()[loc["line"] - 1]
+                        self.assertTrue(line.startswith("| " + row["id"] + " |"))
 
     def test_assessment_probes_and_one_sided_scope(self):
         root = Path(__file__).resolve().parents[1]
@@ -126,6 +130,46 @@ class DirectoryTests(unittest.TestCase):
         if pin:
             text = (Path(pin) / "specs/regimes/ecoa.md").read_text()
             self.assertIn("1002.14 and Appendix A. The pack does not pin them", text)
+
+    def test_high_risk_los_facets_keep_scope_and_clock(self):
+        root = Path(__file__).resolve().parents[1]
+        rows = {r["id"]: r for r in load_mapping(root)["rows"] if r["repository"] == "los"}
+        hpml = rows["AR-05"]["duty_facets"][0]
+        self.assertEqual((hpml["domain"], hpml["comparison"], hpml["relationship"]), ("hpml", "HPML-SPREAD", "related_unproved"))
+        self.assertIn("rate-set date", hpml["clock"])
+        self.assertIn("area limit", hpml["reason"])
+        self.assertEqual(hpml["test"], "tests/rules/test_ar05.py")
+        ybs = rows["AR-14"]["duty_facets"][0]
+        self.assertEqual((ybs["domain"], ybs["comparison"]), ("ybs", "YBS-PERSON-SMALL-INCOME"))
+        self.assertIn("primary obligors", ybs["facts"].lower())
+        self.assertIn("snapshot", ybs["clock"])
+        self.assertEqual({f["domain"] for f in rows["AR-07"]["duty_facets"]}, {"ecoa", "vmi"})
+        self.assertIsNone(rows["AR-07"]["domain"])
+        for ident in ("DL-01", "DL-02", "DL-03", "DL-04", "DL-05", "DL-06", "DL-07a", "DL-07b"):
+            self.assertEqual(rows[ident]["duty_facets"][0]["domain"], "trid")
+        for ident in ("DL-13", "DL-14", "DL-14a", "DL-14b"):
+            self.assertEqual(rows[ident]["duty_facets"][0]["relationship"], "one_sided")
+        self.assertEqual(rows["N-R3"]["duty_facets"][0]["domain"], "esign")
+        los = os.environ.get("RDD_LOS_BASE")
+        compliance = os.environ.get("RDD_COMPLIANCE_BASE")
+        if los and compliance:
+            facets = json.loads((root / "catalog/los-duty-facets.json").read_text())
+            for facet in facets:
+                for field in ("fact_locator", "clock_locator"):
+                    path, number = facet[field].rsplit(":", 1)
+                    self.assertGreaterEqual(len((Path(los) / path).read_text().splitlines()), int(number))
+                self.assertTrue((Path(los) / facet["test"]).is_file(), facet["test"])
+                if facet["issue"]:
+                    self.assertTrue((Path(los) / facet["issue"]).is_file(), facet["issue"])
+                path, number = facet["comparison_locator"].rsplit(":", 1)
+                self.assertGreaterEqual(len((Path(compliance) / path).read_text().splitlines()), int(number))
+
+    def test_each_los_row_has_an_assessed_domain_or_nonduty_disposition(self):
+        """The trace must distinguish duties from infrastructure and tests."""
+        root = Path(__file__).resolve().parents[1]
+        rows = [r for r in load_mapping(root)["rows"] if r["repository"] == "los"]
+        unclassified = [r["id"] for r in rows if not r["domain"] and not r["duty_facets"] and r["kind"] not in {"infrastructure", "acceptance_test"} and r["state"] != "unsupported"]
+        self.assertEqual(len(unclassified), 0, f"LOS rows lack a sourced duty or nonduty disposition: {', '.join(unclassified[:20])}")
 
     def test_domain_order_and_separate_auditor(self):
         self.assertEqual(

@@ -37,9 +37,9 @@ The catalog is an incomplete mapping and navigation index. It does not prove
 duty equivalence or the step acceptance. The gate includes native split and
 withdrawal replay when the pinned baseline variables are present.
 
-- Failing command: none; the gate currently passes only the partial tests.
-- Working revision: `7565ab3` plus the saved work on this branch.
-- Observed phase: implementation.
+- Failing command: `PYTHONPATH=tests python3 -m unittest -v test_directory` (exit 1: 301 LOS rows lack a sourced duty or nonduty disposition).
+- Working revision: `2b35ea1` plus the saved work on this branch.
+- Observed phase: gate.
 - Saved work: `catalog/`, `foundation/catalog.py`, `tests/test_directory.py`, and `docs/coverage.md` on this branch.
 - Missing permission or path: none. Live URL checks are assigned to the orchestrator.
 - Next verification: finish duty-level mappings and real native regression fixtures, then run `PYTHONPATH=tests python3 -m unittest -v test_directory`.
@@ -54,3 +54,13 @@ actual facts and events. The four assessment probes are recorded from the
 review but have not been rerun. The split and withdrawal native probes are
 independent cases, not a shared loan. Verify public URLs separately. The
 future wire contract is owned by 08.
+
+The named HPML, YBS, ATR, TRID, ECOA, VMI, E-SIGN, lending-limit and
+borrower-rights paths now have sourced facets. The 94 native acceptance
+cases are identified as tests, not legal duties. The gate preserves the
+remaining classification gap instead of treating an incomplete inventory as
+a completed mapping. Ten other tests pass with both baseline paths supplied,
+including the offline native evaluator replay. Complete the 301 remaining
+row dispositions and their duty-specific evidence; do not assign a domain
+from a parent grouping alone. The four assessment observations still need
+their own replay, beyond the independent split and withdrawal probes.

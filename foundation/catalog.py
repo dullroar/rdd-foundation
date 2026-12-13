@@ -123,6 +123,18 @@ def validate_mapping(data: dict, root: Path) -> None:
         if "id" in record.get("source", {}):
             pack_sources.setdefault(record["manifest"], set()).add(record["source"]["id"])
     deferred = {item["id"].zfill(3): item["reason"] for item in json.loads((root / "catalog" / "los-deferred.json").read_text())["rows"]}
+    facets = json.loads((root / "catalog" / "los-duty-facets.json").read_text())
+    source_ids.update(json.loads((root / "authorities" / "index.json").read_text())["aliases"])
+    domain_keys = {domain.key for domain in DOMAINS}
+    for facet in facets:
+        if facet.get("domain") not in domain_keys or facet.get("relationship") not in {"unresolved", "related_unproved", "one_sided"}:
+            raise ValueError("invalid duty facet")
+        if not all(facet.get(field) for field in ("ids", "scope", "facts", "fact_locator", "clock", "clock_locator", "authority_ids", "comparison_locator", "reason", "test", "owner")):
+            raise ValueError("incomplete duty facet")
+        if set(facet["authority_ids"]) - source_ids or any(("los", ident) not in expected for ident in facet["ids"]):
+            raise ValueError("unknown duty source or LOS ID")
+        if facet["comparison"] is not None and ("compliance", facet["comparison"]) not in expected:
+            raise ValueError("unknown duty comparison")
     for key, row in actual.items():
         repo, ident = key
         if row.get("state") not in {"unresolved", "unsupported", "policy_only"} or not row.get("reason") or not row.get("owner"):
@@ -150,6 +162,11 @@ def validate_mapping(data: dict, root: Path) -> None:
                 raise ValueError(f"missing or invented trace link: {key}")
             target = "los"
         else:
+            if row["kind"] == "acceptance_test":
+                if not ident.startswith("AT-") or row.get("nonduty_locator", {}).get("path") != "docs/spec/regulation-driven-loan-origination-requirements.md" or not isinstance(row["nonduty_locator"].get("line"), int):
+                    raise ValueError(f"invalid acceptance case disposition: {key}")
+            elif row["kind"] != "native_trace_row" or row.get("nonduty_locator") is not None:
+                raise ValueError(f"unproved nonduty disposition: {key}")
             if ident in deferred:
                 if row["state"] != "unsupported" or row["reason"] != deferred[ident]:
                     raise ValueError(f"deferred reason changed: {key}")
@@ -159,8 +176,11 @@ def validate_mapping(data: dict, root: Path) -> None:
                 raise ValueError(f"invalid LOS trace locator: {key}")
             allowed = {r["id"] for r in inventory["compliance"] if ident in [x.strip() for x in r["los_references"].split(",") if x.strip()]}
             peer_domains = {r["domain"] for r in inventory["compliance"] if r["id"] in allowed}
+            duty_facets = [facet for facet in facets if ident in facet["ids"]]
+            peer_domains.update(facet["domain"] for facet in duty_facets)
             domain = next(iter(peer_domains)) if len(peer_domains) == 1 else None
-            if row.get("domain") != domain or row.get("domain_assignment") != ("trace_reference_only" if domain else "unassigned"):
+            assignment = "duty_facets" if duty_facets else ("trace_reference_only" if domain else "unassigned")
+            if row.get("duty_facets") != duty_facets or row.get("domain") != domain or row.get("domain_assignment") != assignment:
                 raise ValueError(f"unproved LOS domain assignment: {key}")
             if {link.get("id") for link in row["links"]} != allowed or len(row["links"]) != len(allowed):
                 raise ValueError(f"missing or invented reverse trace link: {key}")
