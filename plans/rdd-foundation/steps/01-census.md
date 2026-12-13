@@ -37,33 +37,18 @@ The exact Bash gate is in the header. Use isolated temporary files and synthetic
 
 ## Resume notes
 
-Partial work only. The census command and inventory outputs are not implemented.
-The reconciliation core checks the original seed against native parameter rows,
-decision IDs and manifest entries. It verifies each declared source digest. It
-also checks each issue seed at its native file and line, without reassigning IDs.
-At the pins it found 113 parameter rows, 106 names, 35 decision IDs, 19
-manifests and 178 source entries. The seeded issues are 173 open and 150 deferred
-in Compliance, and 9 open and 54 deferred in LOS. The core does not yet detect
-an issue absent from the seed. It does not detect a changed decision body.
+The census core now scans the tracked product roots and tests at both pins. It
+checks the frozen seed, source hashes and all native open or deferred issue
+locators. It hashes the full LOS decision rows. It records the reviewed readers
+for D01–D25 and both request traces, and checks each reader symbol in the source.
+The scan covers Python AST, CSV, YAML, JSON, templates, schemas, SQL and prompts.
+It records source values as digests. It records tests and immutable source files
+by file digest, and records CSV column choices for source tables. Site categories
+are review queues, not final dispositions. Unresolved units need review. Files
+outside the selected product roots are not scanned.
 
-The auditor manifest lists `audit-policy.yaml` as a separate policy source.
-The LOS parameter reader is `src/los/params.py`; annual values and territory
-also enter there. AR-05 uses a hardcoded 12-month bridge rule and an amount
-fallback order. The Compliance HPML and YBS readers are
-`compliance_mcp/hpml/rules.py` and `compliance_mcp/ybs/rules.py`. LOS has
-corresponding `src/los/rules/ar05_hpml.py` and `ar14_ybs.py` readers. The
-institution decisions file contains source links to real institutions. Do not
-copy those identifiers into tracked output.
-
-- Failing command: `PYTHONPATH=tests python3 -m unittest -v test_census && python3 scripts/rdd_census.py --check` (exit 2, `scripts/rdd_census.py` is missing).
-- Working revision: `245ee7c25a2f` plus the partial work in this step branch.
-- Observed phase: implementation.
-- Saved work: `foundation/census.py`, `foundation/__init__.py`, `tests/test_census.py` and `requirements-build.txt`.
-- Missing permission or path: none. The discovery implementation remains incomplete.
-- Next verification: implement the full discovery and the command, then run the exact gate.
-
-Remaining work includes the complete configuration-site scan and classification,
-the two inventory artifacts, stable site IDs and units, discovery of unseeded
-issues, decision-body change detection, reader paths for D01–D25, complete
-AR-05 and AR-14 traces, and the specified new-literal and omitted-table negative
-tests. Do not treat the five core tests as the census gate.
+The native pins have 113 parameter rows, 106 parameter names, 35 decision IDs,
+19 manifests and 178 source entries. Issue locators match the seed. The scan
+covers 1,609 tracked files. The command, generated inventories, mutation tests
+and exact gate still need independent integration and verification. Do not treat
+the five reconciliation tests as the full gate.
