@@ -1,6 +1,6 @@
 ---
 id: 06b-reader-coverage
-status: pending
+status: done
 depends_on: [06a-lender]
 touches:
   - config/lending.yaml
@@ -12,9 +12,9 @@ touches:
 lane: none
 gate: PYTHONPATH=tests python3 -m unittest -v test_reader_coverage && PYTHONPATH=tests python3 -m unittest -v test_policy && PYTHONPATH=tests python3 -m unittest -v test_regulatory && PYTHONPATH=tests python3 -m unittest -v test_lender
 requirements: [R1, R2]
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: codex gpt-6.1-terra
+claimed_at: "2026-12-13T21:27:59Z"
+evidence: gate passed 2026-12-13 (driver-verified)
 ---
 
 # Verify live setting readers against the census
