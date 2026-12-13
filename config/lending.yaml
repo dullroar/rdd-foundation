@@ -2204,6 +2204,8 @@ settings:
       review: Native baseline; review its applicable scope.
       predecessor: ''
     - id: native-lending-limit-base-feb-2027
+      owner: fictional_lender
+      decisions: [D16]
       start: '2027-03-01'
       end: '2027-04-01'
       status: known
@@ -2364,6 +2366,8 @@ settings:
     - policy-native-selection
     rows:
     - id: native-offers-differential-rates
+      owner: fictional_lender
+      decisions: [D02]
       start: '2026-01-01'
       end: ongoing
       status: known
@@ -2405,6 +2409,8 @@ settings:
     - policy-native-selection
     rows:
     - id: native-internal-hold-limit-pct
+      owner: fictional_lender
+      decisions: [D16]
       start: '2026-01-01'
       end: ongoing
       status: known
@@ -2447,6 +2453,8 @@ settings:
     - policy-native-selection
     rows:
     - id: native-flood-notice-lead-days
+      owner: fictional_lender
+      decisions: [D11]
       start: '2026-01-01'
       end: ongoing
       status: known
@@ -2573,6 +2581,8 @@ settings:
     - policy-native-selection
     rows:
     - id: native-eir-allocation-method
+      owner: fictional_lender
+      decisions: [D22]
       start: '2026-01-01'
       end: ongoing
       status: known
@@ -2831,6 +2841,8 @@ settings:
     operator: le
     rows:
     - id: native-ybs-young-max-age
+      owner: fictional_lender
+      decisions: [D06]
       start: '2024-01-01'
       end: ongoing
       status: known
@@ -2854,6 +2866,8 @@ settings:
     operator: le
     rows:
     - id: native-ybs-beginning-max-years
+      owner: fictional_lender
+      decisions: [D06]
       start: '2024-01-01'
       end: ongoing
       status: known
@@ -2877,6 +2891,8 @@ settings:
     operator: lt
     rows:
     - id: native-ybs-small-max-income
+      owner: fictional_lender
+      decisions: [D06]
       start: '2024-01-01'
       end: ongoing
       status: known
@@ -3834,3 +3850,3419 @@ settings:
       rationale: The pinned office closure file contains its header and no rows.
       review: The empty snapshot does not establish future closures or alter precise calendars.
       predecessor: ''
+  - key: lender.d01.decision_target_days
+    kind: policy
+    type: integer
+    unit: day
+    selector: event_date
+    scope: lender_decision.d01.decision_target_days
+    reference: D01
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d01-decision-target-days
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: '15'
+      rationale: Prompt dispatch is an operating target; legal clocks remain independent.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D01
+    operator: le
+    minimum: '0'
+  - key: lender.d01.outer_control_days
+    kind: policy
+    type: integer
+    unit: day
+    selector: event_date
+    scope: lender_decision.d01.outer_control_days
+    reference: D01
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d01-outer-control-days
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: '30'
+      rationale: Prompt dispatch is an operating target; legal clocks remain independent.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D01
+    operator: le
+    minimum: '0'
+  - key: lender.d01.decision_day_dispatch
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d01.decision_day_dispatch
+    reference: D01
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d01-decision-day-dispatch
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: same decision day
+      rationale: Prompt dispatch is an operating target; legal clocks remain independent.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D01
+  - key: lender.d01.next_day_escalation
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d01.next_day_escalation
+    reference: D01
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d01-next-day-escalation
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: next day
+      rationale: Prompt dispatch is an operating target; legal clocks remain independent.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D01
+  - key: lender.d02.each_borrower_courtesy
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d02.each_borrower_courtesy
+    reference: D02
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d02-each-borrower-courtesy
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: each borrower by closing including TILA courtesy
+      rationale: Each borrower receives a written courtesy; the formal duty has its own scope.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D02
+  - key: lender.d02.formal_notice_separate
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d02.formal_notice_separate
+    reference: D02
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d02-formal-notice-separate
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: separate legal recipient and formal disclosure
+      rationale: Each borrower receives a written courtesy; the formal duty has its own scope.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D02
+  - key: lender.d02.unknown_scope_hold
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d02.unknown_scope_hold
+    reference: D02
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d02-unknown-scope-hold
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: review when TILA scope unknown
+      rationale: Each borrower receives a written courtesy; the formal duty has its own scope.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D02
+  - key: lender.d03.separate_amounts
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d03.separate_amounts
+    reference: D03
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d03-separate-amounts
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: requested and approved separately
+      rationale: A reduced approval keeps the requested amount, reasons and counteroffer clock distinct.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D03
+  - key: lender.d03.combined_notice
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d03.combined_notice
+    reference: D03
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d03-combined-notice
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: counteroffer reasons and review rights at decision
+      rationale: A reduced approval keeps the requested amount, reasons and counteroffer clock distinct.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D03
+  - key: lender.d03.written_all_business_sizes
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d03.written_all_business_sizes
+    reference: D03
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d03-written-all-business-sizes
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: written for all business sizes
+      rationale: A reduced approval keeps the requested amount, reasons and counteroffer clock distinct.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D03
+  - key: lender.d03.independent_counteroffer_clock
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d03.independent_counteroffer_clock
+    reference: D03
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d03-independent-counteroffer-clock
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: track acceptance expiry content and delivery independently
+      rationale: A reduced approval keeps the requested amount, reasons and counteroffer clock distinct.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D03
+  - key: lender.d04.withdrawal_suppression
+    kind: policy
+    type: text
+    unit: none
+    selector: receipt_date
+    scope: lender_decision.d04.withdrawal_suppression
+    reference: D04
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d04-withdrawal-suppression
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: immediate on receipt
+      rationale: A received withdrawal stops future scoped electronic-only delivery.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D04
+  - key: lender.d04.cancel_queued_sends
+    kind: policy
+    type: text
+    unit: none
+    selector: receipt_date
+    scope: lender_decision.d04.cancel_queued_sends
+    reference: D04
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d04-cancel-queued-sends
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: cancel each scoped queued electronic send
+      rationale: A received withdrawal stops future scoped electronic-only delivery.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D04
+  - key: lender.d04.paper_route
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d04.paper_route
+    reference: D04
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d04-paper-route
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: paper until fresh consent
+      rationale: A received withdrawal stops future scoped electronic-only delivery.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D04
+  - key: lender.d04.fresh_person_class_consent
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d04.fresh_person_class_consent
+    reference: D04
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d04-fresh-person-class-consent
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: affirmative consent per person and document class
+      rationale: A received withdrawal stops future scoped electronic-only delivery.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D04
+  - key: lender.d04.uncertain_order_review
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d04.uncertain_order_review
+    reference: D04
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d04-uncertain-order-review
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: review uncertain event order
+      rationale: A received withdrawal stops future scoped electronic-only delivery.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D04
+  - key: lender.d05.dated_charter
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d05.dated_charter
+    reference: D05
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d05-dated-charter
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: require dated charter evidence
+      rationale: Dated territory, peer search and each written response need separate evidence.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D05
+  - key: lender.d05.peer_search_scope
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d05.peer_search_scope
+    reference: D05
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d05-peer-search-scope
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: Same borrower class and credit purpose, including different terms or collateral.
+      rationale: Dated territory, peer search and each written response need separate evidence.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D05
+  - key: lender.d05.each_peer_notice_concurrence
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d05.each_peer_notice_concurrence
+    reference: D05
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d05-each-peer-notice-concurrence
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: written notice or affirmative concurrence from each applicable institution before loan
+      rationale: Dated territory, peer search and each written response need separate evidence.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D05
+  - key: lender.d05.no_peer_signoff
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d05.no_peer_signoff
+    reference: D05
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d05-no-peer-signoff
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: independent signoff for no-peer search
+      rationale: Dated territory, peer search and each written response need separate evidence.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D05
+  - key: lender.d05.silence_is_not_concurrence
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d05.silence_is_not_concurrence
+    reference: D05
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d05-silence-is-not-concurrence
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: 'true'
+      rationale: Dated territory, peer search and each written response need separate evidence.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D05
+  - key: lender.d06.unique_normal_income
+    kind: policy
+    type: text
+    unit: none
+    selector: origination_date
+    scope: lender_decision.d06.unique_normal_income
+    reference: D06
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d06-unique-normal-income
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: deduplicate normal annual gross cash farm income
+      rationale: Measure adopted YBS guidance at origination using documented normal-year income.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D06
+  - key: lender.d06.exception_review
+    kind: policy
+    type: text
+    unit: none
+    selector: origination_date
+    scope: lender_decision.d06.exception_review
+    reference: D06
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d06-exception-review
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: review exceptional year and missing evidence
+      rationale: Measure adopted YBS guidance at origination using documented normal-year income.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D06
+  - key: lender.d07.natural_person_limit
+    kind: synthetic
+    type: integer
+    unit: count
+    selector: origination_date
+    scope: lender_decision.d07.natural_person_limit
+    reference: D07
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d07-natural-person-limit
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: '5'
+      rationale: The synthetic entity screen routes a case and does not decide legal eligibility.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D07
+    operator: le
+    minimum: '0'
+  - key: lender.d07.control_votes
+    kind: synthetic
+    type: decimal
+    unit: percent
+    selector: origination_date
+    scope: lender_decision.d07.control_votes
+    reference: D07
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d07-control-votes
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: '50'
+      rationale: The synthetic entity screen routes a case and does not decide legal eligibility.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D07
+    operator: gt
+    minimum: '0'
+  - key: lender.d07.material_owner
+    kind: synthetic
+    type: decimal
+    unit: percent
+    selector: origination_date
+    scope: lender_decision.d07.material_owner
+    reference: D07
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d07-material-owner
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: '10'
+      rationale: The synthetic entity screen routes a case and does not decide legal eligibility.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D07
+    operator: ge
+    minimum: '0'
+  - key: lender.d07.one_owner_method
+    kind: synthetic
+    type: text
+    unit: none
+    selector: origination_date
+    scope: lender_decision.d07.one_owner_method
+    reference: D07
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d07-one-owner-method
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: one material owner for Young and Beginning
+      rationale: The synthetic entity screen routes a case and does not decide legal eligibility.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D07
+  - key: lender.d07.entity_income
+    kind: synthetic
+    type: text
+    unit: none
+    selector: origination_date
+    scope: lender_decision.d07.entity_income
+    reference: D07
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d07-entity-income
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: sole entity income
+      rationale: The synthetic entity screen routes a case and does not decide legal eligibility.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D07
+  - key: lender.d07.complete_owners
+    kind: synthetic
+    type: text
+    unit: none
+    selector: origination_date
+    scope: lender_decision.d07.complete_owners
+    reference: D07
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d07-complete-owners
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: complete inventory and beneficial ownership evidence
+      rationale: The synthetic entity screen routes a case and does not decide legal eligibility.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D07
+  - key: lender.d08.assigned_independent_evaluator
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d08.assigned_independent_evaluator
+    reference: D08
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d08-assigned-independent-evaluator
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: assigned independent evaluator only
+      rationale: An independent successor preserves the valuation history and reopens affected reviews.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D08
+  - key: lender.d08.successor_lineage
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d08.successor_lineage
+    reference: D08
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d08-successor-lineage
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: retain original reason evidence document effective date and prior version
+      rationale: An independent successor preserves the valuation history and reopens affected reviews.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D08
+  - key: lender.d08.material_review
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d08.material_review
+    reference: D08
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d08-material-review
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: Value calculation or method change reopens affected underwriting and delivery reviews.
+      rationale: An independent successor preserves the valuation history and reopens affected reviews.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D08
+  - key: lender.d08.independent_clerical_review
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d08.independent_clerical_review
+    reference: D08
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d08-independent-clerical-review
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: independent classification before narrow clerical timing
+      rationale: An independent successor preserves the valuation history and reopens affected reviews.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D08
+  - key: lender.d08.escalate_appraisal
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d08.escalate_appraisal
+    reference: D08
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d08-escalate-appraisal
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: Qualified independent USPAP appraisal for material market disruption, unusual property without reliable local comparisons, or a documented material collateral dispute.
+      rationale: An independent successor preserves the valuation history and reopens affected reviews.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D08
+  - key: lender.d08.minimum_information_program
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d08.minimum_information_program
+    reference: D08
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d08-minimum-information-program
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: not offered
+      rationale: An independent successor preserves the valuation history and reopens affected reviews.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D08
+  - key: lender.d09.default_exemption
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d09.default_exemption
+    reference: D09
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d09-default-exemption
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: no default claim
+      rationale: An exception needs independent support; a historical assumption is not proof.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D09
+  - key: lender.d09.independent_exception_support
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d09.independent_exception_support
+    reference: D09
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d09-independent-exception-support
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: dated independently reviewed evidence for selected exception
+      rationale: An exception needs independent support; a historical assumption is not proof.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D09
+  - key: lender.d09.qm_separate
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d09.qm_separate
+    reference: D09
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d09-qm-separate
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: separate QM determination
+      rationale: An exception needs independent support; a historical assumption is not proof.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D09
+  - key: lender.d09.historic_replay
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d09.historic_replay
+    reference: D09
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d09-historic-replay
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: retain valid dated historical scenarios
+      rationale: An exception needs independent support; a historical assumption is not proof.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D09
+  - key: lender.d10.apor_product_date
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d10.apor_product_date
+    reference: D10
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d10-apor-product-date
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: document comparable product and table date
+      rationale: A comparable rate and verified area limit need their own event dates.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D10
+  - key: lender.d10.property_area_units
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d10.property_area_units
+    reference: D10
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d10-property-area-units
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: verified applicable area and unit count
+      rationale: A comparable rate and verified area limit need their own event dates.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D10
+  - key: lender.d10.rate_set_limit
+    kind: policy
+    type: text
+    unit: none
+    selector: rate_set_date
+    scope: lender_decision.d10.rate_set_limit
+    reference: D10
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d10-rate-set-limit
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: limit at rate set
+      rationale: A comparable rate and verified area limit need their own event dates.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D10
+  - key: lender.d10.consummation_principal
+    kind: policy
+    type: text
+    unit: none
+    selector: consummation_date
+    scope: lender_decision.d10.consummation_principal
+    reference: D10
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d10-consummation-principal
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: principal at consummation
+      rationale: A comparable rate and verified area limit need their own event dates.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D10
+  - key: lender.d10.verified_sources
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d10.verified_sources
+    reference: D10
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d10-verified-sources
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: verified annual source and no arbitrary override
+      rationale: A comparable rate and verified area limit need their own event dates.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D10
+  - key: lender.d11.shorter_review
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d11.shorter_review
+    reference: D11
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d11-shorter-review
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: document review for shorter period
+      rationale: The ten-day target and servicer notice supplement the legal timing test.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D11
+  - key: lender.d11.outside_servicer_notice
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d11.outside_servicer_notice
+    reference: D11
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d11-outside-servicer-notice
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: same day as borrower notice if known otherwise immediately on identification
+      rationale: The ten-day target and servicer notice supplement the legal timing test.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D11
+  - key: lender.d11.other_notice_comparison
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d11.other_notice_comparison
+    reference: D11
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d11-other-notice-comparison
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: compare other similar notices
+      rationale: The ten-day target and servicer notice supplement the legal timing test.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D11
+  - key: lender.d11.model_content_review
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d11.model_content_review
+    reference: D11
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d11-model-content-review
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: applicable model and transaction-specific content; distinguish self servicing
+      rationale: The ten-day target and servicer notice supplement the legal timing test.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D11
+  - key: lender.d12.fresh_determination
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d12.fresh_determination
+    reference: D12
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d12-fresh-determination
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: fresh per supported origination
+      rationale: Fresh determinations and property-level allocations support flood coverage review.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D12
+  - key: lender.d12.building_contents_allocations
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d12.building_contents_allocations
+    reference: D12
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d12-building-contents-allocations
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: separate documented building and pledged contents
+      rationale: Fresh determinations and property-level allocations support flood coverage review.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D12
+  - key: lender.d12.disputed_policy_review
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d12.disputed_policy_review
+    reference: D12
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d12-disputed-policy-review
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: qualified reviewer for disputed private or mutual aid policy
+      rationale: Fresh determinations and property-level allocations support flood coverage review.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D12
+  - key: lender.d12.mandatory_acceptance
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d12.mandatory_acceptance
+    reference: D12
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d12-mandatory-acceptance
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: preserve mandatory acceptance rights
+      rationale: Fresh determinations and property-level allocations support flood coverage review.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D12
+  - key: lender.d13.reporter_scope
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d13.reporter_scope
+    reference: D13
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d13-reporter-scope
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: fictional closed-end supported year and entity; no voluntary low-volume reporting
+      rationale: A fictional reporter needs a dated institution-year event and specialist review.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D13
+  - key: lender.d13.institution_year_job
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d13.institution_year_job
+    reference: D13
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d13-institution-year-job
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: first daily run after year end once per institution-year, effective year end
+      rationale: A fictional reporter needs a dated institution-year event and specialist review.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D13
+  - key: lender.d13.quarterly_annual_review
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d13.quarterly_annual_review
+    reference: D13
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d13-quarterly-annual-review
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: compliance specialist each quarter and annual draft
+      rationale: A fictional reporter needs a dated institution-year event and specialist review.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D13
+  - key: lender.d13.no_partial_exemption
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d13.no_partial_exemption
+    reference: D13
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d13-no-partial-exemption
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: no partial exemption claimed
+      rationale: A fictional reporter needs a dated institution-year event and specialist review.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D13
+  - key: lender.d13.draft_only
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d13.draft_only
+    reference: D13
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d13-draft-only
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: draft and synthetic identifier
+      rationale: A fictional reporter needs a dated institution-year event and specialist review.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D13
+  - key: lender.d14.action_date_originator
+    kind: policy
+    type: text
+    unit: none
+    selector: decision_date
+    scope: lender_decision.d14.action_date_originator
+    reference: D14
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d14-action-date-originator
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: primary responsibility at action date
+      rationale: Correct the action-date assignment without rewriting a locked register.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D14
+  - key: lender.d14.independent_correction
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d14.independent_correction
+    reference: D14
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d14-independent-correction
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: compliance specialist independently approves correction
+      rationale: Correct the action-date assignment without rewriting a locked register.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D14
+  - key: lender.d14.source_reason_lineage
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d14.source_reason_lineage
+    reference: D14
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d14-source-reason-lineage
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: source reason and superseded assignment required
+      rationale: Correct the action-date assignment without rewriting a locked register.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D14
+  - key: lender.d14.locked_amendment
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d14.locked_amendment
+    reference: D14
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d14-locked-amendment
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: retain locked original and linked amendment proposal
+      rationale: Correct the action-date assignment without rewriting a locked register.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D14
+  - key: lender.d15.request_proceeds_screen
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d15.request_proceeds_screen
+    reference: D15
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d15-request-proceeds-screen
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: more than 50 percent agricultural request allocated proceeds
+      rationale: Separate agricultural measures route uncertain cases to independent review.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D15
+  - key: lender.d15.aggregate_credit_screen
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d15.aggregate_credit_screen
+    reference: D15
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d15-aggregate-credit-screen
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: more than 50 percent agricultural documented aggregate credit
+      rationale: Separate agricultural measures route uncertain cases to independent review.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D15
+  - key: lender.d15.borderline_review
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d15.borderline_review
+    reference: D15
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d15-borderline-review
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: review exact 50 percent conflicting or missing evidence
+      rationale: Separate agricultural measures route uncertain cases to independent review.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D15
+  - key: lender.d15.part_time_approval
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d15.part_time_approval
+    reference: D15
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d15-part-time-approval
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: second credit approval and stressed cash flow for less than full time
+      rationale: Separate agricultural measures route uncertain cases to independent review.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D15
+  - key: lender.d15.other_needs_cap
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d15.other_needs_cap
+    reference: D15
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d15-other-needs-cap
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: lesser of verified need and demonstrated repayment capacity
+      rationale: Separate agricultural measures route uncertain cases to independent review.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D15
+  - key: lender.d16.separate_legal_limit
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d16.separate_legal_limit
+    reference: D16
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d16-separate-legal-limit
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: 15 percent legal limit separate
+      rationale: A dated base and reconciled portfolio support separate warning and legal tests.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D16
+  - key: lender.d16.unique_portfolio
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d16.unique_portfolio
+    reference: D16
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d16-unique-portfolio
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: unique obligations and guarantors; document exclusions and prior inclusion
+      rationale: A dated base and reconciled portfolio support separate warning and legal tests.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D16
+  - key: lender.d16.signed_finance_reconciliation
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d16.signed_finance_reconciliation
+    reference: D16
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d16-signed-finance-reconciliation
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: signed finance reconciliation with independent total and as-of date
+      rationale: A dated base and reconciled portfolio support separate warning and legal tests.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D16
+  - key: lender.d16.exclusion_review
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d16.exclusion_review
+    reference: D16
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d16-exclusion-review
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: documented separately approved abundance-of-caution analysis and standards
+      rationale: A dated base and reconciled portfolio support separate warning and legal tests.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D16
+  - key: lender.d17.general_atr
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d17.general_atr
+    reference: D17
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d17-general-atr
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: general ATR with verified cash flow and obligations
+      rationale: Verified cash flow and obligations support ATR; tolerances reconcile measurements only.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D17
+  - key: lender.d17.documented_portfolio_qm
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d17.documented_portfolio_qm
+    reference: D17
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d17-documented-portfolio-qm
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: only when documented and supported
+      rationale: Verified cash flow and obligations support ATR; tolerances reconcile measurements only.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D17
+  - key: lender.d17.prepayment_penalty
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d17.prepayment_penalty
+    reference: D17
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d17-prepayment-penalty
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: none in new examples
+      rationale: Verified cash flow and obligations support ATR; tolerances reconcile measurements only.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D17
+  - key: lender.d17.dti_tolerance
+    kind: policy
+    type: decimal
+    unit: percentage_point
+    selector: event_date
+    scope: lender_decision.d17.dti_tolerance
+    reference: D17
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d17-dti-tolerance
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: '0.05'
+      rationale: Verified cash flow and obligations support ATR; tolerances reconcile measurements only.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D17
+    operator: le
+    minimum: '0'
+  - key: lender.d17.residual_tolerance
+    kind: policy
+    type: decimal
+    unit: USD
+    selector: event_date
+    scope: lender_decision.d17.residual_tolerance
+    reference: D17
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d17-residual-tolerance
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: '0.50'
+      rationale: Verified cash flow and obligations support ATR; tolerances reconcile measurements only.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D17
+    operator: le
+    minimum: '0'
+  - key: lender.d17.tradeline_reconciliation
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d17.tradeline_reconciliation
+    reference: D17
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d17-tradeline-reconciliation
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: match each tradeline to inclusion payoff exclusion or review
+      rationale: Verified cash flow and obligations support ATR; tolerances reconcile measurements only.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D17
+  - key: lender.d17.subject_dwelling_excluded
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d17.subject_dwelling_excluded
+    reference: D17
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d17-subject-dwelling-excluded
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: exclude subject dwelling as repayment asset
+      rationale: Verified cash flow and obligations support ATR; tolerances reconcile measurements only.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D17
+  - key: lender.d17.signed_ability_finding
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d17.signed_ability_finding
+    reference: D17
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d17-signed-ability-finding
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: signed supported ability finding
+      rationale: Verified cash flow and obligations support ATR; tolerances reconcile measurements only.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D17
+  - key: lender.d17.nonpositive_residual_review
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d17.nonpositive_residual_review
+    reference: D17
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d17-nonpositive-residual-review
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: second review for nonpositive residual or conflict
+      rationale: Verified cash flow and obligations support ATR; tolerances reconcile measurements only.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D17
+  - key: lender.d18.residential_score_route
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d18.residential_score_route
+    reference: D18
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d18-residential-score-route
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: document qualification per consumer
+      rationale: Score use, report use and delivery are separate for each consumer.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D18
+  - key: lender.d18.other_notice_route
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d18.other_notice_route
+    reference: D18
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d18-other-notice-route
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: ordinary risk-based pricing notice for other supported transactions
+      rationale: Score use, report use and delivery are separate for each consumer.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D18
+  - key: lender.d18.report_score_use_separate
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d18.report_score_use_separate
+    reference: D18
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d18-report-score-use-separate
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: record report and score use separately
+      rationale: Score use, report use and delivery are separate for each consumer.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D18
+  - key: lender.d18.no_assumed_proxy
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d18.no_assumed_proxy
+    reference: D18
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d18-no-assumed-proxy
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: no assumed cutoff proxy or prescreen
+      rationale: Score use, report use and delivery are separate for each consumer.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D18
+  - key: lender.d18.each_consumer_delivery
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d18.each_consumer_delivery
+    reference: D18
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d18-each-consumer-delivery
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: evidence of delivery to each consumer
+      rationale: Score use, report use and delivery are separate for each consumer.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D18
+  - key: lender.d19.creditor_open_days
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d19.creditor_open_days
+    reference: D19
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d19-creditor-open-days
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: Monday through Friday
+      rationale: Creditor-open, precise and calendar-day clocks have different inputs.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D19
+  - key: lender.d19.holidays_closures
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d19.holidays_closures
+    reference: D19
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d19-holidays-closures
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: exclude observed holidays and dated office closures
+      rationale: Creditor-open, precise and calendar-day clocks have different inputs.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D19
+  - key: lender.d19.precise_calendar_separate
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d19.precise_calendar_separate
+    reference: D19
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d19-precise-calendar-separate
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: precise business days and calendar days separate
+      rationale: Creditor-open, precise and calendar-day clocks have different inputs.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D19
+  - key: lender.d19.event_time_revision
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d19.event_time_revision
+    reference: D19
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d19-event-time-revision
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: retain actual event time and original revision terms
+      rationale: Creditor-open, precise and calendar-day clocks have different inputs.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D19
+  - key: lender.d19.no_automatic_reset
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d19.no_automatic_reset
+    reference: D19
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d19-no-automatic-reset
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: no restart from rounded aggregate alone
+      rationale: Creditor-open, precise and calendar-day clocks have different inputs.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D19
+  - key: lender.d20.comparison_identity
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d20.comparison_identity
+    reference: D20
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d20-comparison-identity
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: match request and subject
+      rationale: Compare the same subject, measure, event and evidence before reporting a conflict.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D20
+  - key: lender.d20.comparison_measure_event_version
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d20.comparison_measure_event_version
+    reference: D20
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d20-comparison-measure-event-version
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: match semantic measure evidence version and event
+      rationale: Compare the same subject, measure, event and evidence before reporting a conflict.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D20
+  - key: lender.d20.distinct_states
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d20.distinct_states
+    reference: D20
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d20-distinct-states
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: hold policy unknown not-run and stage distinct
+      rationale: Compare the same subject, measure, event and evidence before reporting a conflict.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D20
+  - key: lender.d20.no_unresolved_pass
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d20.no_unresolved_pass
+    reference: D20
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d20-no-unresolved-pass
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: 'true'
+      rationale: Compare the same subject, measure, event and evidence before reporting a conflict.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D20
+  - key: lender.d20.auditor_independent
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d20.auditor_independent
+    reference: D20
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d20-auditor-independent
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: auditor separate from regulatory vote
+      rationale: Compare the same subject, measure, event and evidence before reporting a conflict.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D20
+  - key: lender.d20.ybs_labels
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d20.ybs_labels
+    reference: D20
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d20-ybs-labels
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: classified or outside all three; no credit eligibility implication
+      rationale: Compare the same subject, measure, event and evidence before reporting a conflict.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D20
+  - key: lender.d21.class_retention
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d21.class_retention
+    reference: D21
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d21-class-retention
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: select schedule by record class and actual trigger
+      rationale: Record classes, legal floors and holds use their actual trigger dates.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D21
+  - key: lender.d21.committee_disposition_years
+    kind: policy
+    type: integer
+    unit: year
+    selector: event_date
+    scope: lender_decision.d21.committee_disposition_years
+    reference: D21
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d21-committee-disposition-years
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: '7'
+      rationale: Record classes, legal floors and holds use their actual trigger dates.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D21
+    operator: ge
+    minimum: '0'
+  - key: lender.d21.longest_legal_floor
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d21.longest_legal_floor
+    reference: D21
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d21-longest-legal-floor
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: preserve longest applicable minimum
+      rationale: Record classes, legal floors and holds use their actual trigger dates.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D21
+  - key: lender.d21.holds_and_loan_life
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d21.holds_and_loan_life
+    reference: D21
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d21-holds-and-loan-life
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: preserve legal holds and loan-life triggers
+      rationale: Record classes, legal floors and holds use their actual trigger dates.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D21
+  - key: lender.d21.no_automatic_purge
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d21.no_automatic_purge
+    reference: D21
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d21-no-automatic-purge
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: 'true'
+      rationale: Record classes, legal floors and holds use their actual trigger dates.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D21
+  - key: lender.d22.direct_cost_allocation
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d22.direct_cost_allocation
+    reference: D22
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d22-direct-cost-allocation
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: direct per loan
+      rationale: Separate existing stock, new purchases and exact allocations.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D22
+  - key: lender.d22.old_new_stock
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d22.old_new_stock
+    reference: D22
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d22-old-new-stock
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: record separately
+      rationale: Separate existing stock, new purchases and exact allocations.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D22
+  - key: lender.d22.cent_reconciliation
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d22.cent_reconciliation
+    reference: D22
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d22-cent-reconciliation
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: reconcile cents before issue
+      rationale: Separate existing stock, new purchases and exact allocations.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D22
+  - key: lender.d22.missing_holdings_review
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d22.missing_holdings_review
+    reference: D22
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d22-missing-holdings-review
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: review missing prior holdings
+      rationale: Separate existing stock, new purchases and exact allocations.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D22
+  - key: lender.d23.inquiry_context
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d23.inquiry_context
+    reference: D23
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d23-inquiry-context
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: written inquiry context channel presence refusal and source per applicant
+      rationale: Protect monitoring data and document the lawful inquiry context per applicant.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D23
+  - key: lender.d23.restricted_monitoring
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d23.restricted_monitoring
+    reference: D23
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d23-restricted-monitoring
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: only existing authorized route; log access
+      rationale: Protect monitoring data and document the lawful inquiry context per applicant.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D23
+  - key: lender.d23.voluntary_response
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d23.voluntary_response
+    reference: D23
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d23-voluntary-response
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: 'true'
+      rationale: Protect monitoring data and document the lawful inquiry context per applicant.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D23
+  - key: lender.d23.no_narrative_answers
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d23.no_narrative_answers
+    reference: D23
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d23-no-narrative-answers
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: 'true'
+      rationale: Protect monitoring data and document the lawful inquiry context per applicant.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D23
+  - key: lender.d23.lawful_marital_basis
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d23.lawful_marital_basis
+    reference: D23
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d23-lawful-marital-basis
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: document lawful basis before inquiry for individual unsecured credit
+      rationale: Protect monitoring data and document the lawful inquiry context per applicant.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D23
+  - key: lender.d23.marital_terms
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d23.marital_terms
+    reference: D23
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d23-marital-terms
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: married unmarried separated
+      rationale: Protect monitoring data and document the lawful inquiry context per applicant.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D23
+  - key: lender.d24.permitted_source
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d24.permitted_source
+    reference: D24
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d24-permitted-source
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: documented timely permitted source
+      rationale: A timely permitted source and exact person scope support a safe-harbor claim.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D24
+  - key: lender.d24.covered_person_scope
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d24.covered_person_scope
+    reference: D24
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d24-covered-person-scope
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: exact covered person
+      rationale: A timely permitted source and exact person scope support a safe-harbor claim.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D24
+  - key: lender.d24.simulator_not_safe_harbor
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d24.simulator_not_safe_harbor
+    reference: D24
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d24-simulator-not-safe-harbor
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: own fictional simulator is not a safe harbor
+      rationale: A timely permitted source and exact person scope support a safe-harbor claim.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D24
+  - key: lender.d24.stale_or_unclear_review
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d24.stale_or_unclear_review
+    reference: D24
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d24-stale-or-unclear-review
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: specialist review
+      rationale: A timely permitted source and exact person scope support a safe-harbor claim.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D24
+  - key: lender.d25.guidance_adoption_date
+    kind: adoption
+    type: text
+    unit: none
+    selector: origination_date
+    scope: lender_decision.d25.guidance_adoption_date
+    reference: D25
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d25-guidance-adoption-date
+      start: '2026-01-01'
+      end: ongoing
+      status: known
+      value: '2026-01-01'
+      rationale: Keep the rule boundary, guidance adoption and disputed scope separate.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D25
+  - key: lender.d25.date_scope_review
+    kind: policy
+    type: text
+    unit: none
+    selector: origination_date
+    scope: lender_decision.d25.date_scope_review
+    reference: D25
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d25-date-scope-review
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: review exact-day interpretation
+      rationale: Keep the rule boundary, guidance adoption and disputed scope separate.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D25
+  - key: lender.d25.material_change_review
+    kind: policy
+    type: text
+    unit: none
+    selector: origination_date
+    scope: lender_decision.d25.material_change_review
+    reference: D25
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d25-material-change-review
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: review material change and its timing
+      rationale: Keep the rule boundary, guidance adoption and disputed scope separate.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D25
+  - key: lender.d25.property_ltv_evidence
+    kind: policy
+    type: text
+    unit: none
+    selector: origination_date
+    scope: lender_decision.d25.property_ltv_evidence
+    reference: D25
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d25-property-ltv-evidence
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: require dated property-specific LTV table
+      rationale: Keep the rule boundary, guidance adoption and disputed scope separate.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D25
+  - key: lender.d05.policy_authorization
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d05.policy_authorization
+    reference: D05
+    consumers: [los, compliance]
+    tests: [lender-decision-controls]
+    rows:
+    - id: d05-policy-authorization
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: Require applicable board policy and each legally required authorization.
+      rationale: D05 retains each territorial authorization and required evidence.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions: [D05]
+  - key: lender.d07.active_producer
+    kind: synthetic
+    type: text
+    unit: none
+    selector: origination_date
+    scope: lender_decision.d07.active_producer
+    reference: D07
+    consumers: [los, compliance]
+    tests: [lender-decision-controls]
+    rows:
+    - id: d07-active-producer
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: The qualifying material owner is an active producer.
+      rationale: D07 is a synthetic routing screen and does not decide legal eligibility.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions: [D07]
+  - key: lender.d04.affirmative_before_first_act
+    kind: policy
+    type: text
+    unit: none
+    selector: receipt_date
+    scope: lender_decision.d04.affirmative_before_first_act
+    reference: D04
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d04-affirmative-before-first-act
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: Require recorded affirmative consent before the first covered electronic act.
+      rationale: A received withdrawal stops future scoped electronic-only delivery.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D04
+  - key: lender.d04.separate_receipt_effect
+    kind: policy
+    type: text
+    unit: none
+    selector: receipt_date
+    scope: lender_decision.d04.separate_receipt_effect
+    reference: D04
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d04-separate-receipt-effect
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: Record withdrawal receipt and effect separately for each person and document class.
+      rationale: A received withdrawal stops future scoped electronic-only delivery.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D04
+  - key: lender.d05.compliance_search_review
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d05.compliance_search_review
+    reference: D05
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d05-compliance-search-review
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: Compliance verifies the list search basis institution identity and event order; uncertain scope is reviewed.
+      rationale: Dated territory, peer search and each written response need separate evidence.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D05
+  - key: lender.d06.origination_measurement
+    kind: policy
+    type: text
+    unit: none
+    selector: origination_date
+    scope: lender_decision.d06.origination_measurement
+    reference: D06
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d06-origination-measurement
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: Use the actual origination date and retain booked classification.
+      rationale: Measure adopted YBS guidance at origination using documented normal-year income.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D06
+  - key: lender.d06.normal_year_assessment
+    kind: policy
+    type: text
+    unit: none
+    selector: origination_date
+    scope: lender_decision.d06.normal_year_assessment
+    reference: D06
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d06-normal-year-assessment
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: Require signed normal-year assessment using completed-year records available at origination.
+      rationale: Measure adopted YBS guidance at origination using documented normal-year income.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D06
+  - key: lender.d06.new_operation_projection
+    kind: policy
+    type: text
+    unit: none
+    selector: origination_date
+    scope: lender_decision.d06.new_operation_projection
+    reference: D06
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d06-new-operation-projection
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: Require a documented projection and independent approval for new or abnormal operations.
+      rationale: Measure adopted YBS guidance at origination using documented normal-year income.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D06
+  - key: lender.d06.experience_range_review
+    kind: policy
+    type: text
+    unit: none
+    selector: origination_date
+    scope: lender_decision.d06.experience_range_review
+    reference: D06
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d06-experience-range-review
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: Review an experience date range that crosses the eligibility boundary.
+      rationale: Measure adopted YBS guidance at origination using documented normal-year income.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D06
+  - key: lender.d07.complex_structure_review
+    kind: synthetic
+    type: text
+    unit: none
+    selector: origination_date
+    scope: lender_decision.d07.complex_structure_review
+    reference: D07
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d07-complex-structure-review
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: Refer trusts successors ambiguous control overlap and mixed structures for specialist review.
+      rationale: The synthetic entity screen routes a case and does not decide legal eligibility.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D07
+  - key: lender.d07.no_credit_denial
+    kind: synthetic
+    type: text
+    unit: none
+    selector: origination_date
+    scope: lender_decision.d07.no_credit_denial
+    reference: D07
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d07-no-credit-denial
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: This routing screen does not deny credit or decide Part 613 eligibility.
+      rationale: The synthetic entity screen routes a case and does not decide legal eligibility.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D07
+  - key: lender.d08.valuation_date_independence
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d08.valuation_date_independence
+    reference: D08
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d08-valuation-date-independence
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: Every evaluation has an effective value date and independence from origination approval and financial interest.
+      rationale: An independent successor preserves the valuation history and reopens affected reviews.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D08
+  - key: lender.d08.secured_real_estate_evaluation
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d08.secured_real_estate_evaluation
+    reference: D08
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d08-secured-real-estate-evaluation
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: Require at least the prescribed evaluation for new secured real estate.
+      rationale: An independent successor preserves the valuation history and reopens affected reviews.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D08
+  - key: lender.d08.stricter_legal_trigger
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d08.stricter_legal_trigger
+    reference: D08
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d08-stricter-legal-trigger
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: Preserve any stricter legal trigger.
+      rationale: An independent successor preserves the valuation history and reopens affected reviews.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D08
+  - key: lender.d08.board_bank_approvals
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d08.board_bank_approvals
+    reference: D08
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d08-board-bank-approvals
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: Board adoption and required bank approvals remain unverified unless proved.
+      rationale: An independent successor preserves the valuation history and reopens affected reviews.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D08
+  - key: lender.d17.no_universal_cutoffs
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d17.no_universal_cutoffs
+    reference: D17
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d17-no-universal-cutoffs
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: No universal hard DTI maximum or residual-income minimum for general ATR.
+      rationale: Verified cash flow and obligations support ATR; tolerances reconcile measurements only.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D17
+  - key: lender.d17.positive_residual_insufficient
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d17.positive_residual_insufficient
+    reference: D17
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d17-positive-residual-insufficient
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: A positive residual alone is insufficient.
+      rationale: Verified cash flow and obligations support ATR; tolerances reconcile measurements only.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D17
+  - key: lender.d15.measure_evidence
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d15.measure_evidence
+    reference: D15
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d15-measure-evidence
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: Record amounts denominators date and independent judgment for both measures.
+      rationale: Separate agricultural measures route uncertain cases to independent review.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D15
+  - key: lender.d15.repayment_source_verification
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d15.repayment_source_verification
+    reference: D15
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d15-repayment-source-verification
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: Verify the repayment source for other needs separately.
+      rationale: Separate agricultural measures route uncertain cases to independent review.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D15
+  - key: lender.d15.coverage_separation
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d15.coverage_separation
+    reference: D15
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d15-coverage-separation
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: Do not reuse this screen for Regulation Z or HMDA coverage.
+      rationale: Separate agricultural measures route uncertain cases to independent review.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D15
+  - key: lender.d21.missing_trigger_review
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d21.missing_trigger_review
+    reference: D21
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d21-missing-trigger-review
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: Escalate a missing trigger or unsupported period and retain the record.
+      rationale: Record classes, legal floors and holds use their actual trigger dates.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D21
+  - key: lender.d22.zero_purchase_not_no_holdings
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d22.zero_purchase_not_no_holdings
+    reference: D22
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d22-zero-purchase-not-no-holdings
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: No new stock purchase does not establish no prior holdings or risk disclosure.
+      rationale: Separate existing stock, new purchases and exact allocations.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D22
+  - key: lender.d23.uncertain_inquiry_review
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d23.uncertain_inquiry_review
+    reference: D23
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d23-uncertain-inquiry-review
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: Escalate uncertain inquiries and disputed scope without inventing an answer.
+      rationale: Protect monitoring data and document the lawful inquiry context per applicant.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D23
+  - key: lender.d24.own_method_not_relied_on
+    kind: policy
+    type: text
+    unit: none
+    selector: event_date
+    scope: lender_decision.d24.own_method_not_relied_on
+    reference: D24
+    consumers:
+    - los
+    - compliance
+    tests:
+    - lender-decision-controls
+    rows:
+    - id: d24-own-method-not-relied-on
+      start: '2027-03-03'
+      end: ongoing
+      status: known
+      value: Do not rely on the institution own method for the demonstration.
+      rationale: A timely permitted source and exact person scope support a safe-harbor claim.
+      review: Demonstration adoption; consumer implementation and counsel review remain separate.
+      predecessor: ''
+      owner: fictional_lender
+      decisions:
+      - D24
