@@ -43,3 +43,15 @@ and native locator are accounted for, but their substantive role is not yet
 established. Actor-scoped delegation requires a protected identity resolver.
 Future consumer projection and reviewer work must resolve those holds without
 weakening legal clocks, MI-2 or dual control. Run the step gate after changes.
+
+The lead independently ran all 13 policy tests and the retained 24 regulatory
+tests on the exact step revision with both frozen consumer pins. The lead
+also checked the Closing Disclosure and tolerance-refund readers against
+the existing dated legal rows. The 10-day flood target stays independent of
+the force-placement period. The scorecard probe uses the pinned native
+parameter reader and evaluator with synthetic inputs.
+
+The lead accepted the named baseline policy migration and the frozen census
+ledger. The remaining generic review entries need evidence-level coverage
+before release. A separate review step will test the live reader boundary
+after the dated lender decisions are in place.
