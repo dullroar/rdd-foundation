@@ -49,6 +49,19 @@ outside the selected product roots are not scanned.
 
 The native pins have 113 parameter rows, 106 parameter names, 35 decision IDs,
 19 manifests and 178 source entries. Issue locators match the seed. The scan
-covers 1,609 tracked files. The command, generated inventories, mutation tests
+covers 1,928 tracked files. The command, generated inventories, mutation tests
 and exact gate still need independent integration and verification. Do not treat
 the five reconciliation tests as the full gate.
+
+The LOS seed loader makes settings optional. Its `set_clock` option controls
+whether `demo_now` is loaded. The census includes settings cells and user role
+assignments. It hashes other user, institution, office, party and transaction
+seed files as facts. It scans LOS specification and Compliance regime prose.
+It marks schema structure, authority files and sample facts separately. The
+identified settings include the clock, notice targets, calendar and auditor
+policy. Their records name native source locators and hash the source lines.
+
+Boolean, null and selected categorical values have unit `not_applicable`.
+Other values retain an inferred unit or `unresolved`. No literal grouping was
+used: the source does not establish that a repeated string cannot be a scope,
+default or policy choice. Grouping those sites would risk hiding a new setting.

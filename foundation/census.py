@@ -457,10 +457,11 @@ CANDIDATE_FIELDS = ("site_id", "repository", "path", "locator", "kind",
 PINS = {"los": "a6524b643334cd856f5235e09a86f9e7f846d0db",
         "compliance": "2878a0cb6e3abfe352712c4ed22a962b335e15ef"}
 ROOTS = {
-    "los": ("src/", "data/reference/", "docs/institution/", "tests/"),
+    "los": ("src/", "data/reference/", "data/seed/", "docs/institution/",
+            "docs/spec/", "tests/"),
     "compliance": ("compliance_mcp/", "compliance_common/", "builders/",
                    "orchestrator/", "intake/", "prompts/", "agents/", "tests/",
-                   "agent_prompts.py", "agents.yaml"),
+                   "agent_prompts.py", "agents.yaml", "specs/regimes/"),
 }
 
 
@@ -492,6 +493,12 @@ def _unit(name):
 def _classification(path, kind):
     if path.startswith("tests/"):
         return "test_expectation_or_fixture"
+    if path.startswith("data/seed/"):
+        return "seed_setting_or_role_review"
+    if path.startswith(("docs/spec/", "specs/regimes/")):
+        return "specification_policy_or_authority_review"
+    if ".schema." in path or "/db/schema/" in path:
+        return "schema_structure_or_constraint_review"
     if path.startswith("data/reference/") or "/pack/" in path:
         return "data_or_policy_review"
     if path.startswith("docs/institution/"):
@@ -509,10 +516,14 @@ def _row(repo, path, locator, kind, value, owner="unresolved", name=""):
     identity = f"{repo}:{path}:{locator}:{kind}"
     if owner == "unresolved":
         owner = repo + ":" + path.rsplit("/", 1)[0]
+    unit = _unit(name)
+    if (value is None or isinstance(value, bool) or
+            (isinstance(value, str) and value.lower() in {"true", "false", "yes", "no", "unknown"})):
+        unit = "not_applicable"
     return dict(site_id=sha256(identity.encode()).hexdigest(), repository=repo,
                 path=path, locator=locator, kind=kind,
                 classification=_classification(path, kind), owner=owner,
-                unit=_unit(name), value_sha256=_digest(value))
+                unit=unit, value_sha256=_digest(value))
 
 
 def _python_rows(repo, path, content):
@@ -591,15 +602,39 @@ def _scan(repo, root):
         if source.is_symlink() or not source.is_file():
             raise ValueError(f"tracked source is missing or a symlink: {repo}:{path}")
         raw = source.read_bytes()
-        disposition = ("test_fixture_or_expectation" if path.startswith("tests/")
-                       else "immutable_source_evidence" if "/sources/" in path
-                       else "site_scan")
+        if path.startswith("tests/"):
+            disposition = "test_fixture_or_expectation"
+        elif "/sources/" in path:
+            disposition = "immutable_source_evidence_or_guide"
+        elif path.startswith("data/seed/"):
+            if source.name == "settings.csv":
+                disposition = "seed_settings"
+            elif source.name == "users.csv":
+                disposition = "seed_user_identity_and_role_assignments"
+            elif path.startswith("data/seed/00-institution/"):
+                disposition = "seed_institution_identity_or_party_facts"
+            else:
+                disposition = "sample_transaction_or_party_facts"
+        elif path.startswith(("docs/spec/", "specs/regimes/")):
+            disposition = "specification_policy_and_authority_review"
+        elif ".schema." in path or "/db/schema/" in path:
+            disposition = "schema_structure_and_constraints"
+        else:
+            disposition = "site_scan"
         files.append({"repository": repo, "path": path,
                       "sha256": sha256(raw).hexdigest(), "bytes": len(raw),
                       "disposition": disposition})
-        if disposition == "test_fixture_or_expectation":
+        if disposition in {"test_fixture_or_expectation", "seed_institution_identity_or_party_facts",
+                           "sample_transaction_or_party_facts"}:
             continue
-        if disposition == "immutable_source_evidence":
+        if disposition == "seed_user_identity_and_role_assignments":
+            import io
+            for number, record in enumerate(csv.DictReader(io.StringIO(raw.decode("utf-8"))), 2):
+                if "roles" in record:
+                    rows.append(_row(repo, path, f"row:{number}:roles", "seed_role_assignment",
+                                     record["roles"], owner="los.db.loader._load_users", name="roles"))
+            continue
+        if disposition == "immutable_source_evidence_or_guide":
             # Large reference tables keep byte-level identity and column choices.
             if source.suffix.lower() == ".csv":
                 import io
@@ -684,6 +719,28 @@ def _verify_readers(los, compliance):
     return READER_RESEARCH
 
 
+def _identified_configurations(los, compliance):
+    """Tie selected prose and seed discoveries to checked native locators."""
+    specifications = [
+        ("demo clock", los, "los", "data/seed/00-institution/settings.csv", "demo_now"),
+        ("seed clock and optional settings loader", los, "los", "src/los/db/loader.py", "def _load_settings("),
+        ("seed role assignments", los, "los", "src/los/db/loader.py", "def _load_users("),
+        ("flood notice lead time", los, "los", "docs/spec/regulation-driven-loan-origination-requirements.md", "Flood notice lead time"),
+        ("prompt decision notice target", los, "los", "docs/spec/regulation-driven-loan-origination-requirements.md", '"Prompt" decision notice'),
+        ("business-day calendar choice", los, "los", "docs/spec/regulation-driven-loan-origination-requirements.md", "The observed day is closed for BD-G"),
+        ("auditor policy and severities", compliance, "compliance", "specs/regimes/auditor.md", "audit-policy.yaml"),
+    ]
+    found = []
+    for label, root, repo, path, anchor in specifications:
+        lines = (root / path).read_text(encoding="utf-8").splitlines()
+        match = next((i for i, line in enumerate(lines, 1) if anchor in line), None)
+        if match is None:
+            raise ValueError(f"identified configuration missing: {repo}:{path}:{label}")
+        found.append({"configuration": label, "repository": repo, "path": path,
+                      "locator": f"L{match}", "line_sha256": _digest(lines[match - 1])})
+    return found
+
+
 def build_census(los: Path, compliance: Path, reference: Path) -> tuple[dict, list[dict]]:
     """Build a reproducible, digest-only census from the two pinned trees."""
     import subprocess
@@ -721,6 +778,7 @@ def build_census(los: Path, compliance: Path, reference: Path) -> tuple[dict, li
                                for (repo, path, status), n in issue_counts.items()],
               "decision_hashes": decision_hashes, "files": files_los + files_compliance,
               "readers": research["decision_readers"], "traces": research["traces"],
+              "identified_configurations": _identified_configurations(los, compliance),
               "candidate_counts": dict(sorted(Counter(r["classification"] for r in rows).items())),
-              "scope": "Tracked product roots and tests only. Tests and immutable source evidence are held by file digest. Other site classifications and unresolved units require review; other tracked files are outside this scan."}
+              "scope": "Tracked product roots, specifications, seeds and tests. Test, transaction, identity and source evidence files are held by digest; seed settings and roles are scanned. Site classifications and unresolved units require review; other tracked files are outside this scan."}
     return result, rows
