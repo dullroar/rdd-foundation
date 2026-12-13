@@ -2,14 +2,30 @@
 
 The selected boundary is the 63 LOS regulatory value seeds and every leaf in
 the 26 Compliance value seed files from baseline.csv, every cell in the LOS
-annual, holiday and deadline tables, and these HPML code sites: LOS ar05_hpml.py
-comparisons L83:C7, L212:C7, L220:C7, L222:C7 and L224:C7; Compliance
-hpml/rules.py literals L29:C21, L29:C33, L29:C44 and L29:C57.
+annual, holiday and deadline tables, and all literals, comparisons and
+fallbacks in LOS AR rules and deadline modules and Compliance domain rules.
 These are review sites, not a claim that every site is a legal parameter.
 Other census sites are unreviewed until a later reconciliation identifies them.
+For example, LOS src/los/services/atr.py and workflow gates, Compliance modules
+other than domain rules.py, and product specifications are outside this code
+boundary. They can contain further regulatory readers or comparisons.
 """
 
 import csv
+import re
+
+
+def embedded_rule_candidate(row):
+    """Select the exact code-site boundary from the frozen census."""
+    if row['kind'] not in {'python_literal', 'python_comparison', 'python_fallback'}:
+        return False
+    path = row['path']
+    if row['repository'] == 'los':
+        return bool(re.fullmatch(r'src/los/rules/ar[^/]*\.py', path) or
+                    path.startswith('src/los/deadlines/'))
+    if row['repository'] == 'compliance':
+        return bool(re.fullmatch(r'compliance_mcp/[^/]+/rules\.py', path))
+    return False
 
 
 def reconcile(candidates_path, dispositions_path, settings, source_ids=None):

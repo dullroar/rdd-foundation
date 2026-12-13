@@ -12,7 +12,7 @@ import zipfile
 
 import yaml
 
-from foundation.reconcile import reconcile
+from foundation.reconcile import embedded_rule_candidate, reconcile
 from foundation.settings import convert_rate, load_registry, RegistryError
 
 
@@ -160,6 +160,20 @@ class RegulatoryTests(unittest.TestCase):
         selected = {x['site_id'] for x in census if (x['repository'], x['path'], x['locator']) in code_sites}
         self.assertEqual(len(selected), 9)
         self.assertTrue(selected <= by_site.keys())
+        embedded = {x['site_id'] for x in census if embedded_rule_candidate(x)}
+        self.assertEqual(len(embedded), 26847)
+        self.assertTrue(embedded <= by_site.keys())
+        for site, key in {
+            'dab4460515fbac1469c2c463ac11ad1f339134413ba323d2594c301be47bc287': 'llim.borrower.maximum_fraction',
+            '4909fcec3151fc3833521f6495abbc52c7241d19e2babb98c571570c6393acb5': 'fzd.small_loan.original_principal',
+            '930aab3da41a083faf88ee8e9170dbc68097c40086bf31db77405eb134f01a16': 'hvcre.appendix_a.ltv_limits',
+            'b999e97f21d11a3d1522bb141de596c1498e11e4e09841a8985175714f0248e9': 'atr.qm.points_fees_tiers',
+            'b10f62586dd85da12b9a733a7470494224a57b71c8242ac5f832e9ffcde62069': 'trid.loan_estimate_timing',
+            '08b568a277c4deeb748c74a4e0f85c3a1fd635201c0c327904b29c31513444f4': 'ecoa.action_notice_timing',
+        }.items():
+            self.assertEqual((by_site[site]['disposition'], by_site[site]['key']), ('mapped', key))
+        self.assertEqual(by_site['35989b925033a321a1de92ff18a13cc7ed82d4c70f8c97abeba64f9c48482b75']['disposition'], 'policy_review')
+        self.assertEqual(by_site['ca10c65c790000eef0c26b1a22bfddedcb30aafa05920ee5de1826af380ac501']['disposition'], 'unresolved')
         for locator, raw, selected_key in [('row:3:column:4', '855400.00', 'hpml.fhfa.national_one_unit'),
                                            ('row:4:column:4', '34200.00', 'hpml.appraisal.small_loan_exemption'),
                                            ('row:5:column:4', '35500.00', 'hpml.appraisal.small_loan_exemption')]:
@@ -269,7 +283,6 @@ class RegulatoryTests(unittest.TestCase):
         self.assertEqual((old['value'], new['value']), ('832750', '855400'))
         county = self.registry.lookup('hpml.fhfa.county_limits', 'rate_set_date', '2027-01-01', 'conforming_limit_county')
         self.assertEqual(county['value']['sha256'], 'e51647a55f183588a8c6848daf6e25affb0b36f9d9695ebe9efad51573e5398c')
-        self.assertEqual(self.registry.lookup('hpml.fhfa.county_limits', 'rate_set_date', '2026-12-31', 'conforming_limit_county')['status'], 'review_required')
         self.assertEqual(self.registry.lookup(key, 'consummation_date', '2027-01-01', 'conforming_limit_national_one_unit')['status'], 'review_required')
         spread = self.registry.lookup('hpml.rate_spread_thresholds', 'rate_set_date', '2026-10-07', 'hpml')['value']
         principal = Decimal('840000')
@@ -278,6 +291,38 @@ class RegulatoryTests(unittest.TestCase):
         self.assertEqual(spread['first_lien_above_limit'], '2.5')
         appraisal = self.registry.lookup('hpml.appraisal.small_loan_exemption', 'consummation_date', '2027-01-01', 'hpml_appraisal')
         self.assertEqual(appraisal['value'], '35500')
+
+    def test_2026_fhfa_county_reference_is_available(self):
+        index = json.loads((ROOT / 'authorities/index.json').read_text())
+        requests = {r['request_id']: r for r in index['requests']}
+        self.assertTrue('fhfa-county-2026' in requests, '2026 area and unit workbook must be archived')
+        record = requests['fhfa-county-2026']
+        self.assertEqual(record['status'], 'acquired')
+        raw = (ROOT / 'authorities/objects' / record['sha256']).read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), record['sha256'])
+        selected = self.registry.lookup('hpml.fhfa.county_limits', 'rate_set_date', '2026-12-31', 'conforming_limit_county')
+        self.assertEqual(selected['status'], 'known')
+        self.assertEqual(selected['reference'], 'fhfa-county-2026')
+        self.assertEqual(selected['value']['sha256'], record['sha256'])
+        ns = {'x': 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
+        with zipfile.ZipFile(ROOT / 'authorities/objects' / record['sha256']) as book:
+            shared = ET.fromstring(book.read('xl/sharedStrings.xml'))
+            strings = [''.join(node.itertext()) for node in shared.findall('x:si', ns)]
+            sheet = ET.fromstring(book.read('xl/worksheets/sheet1.xml'))
+        areas = {}
+        for row in sheet.findall('.//x:row', ns):
+            cells = {}
+            for cell in row.findall('x:c', ns):
+                value = cell.findtext('x:v', namespaces=ns)
+                if value is not None:
+                    cells[cell.get('r').rstrip('0123456789')] = strings[int(value)] if cell.get('t') == 's' else value
+            if {'A', 'B', 'F', 'G', 'H', 'I'} <= cells.keys():
+                areas[(cells['A'], cells['B'])] = cells
+        autauga, aleutians = areas[('01', '001')], areas[('02', '013')]
+        self.assertEqual(Decimal(autauga['F']), Decimal('832750'))
+        self.assertGreater(Decimal(autauga['I']), Decimal(autauga['F']))
+        self.assertGreater(Decimal(aleutians['F']), Decimal(autauga['F']))
+        self.assertGreater(Decimal(aleutians['I']), Decimal(aleutians['F']))
 
     def test_fhfa_county_unit_data_from_pinned_workbook(self):
         digest = 'e51647a55f183588a8c6848daf6e25affb0b36f9d9695ebe9efad51573e5398c'
@@ -300,6 +345,29 @@ class RegulatoryTests(unittest.TestCase):
         self.assertEqual((alaska['A'], alaska['B'], alaska['C']), ('02', '013', 'ALEUTIANS EAST BOROUGH'))
         self.assertEqual([alabama[c] for c in 'FGHI'], ['855400', '1095250', '1323900', '1645350'])
         self.assertEqual([alaska[c] for c in 'FGHI'], ['1283100', '1642875', '1985850', '2468025'])
+
+    def test_hmda_native_tables_and_filing_guide_versions(self):
+        def read_pack(digest):
+            raw = (ROOT / 'authorities/objects' / digest).read_bytes()
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), digest)
+            return yaml.safe_load(raw)
+        native = read_pack('2642e37f42c5d116ea95d27e4e49e3092d417eac7403034d570ddc23b5eb2f51')
+        actual = self.registry.lookup('hmda.lar.native_item_table', 'review_date', '2026-10-09', 'hmda_engineering_pack')['value']
+        self.assertEqual(len(actual), 38)
+        for original, recorded in zip(native['items'], actual):
+            self.assertEqual(recorded, {k: str(v).lower() if isinstance(v, bool) else str(v) for k, v in original.items()})
+        appendix = read_pack('7b496104709aafe6d9ff1dfe24fa939bb615f9d756fa09e5318f2b01bc6bf7f1')
+        recorded = self.registry.lookup('hmda.appendix_b.native_categories', 'review_date', '2026-10-09', 'hmda_engineering_pack')['value']
+        for key in ('ethnicity_aggregate', 'ethnicity_subcategories', 'race_aggregate', 'race_subcategories', 'sex'):
+            self.assertEqual(recorded[key], appendix[key])
+        for key in ('max_ethnicity_entries', 'max_race_entries'):
+            self.assertEqual(recorded[key], str(appendix[key]))
+        for year in ('2026', '2027'):
+            guide = self.registry.lookup('hmda.fig.overview_by_reporting_year', 'event_date', year + '-12-31', 'hmda_reporting_year')
+            raw = (ROOT / 'authorities/objects' / guide['value']['sha256']).read_bytes()
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), guide['value']['sha256'])
+            self.assertIn(year.encode(), raw)
+        self.assertEqual(self.registry.lookup('hmda.fig.overview_by_reporting_year', 'event_date', '2028-01-01', 'hmda_reporting_year')['status'], 'review_required')
 
     def test_resale_days_and_increase_are_separate_boundaries(self):
         rows = self.registry.lookup('hpml.resale_appraisal_conditions', 'event_date', '2026-10-07', 'hpml_resale_appraisal')['value']
