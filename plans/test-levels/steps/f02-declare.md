@@ -1,6 +1,6 @@
 ---
 id: f02-declare
-status: pending
+status: done
 depends_on: [f01-audit]
 touches:
   - test-levels.toml
@@ -11,9 +11,9 @@ touches:
 lane: none
 requirements: [R2]
 gate: test -s test-levels.toml && python3 tests/test_levels_parity.py && grep -q '^validator: ok$' plans/test-levels/records/declare.md && grep -q '^full-level: passed$' plans/test-levels/records/declare.md && (grep -q '^ids-equal-to-audit: yes$' plans/test-levels/records/declare.md || (grep -q '^ids: none$' plans/test-levels/records/declare.md && grep -q '^ids-reason: .' plans/test-levels/records/declare.md)) && grep -q '^verdict: fresh$' plans/test-levels/records/declare.md && grep -Eq '^runner-commit: [0-9a-f]{40}$' plans/test-levels/records/declare.md && grep -q '^regression: ' plans/test-levels/records/declare.md && (test ! -f scripts/build_indexes.py || python3 scripts/build_indexes.py --check) && python3 scripts/plan_preflight.py plans/test-levels && (test ! -f scripts/check_context.py || python3 scripts/check_context.py) && git diff --check
-claimed_by: ""
-claimed_at: ""
-evidence: ""
+claimed_by: claude cli-default
+claimed_at: "2026-12-15T17:01:11Z"
+evidence: gate passed 2026-12-15 at tree 82489311d6f0 (driver-verified)
 ---
 
 # Declare the levels, test them against the workflow and check the head
@@ -62,4 +62,7 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+- Revision with the declaration and the parity test: `f73071b`. The records are in the next commit.
+- Commands and results: see `plans/test-levels/records/declare.md`. `levels.py validate` printed `levels: ok`. `tests/test_levels_parity.py` passed (10 tests). `checkpoint.py check ... --level full` printed `CHECK PASSED` (83.5 s). `evidence.py status` printed `verdict fresh`.
+- Skipped: hosted CI on the exact head (not run here; next: `gh pr checks`), and an ID-file compare of the audit (the audit tool keeps no ID file; count and run hash were compared). See the record.
+- The parity test adds 10 test IDs, so the audit was run again on the new commit and its record replaced.

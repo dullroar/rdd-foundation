@@ -1,0 +1,44 @@
+schema_version = 1
+
+# The regression level skips only the slow template smoke test (about 29 seconds).
+# The pattern excludes every test file whose name starts with "test_t".
+[levels.regression]
+commands = [
+  '''python3 -c "import io,sys,unittest; s=io.StringIO(); r=unittest.TextTestRunner(stream=s,verbosity=2).run(unittest.defaultTestLoader.discover('tests', pattern='test_[a-su-z]*.py')); sys.stdout.write(s.getvalue()); sys.exit(not r.wasSuccessful())"''',
+]
+timeout_minutes = 10
+
+# The full level uses the commands of .github/workflows/context.yml.
+# The parity test names each known difference.
+[levels.full]
+commands = [
+  "python3 scripts/secret_guard.py --tracked",
+  '''controls_bin=$(python3 -c 'from scripts.check_context import pinned, ensure_environment; print(ensure_environment(*pinned()).parent)') && PATH="$controls_bin:$PATH" python3 -m deterministic_controls check --root . --profile ci --format json''',
+  "python3 scripts/plan_preflight.py --all",
+  '''controls_bin=$(python3 -c 'from scripts.check_context import pinned, ensure_environment; print(ensure_environment(*pinned()).parent)') && PATH="$controls_bin:$PATH" python3 -c 'import deterministic_controls'''',
+  '''python3 -c "import io,sys,unittest; s=io.StringIO(); r=unittest.TextTestRunner(stream=s,verbosity=2).run(unittest.defaultTestLoader.discover('tests', pattern='test*.py')); sys.stdout.write(s.getvalue()); sys.exit(not r.wasSuccessful())"''',
+]
+timeout_minutes = 30
+ids = "unittest-verbose"
+ci_workflow = ".github/workflows/context.yml"
+ci_only = [
+  "python3 scripts/secret_guard.py --range",
+  "python3 -c 'from scripts.check_context import pinned, ensure_environment; print(ensure_environment(*pinned()).parent)' >>",
+  "python3 -m pip install -r requirements-build.txt",
+]
+
+[[escalate]]
+reason = "shared test modules and fixtures that other tests import"
+paths = ["tests/fixtures/**", "tests/test_policy.py"]
+level = "full"
+compare_ids = true
+
+[[escalate]]
+reason = "test discovery, build dependencies and the test infrastructure"
+paths = ["requirements-build.txt", "scripts/check_context.py", "scripts/ctx_common.py", "scripts/plan_preflight.py", "scripts/build_indexes.py"]
+level = "full"
+
+[[escalate]]
+reason = "security controls, the controls pin and the hosted workflow"
+paths = ["scripts/secret_guard.py", "scripts/controls-requirements.txt", "controls.toml", ".github/workflows/**"]
+level = "full"
