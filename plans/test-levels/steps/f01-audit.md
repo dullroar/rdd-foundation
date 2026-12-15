@@ -51,4 +51,7 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+- Revision: base commit `c2b812dfcc991d9f66af4a98761ee77a3cfb76f5`.
+- Command 1: `audit.py --target . --suite-cmd "python3 -m unittest discover -v -s tests"` gave exit 2, `report-split: yes`, `ids not read`.
+- Command 2: audit with the buffered `python3 -c "import io,sys,unittest; ..."` form gave `result: pass`, `ids-equal: yes`, 236 IDs, median 74.2 seconds.
+- Skipped: CI-only commands (pip install, controls profile, PR range guard). Reason: they are not part of the suite. See `## Notes` in the record.
