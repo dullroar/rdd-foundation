@@ -62,4 +62,7 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+- Revision with the declaration and the parity test: `f73071b`. The records are in the next commit.
+- Commands and results: see `plans/test-levels/records/declare.md`. `levels.py validate` printed `levels: ok`. `tests/test_levels_parity.py` passed (10 tests). `checkpoint.py check ... --level full` printed `CHECK PASSED` (83.5 s). `evidence.py status` printed `verdict fresh`.
+- Skipped: hosted CI on the exact head (not run here; next: `gh pr checks`), and an ID-file compare of the audit (the audit tool keeps no ID file; count and run hash were compared). See the record.
+- The parity test adds 10 test IDs, so the audit was run again on the new commit and its record replaced.
