@@ -1,34 +1,49 @@
-# Shared lending foundation
+# RDD Foundation: Shared Regulatory Sources & Lender Policy Baseline
 
-The Farm Credit System (FCS) is regulated by the Farm Credit Administration
-(FCA). This demonstration suite uses a shared foundation to keep dated
-sources and lender choices together. A loan origination system and an
-independent reviewer can use the same identified release while retaining
-their own decisions and evidence.
+The single, dated library of **pinned federal authorities**, **published reference tables**, and **fictional lender policy decisions** shared by both the Loan Origination System and the Independent Compliance Reviewer for **Demonstration Farm Credit, ACA** (a fictional Farm Credit System direct lender regulated by the Farm Credit Administration).
 
-The [loan origination PoC](https://github.com/dullroar/reg-driven-los-poc) and
-the [compliance review PoC](https://github.com/dullroar/compliance_poc) are
-separate demonstrations. This repository supplies local release data and a
-review contract. It does not approve a loan or establish legal compliance.
+**Nothing here is legal advice.** This repository supplies versioned local release data and a shared review contract for offline demonstrations. It does not approve a loan, prove that a borrower received a notice, or establish legal compliance.
 
-Law, guidance and lender policy have different sources. A policy choice may
-set a stricter internal target, but it cannot erase a legal duty. A source or
-setting does not prove that a borrower received a notice. The applications
-must record the relevant facts and dates. Missing evidence remains a hold.
+## Why we are here
 
-Start with the [domain and authority directory](./docs/coverage.md) to find
-the applicable source and review limits. The [fictional lender decisions](./docs/lender.md)
-describe the choices; the [issue inventory](./inventory/issues.csv) keeps the
-original issue identities and planned routes. A route is not a closure.
+When two independent Regulation-Driven Development (RDD) systems—an origination system and an independent compliance reviewer—evaluated the exact same loan facts, they disagreed. They read different dates of annual thresholds, used different domain lists, and mixed institution policy with federal law.
 
-The [release guide](./docs/release.md) explains how to build, verify and roll
-back a local bundle. The suite still requires independent consumer
-projections, joined evidence and legal review.
+**RDD Foundation eliminates that drift.** It gives both systems one verified baseline while keeping each system's decisions and evidence independent—reinforcing the core RDD thesis: *"Don't say 'Regulations' anymore. Say 'Requirements.'"*
 
-For example, the fictional lender's D11 choice sets a ten-calendar-day flood
-notice target. The legal notice timing remains a separate duty, and the
-target does not prove that a notice was sent or received. The
-[coverage guide](./docs/coverage.md) links the source and the chosen setting.
+This four-repository suite grew out of two LinkedIn articles and an initial 225-item requirements inventory:
+
+- **Article 1:** [Why I Have Learned to Love "The Regs"](https://www.linkedin.com/pulse/why-i-have-learned-love-regs-jim-lehmer-t6qhc/) — *"Don't say 'Regulations' anymore. Say 'Requirements.'"*
+- **Article 2:** [Getting Specs From "The Regs"](https://www.linkedin.com/pulse/getting-specs-from-regs-jim-lehmer-lenjc/) — Deriving 225 initial LOS requirements across 15 business capabilities before kickoff.
+- **Origin Gist:** [Initial 225-Item Regulatory Requirements Inventory](https://gist.github.com/dullroar/52eb08c42e9eead4e39e08e4fe37d2dd)
+
+## The four-repository RDD suite
+
+| Repository | Role in the Suite | Start Here If You Want To… |
+| --- | --- | --- |
+| **[reg-driven-los-poc](https://github.com/dullroar/reg-driven-los-poc)** *(Primary Showcase)* | Working Loan Origination System built from regulatory requirements | See RDD working end-to-end across 11 lending roles, screens, hard-stop controls, and audit trails |
+| **[rdd-playbook](https://github.com/dullroar/rdd-playbook)** | The methodology, templates, and lessons learned | Understand the business case, build order, result vocabulary, and how to run RDD on a real program |
+| **[rdd-foundation](https://github.com/dullroar/rdd-foundation)** *(You are here)* | Shared library of pinned regulatory texts and lender policy decisions | See how law, official interpretations, and institution policy stay separated and dated |
+| **[compliance_poc](https://github.com/dullroar/compliance_poc)** | Independent compliance reviewer across 18 regulatory domains | See how deterministic rules, adversarial audits, and two-audience reports catch silent compliance gaps |
+
+## Three governance rules this foundation enforces
+
+1. **Law, guidance, reference data, and lender policy stay separate.** A policy choice may set a stricter internal target (for example, Decision D11 sets a ten-calendar-day flood notice target for Demonstration Farm Credit, ACA), but policy can never weaken or erase a binding legal duty.
+2. **A policy setting is never evidence.** Recording a lender standard does not prove a borrower actually received a notice. Origination and review systems must record the relevant facts and dates; missing evidence remains a hold.
+3. **Dates are first-class controls.** Annual tables (such as FHFA conforming loan limits and FFIEC APOR rates) apply only within their verified date windows. Out-of-window dates trigger **Review required** rather than silently carrying stale values forward.
+
+## Where to go next
+
+| If you are… | Read this next |
+| --- | --- |
+| **Looking to see the working demo first** | [reg-driven-los-poc](https://github.com/dullroar/reg-driven-los-poc) *(Primary Showcase)* |
+| **An executive, compliance officer, or examiner** | [Domain and authority directory](./docs/coverage.md), [Fictional lender decisions (D01–D25)](./docs/lender.md), and [Issue inventory](./inventory/issues.csv) *(a route is not a closure)* |
+| **A technical lead or release engineer** | [Release guide](./docs/release.md), [Lending value model](./docs/value-model.md), and [Contracts](./contracts/README.md) |
+
+---
+
+# Canonical 18-Domain Authority Directory
+
+The 18 regulatory domains below (plus the separate Cross-Regime Audit) form the authoritative directory shared across the suite. Every link points to primary federal authority and an official dated fallback.
 
 ## ELIG
 
