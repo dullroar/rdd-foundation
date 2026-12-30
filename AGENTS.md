@@ -53,7 +53,10 @@ gist: "Read me when: <the situation in which an agent needs this file>"
 
 ### Generated indexes
 
-Run `python3 scripts/build_indexes.py` after any change to a memory, a plan or a script. CI runs the same script with `--check` and fails if an index is stale. Run `python3 scripts/check_context.py` to run all checks.
+Run `python3 scripts/build_indexes.py` after any change to a memory, a plan or a script.
+CI uses the pinned `context.index-freshness` control to reject stale indexes.
+Run `python3 scripts/check_context.py` for the context checks.
+See [Local and hosted verification](#local-and-hosted-verification) for the complete gate.
 
 ## Validation
 
@@ -68,6 +71,17 @@ Run the smallest check that proves your change. For any change to Markdown, memo
 ### Local and hosted verification
 
 Run the complete local test and context gate from the repository root.
+The test command below uses the Python interpreter from the controls environment.
+It also needs the packages in [requirements-build.txt](./requirements-build.txt).
+To supply them without changing the controls cache, run these commands in a
+temporary shell before the gate. Use the same Python version for both environments.
+
+```sh
+set -e
+build_deps=$(mktemp -d)
+python3 -m pip install --target "$build_deps" -r requirements-build.txt
+export PYTHONPATH="$build_deps${PYTHONPATH:+:$PYTHONPATH}"
+```
 
 ```sh
 set -e
